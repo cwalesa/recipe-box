@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recipe Box</title>
 <meta name="description" content="My saved recipes">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#edf2e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a15" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,21 +19,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #ffffff;
-  --surface: #f1f2ee;
-  --surface-2: #e7e8e2;
-  --card: #ffffff;
+  --bg: #edf2e8;
+  --surface: #ffffff;
+  --surface-2: #e2e9dc;
+  --card: #edf2e8;
   --ink: #1b1b1b;
   --soft: #5b5b5b;
   --faint: #8a8b85;
   --rule: #ecece7;
-  --line: #dcdcd5;
+  --line: #d3dccc;
   --red: #d9432b;
   --red-ink: #ffffff;
   --green: #1f4d3a;
   --green-btn: #1f4d3a;
   --green-ink: #ffffff;
-  --field: #f1f2ee;
+  --field: #ffffff;
   --shadow: 0 10px 24px -14px rgba(0, 0, 0, .35);
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --sans: 'Figtree', system-ui, -apple-system, sans-serif;
@@ -43,10 +43,10 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121513;
-    --surface: #1e2320;
-    --surface-2: #29302b;
-    --card: #121513;
+    --bg: #121a15;
+    --surface: #1e2822;
+    --surface-2: #2a352e;
+    --card: #121a15;
     --ink: #eef0ea;
     --soft: #a9b0a6;
     --faint: #7f877d;
@@ -92,7 +92,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .search .clear { position: absolute; right: 3px; top: 3px; background: transparent; }
 
 /* home */
-.inbox { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed var(--red); background: transparent; text-align: left; }
+.inbox { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 0; background: var(--surface); text-align: left; }
 .inbox .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: var(--red-ink); display: grid; place-items: center; font-weight: 700; }
 .inbox .t { flex: 1; min-width: 0; }
 .inbox b { font-weight: 600; }
@@ -119,7 +119,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .book.new { border: 1.5px dashed var(--line); background: transparent; color: var(--green); font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 150px; }
 .book.new svg { width: 26px; height: 26px; }
 .browse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.browse button { text-align: left; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; padding: 11px 10px; min-height: 64px; }
+.browse button { text-align: left; border-radius: 14px; border: 0; background: var(--surface); padding: 11px 10px; min-height: 64px; }
 .browse b { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; }
 .browse span { font-size: 13px; color: var(--soft); }
 .all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
@@ -136,6 +136,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 @media (min-width: 620px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tile { display: block; text-align: left; border: 0; padding: 0; background: transparent; }
 .tile:active { transform: scale(.985); }
+.tile, .rc-hero { touch-action: manipulation; }
+.heart-pop { position: fixed; z-index: 60; width: 92px; height: 92px; margin: -46px 0 0 -46px; color: #ffffff; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); pointer-events: none; animation: pop .75s ease-out forwards; }
+.heart-pop.on { color: #d9432b; }
+.heart-pop svg { width: 100%; height: 100%; }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 25% { transform: scale(1.15); opacity: 1; } 45% { transform: scale(.95); } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
 .tile .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--surface); }
 .tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile .src-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.94); color: #1b1b1b; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 10px; }
@@ -641,7 +646,7 @@ function tileHtml(r) {
 function renderHome() {
   const list = state.recipes;
   const needs = list.filter(r => r.status === 'needs_recipe').length;
-  const recent = [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 8);
+  const recent = list.filter(r => r.status !== 'needs_recipe').sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 8);
   const count = fn => list.filter(fn).length;
   const browse = [];
   PROTEIN_ORDER.forEach(p => { const n = count(r => (r.proteins || []).includes(p)); if (n) browse.push({ label: p, n, hash: '#/p/' + encodeURIComponent(p) }); });
@@ -652,7 +657,6 @@ function renderHome() {
   const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
   const cell = r => r ? `<div>${r.image ? `<img src="${esc(imgUrl(r))}" alt="" loading="lazy">` : placeholder(r)}</div>` : '<div></div>';
   $('#home').innerHTML = `
-    ${needs ? `<button class="inbox" data-go="#/needs"><span class="num">${needs}</span><span class="t"><b>Need a recipe</b><small>Saved posts missing ingredients</small></span>${icon('chev')}</button>` : ''}
     <div class="sec-head"><h2>Recently saved</h2><button data-go="#/all">See all</button></div>
     <div class="shelf">${recent.map(tileHtml).join('')}</div>
     <div class="sec-head"><h2>Your cookbooks</h2></div>
@@ -662,6 +666,7 @@ function renderHome() {
     </div>
     <div class="sec-head"><h2>Browse</h2></div>
     <div class="browse">${browse.map(x => `<button data-go="${x.hash}"><b>${esc(x.label)}</b><span>${x.n}</span></button>`).join('')}</div>
+    ${needs ? `<div class="sec-head"><h2>Need a recipe</h2></div><button class="inbox" data-go="#/needs"><span class="num">${needs}</span><span class="t"><b>${needs} saved post${needs === 1 ? '' : 's'}</b><small>Add screenshots or the caption to finish ${needs === 1 ? 'it' : 'them'}</small></span>${icon('chev')}</button>` : ''}
     <button class="all-btn" data-go="#/all">All ${list.length} recipes</button>`;
 }
 
@@ -901,7 +906,14 @@ function bindRecipe(r) {
     const set = state.checked[r.id] || (state.checked[r.id] = new Set());
     e.target.checked ? set.add(+idx) : set.delete(+idx);
   });
+  let lastHeroTap = 0;
   pg.addEventListener('click', async e => {
+    const hero = e.target.closest('.rc-hero');
+    if (hero && !e.target.closest('button, a')) {
+      const now = Date.now();
+      if (now - lastHeroTap < 320) { lastHeroTap = 0; toggleFavorite(r.id, hero); } else lastHeroTap = now;
+      return;
+    }
     const sc = e.target.closest('[data-scale]');
     if (sc) {
       const dir = +sc.dataset.scale;
@@ -1551,6 +1563,31 @@ function bindBulk() {
   });
 }
 
+/* ================================================================ double tap to favorite */
+let tapTimer = null, tapId = null;
+function popHeart(el, on) {
+  if (!el) return;
+  const b = el.getBoundingClientRect();
+  const h = document.createElement('div');
+  h.className = 'heart-pop' + (on ? ' on' : '');
+  h.innerHTML = icon(on ? 'heart-f' : 'heart');
+  h.style.left = (b.left + b.width / 2) + 'px';
+  h.style.top = (b.top + b.height / 2) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 800);
+}
+async function toggleFavorite(id, el) {
+  const r = byId(id);
+  if (!r) return;
+  r.favorite = !r.favorite;
+  popHeart(el, r.favorite);
+  if (navigator.vibrate) navigator.vibrate(12);
+  renderLibrary();
+  rerenderOpenRecipe();
+  toast(r.favorite ? 'Added to favorites' : 'Removed from favorites', 1600);
+  try { await saveRecipe(r); } catch (err) { toast(err.message); }
+}
+
 /* ================================================================ library events */
 $('#q').addEventListener('input', e => { state.q = e.target.value; $('#clearQ').classList.toggle('hidden', !state.q); renderLibrary(); });
 $('#clearQ').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); renderLibrary(); $('#q').focus(); });
@@ -1559,7 +1596,13 @@ $('#addBtn').addEventListener('click', () => openAdd());
 $('#openSettings').addEventListener('click', () => go('#/settings'));
 $('#library').addEventListener('click', e => {
   const t = e.target.closest('[data-open]');
-  if (t) { go('#/r/' + t.dataset.open); return; }
+  if (t) {
+    // One tap opens the recipe; a quick second tap favorites it instead.
+    const id = t.dataset.open;
+    if (tapTimer && tapId === id) { clearTimeout(tapTimer); tapTimer = null; toggleFavorite(id, t.querySelector('.ph')); }
+    else { clearTimeout(tapTimer); tapId = id; tapTimer = setTimeout(() => { tapTimer = null; go('#/r/' + id); }, 260); }
+    return;
+  }
   const g = e.target.closest('[data-go]');
   if (g) { go(g.dataset.go); return; }
   if (e.target.closest('#libBack')) { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); go('#/'); return; }
