@@ -122,6 +122,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .browse button { text-align: left; border-radius: 14px; border: 0; background: var(--surface); padding: 11px 10px; min-height: 64px; }
 .browse b { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; }
 .browse span { font-size: 13px; color: var(--soft); }
+.plan-days { padding: 6px 10px; }
+.plan-day { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--rule); }
+.plan-day:last-child { border-bottom: 0; }
+.plan-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px 0; border: 0; background: none; text-align: left; }
+.pd-img { flex: none; width: 58px; height: 58px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.pd-img img, .pd-img .plate { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pd-txt { min-width: 0; display: flex; flex-direction: column; }
+.pd-txt small { font-size: 12px; font-weight: 700; color: var(--red); }
+.pd-txt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-txt span { font-size: 13px; color: var(--soft); }
+.set .ing li { border-bottom-color: var(--rule); }
 .all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
 
 /* list */
@@ -347,6 +358,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
   <symbol id="i-book-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
 </svg>
 
@@ -411,6 +423,8 @@ const state = {
   books: LS.get('rb.books', []),   // cookbooks: [{ id, name }]
   view: { kind: 'home' },
   libHash: '#/',
+  plan: LS.get('rb.plan', null),
+  returnTo: null,
 };
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Turkey', 'Seafood', 'Lamb', 'Eggs', 'Tofu', 'Beans'];
@@ -546,11 +560,12 @@ const META_ID = 'meta-cookbooks';
 function splitMeta(list) {
   const meta = list.find(r => r.id === META_ID);
   if (meta && Array.isArray(meta.cookbookList)) { state.books = meta.cookbookList; LS.set('rb.books', state.books); }
+  if (meta && meta.plan !== undefined) { state.plan = meta.plan; LS.set('rb.plan', state.plan); }
   return list.filter(r => r.id !== META_ID);
 }
 async function saveBooks() {
   LS.set('rb.books', state.books);
-  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books } });
+  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books, plan: state.plan } });
 }
 const bookById = id => state.books.find(b => b.id === id);
 const inBook = (r, id) => (r.cookbooks || []).includes(id);
@@ -652,6 +667,7 @@ function renderHome() {
   PROTEIN_ORDER.forEach(p => { const n = count(r => (r.proteins || []).includes(p)); if (n) browse.push({ label: p, n, hash: '#/p/' + encodeURIComponent(p) }); });
   const veg = count(isVeg); if (veg) browse.push({ label: 'Vegetarian', n: veg, hash: '#/p/Vegetarian' });
   const quick = count(r => inView(r, { kind: 'quick' })); if (quick) browse.push({ label: 'Under 30 min', n: quick, hash: '#/quick' });
+  browse.unshift({ label: 'Dinner plan', n: state.plan ? 'This week' : 'Mon to Fri', hash: '#/plan' });
   browse.push({ label: 'Favorites', n: count(r => r.favorite), hash: '#/fav' });
   MEAL_ORDER.filter(m => !['Lunch', 'Dinner'].includes(m)).forEach(m => { const n = count(r => (r.mealTypes || []).includes(m)); if (n) browse.push({ label: m === 'Dessert' ? 'Desserts' : m, n, hash: '#/m/' + encodeURIComponent(m) }); });
   const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
@@ -786,7 +802,7 @@ function bookMenu(id) {
 
 /* ================================================================ routing */
 function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
-const goBack = () => go(state.libHash || '#/');
+const goBack = () => go(state.returnTo || state.libHash || '#/');
 function route() {
   const h = location.hash || '#/';
   const root = $('#pageRoot');
@@ -799,6 +815,8 @@ function route() {
   if ((m = h.match(/^#\/cook\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = ''; openCook(r); return; } }
   if (h === '#/settings') { root.innerHTML = settingsPage(); bindSettings(); return; }
   if (h === '#/bulk') { root.innerHTML = bulkPage(); bindBulk(); return; }
+  if (h === '#/plan') { state.returnTo = '#/plan'; root.innerHTML = planPage(); bindPlan(); return; }
+  state.returnTo = null;
   root.innerHTML = '';
   document.title = 'Recipe Box';
   const changed = state.libHash !== h;
@@ -1560,6 +1578,108 @@ function bindBulk() {
       confirmSheet('Clear the import list?', 'Links still waiting will be removed. Recipes already imported stay.', 'Clear list', async () => {
         try { drawBulk(await api('/api/queue', { method: 'DELETE' })); toast('List cleared'); } catch (err) { toast(err.message); }
       });
+    }
+  });
+}
+
+/* ================================================================ dinner plan */
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+let planSaveTimer = null;
+function savePlanSoon() {
+  LS.set('rb.plan', state.plan);
+  clearTimeout(planSaveTimer);
+  planSaveTimer = setTimeout(() => saveBooks().catch(err => toast(err.message)), 1200);
+}
+const planDinners = () => state.recipes.filter(r => r.status !== 'needs_recipe' && (r.ingredients || []).length && (!(r.mealTypes || []).length || r.mealTypes.some(m => m === 'Dinner' || m === 'Lunch')));
+
+function planPage() {
+  const pl = state.plan;
+  const days = pl ? pl.ids.map(byId) : [];
+  const stale = pl && pl.listFor !== pl.ids.join(',');
+  const checked = (pl && pl.checked) || {};
+  const list = pl && pl.groups ? pl.groups.map((g, gi) => `<h3>${esc(g.name)}</h3><ul class="ing">${g.items.map((it, ii) => {
+    const k = gi + ':' + ii;
+    return `<li><label><input type="checkbox" data-item="${k}" ${checked[k] ? 'checked' : ''}><span class="box">${icon('check')}</span><span class="itxt"><span class="full">${esc(it)}</span></span></label></li>`;
+  }).join('')}</ul>`).join('') : '';
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>Dinner plan</h2></div>
+    <div class="set">
+      ${!pl ? `<div class="panel">
+        <h3>Plan this week’s dinners</h3>
+        <p>Picks five weeknight dinners from your saved recipes and makes one shopping list. You can swap any night.</p>
+        <button class="btn red" data-action="plan" style="width:100%">Plan my week</button>
+      </div>` : `
+      <div class="panel plan-days">
+        ${days.map((r, i) => r ? `<div class="plan-day">
+          <button class="plan-open" data-open-plan="${esc(r.id)}">
+            <span class="pd-img">${r.image ? `<img src="${esc(imgUrl(r))}" alt="">` : placeholder(r)}</span>
+            <span class="pd-txt"><small>${DAYS[i]}</small><b>${esc(r.title)}</b><span>${tileMeta(r)}</span></span>
+          </button>
+          <button class="icon-btn plain" data-swap="${i}" aria-label="Swap ${DAYS[i]}">${icon('swap')}</button>
+        </div>` : '').join('')}
+      </div>
+      <div class="panel">
+        <div class="sec-head" style="margin-top:0"><h2>Shopping list</h2><button data-action="share-list">Share</button></div>
+        ${stale ? `<button class="btn primary" data-action="relist" style="width:100%;margin:4px 0 8px">Update list for the new dinners</button>` : ''}
+        ${pl.note ? `<p>${esc(pl.note)}</p>` : ''}
+        ${list}
+      </div>
+      <button class="btn quiet" data-action="plan" style="width:100%">Plan a new week</button>`}
+    </div>
+  </section>`;
+}
+
+async function fetchPlan(body, msg) {
+  const done = working(msg, ['Picking dinners…', 'Putting the shopping list together…', 'Almost there…']);
+  try {
+    const d = await api('/api/plan', { method: 'POST', body });
+    state.plan = { ids: d.ids, groups: d.groups, note: d.note || '', listFor: d.ids.join(','), checked: {}, createdAt: Date.now() };
+    savePlanSoon();
+  } catch (e) { toast(e.message, 4500); }
+  done();
+  if (location.hash === '#/plan') route();
+}
+
+function bindPlan() {
+  const pg = $('.page');
+  pg.addEventListener('change', e => {
+    const k = e.target.dataset.item;
+    if (k == null || !state.plan) return;
+    state.plan.checked = { ...(state.plan.checked || {}) };
+    if (e.target.checked) state.plan.checked[k] = true; else delete state.plan.checked[k];
+    savePlanSoon();
+  });
+  pg.addEventListener('click', async e => {
+    const o = e.target.closest('[data-open-plan]');
+    if (o) { go('#/r/' + o.dataset.openPlan); return; }
+    const sw = e.target.closest('[data-swap]');
+    if (sw && state.plan) {
+      const i = +sw.dataset.swap;
+      const used = new Set(state.plan.ids);
+      const near = [state.plan.ids[i - 1], state.plan.ids[i + 1]].map(byId).filter(Boolean).flatMap(r => r.proteins || []);
+      const options = planDinners().filter(r => !used.has(r.id));
+      if (!options.length) { toast('No other dinner recipes to swap in yet.'); return; }
+      const better = options.filter(r => !(r.proteins || []).some(p => near.includes(p)));
+      const pool = better.length ? better : options;
+      state.plan.ids[i] = pool[Math.floor(Math.random() * pool.length)].id;
+      savePlanSoon();
+      const y = pg.scrollTop; route(); $('.page').scrollTop = y;
+      return;
+    }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'back') { state.returnTo = null; goBack(); }
+    if (act === 'plan') {
+      if (state.plan) confirmSheet('Plan a new week?', 'This replaces the current dinners and shopping list.', 'Plan a new week', () => fetchPlan({ pick: true }, 'Planning your week'));
+      else fetchPlan({ pick: true }, 'Planning your week');
+    }
+    if (act === 'relist') fetchPlan({ ids: state.plan.ids }, 'Updating the shopping list');
+    if (act === 'share-list') {
+      const pl = state.plan;
+      const lines = ['DINNERS', ...pl.ids.map((id, i) => `${DAYS[i]}: ${(byId(id) || {}).title || ''}`), ''];
+      (pl.groups || []).forEach((g, gi) => { lines.push(g.name.toUpperCase()); g.items.forEach((it, ii) => { if (!(pl.checked || {})[gi + ':' + ii]) lines.push('• ' + it); }); lines.push(''); });
+      await shareOut({ title: 'Shopping list', text: lines.join('\n').trim() });
     }
   });
 }
