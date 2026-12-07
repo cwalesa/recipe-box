@@ -122,6 +122,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .browse button { text-align: left; border-radius: 14px; border: 0; background: var(--surface); padding: 11px 10px; min-height: 64px; }
 .browse b { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; }
 .browse span { font-size: 13px; color: var(--soft); }
+.paste-save { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 16px; border-radius: 18px; border: 0; background: var(--green-btn); color: var(--green-ink); text-align: left; }
+.paste-save svg { width: 24px; height: 24px; flex: none; }
+.paste-save b { display: block; font-size: 16px; font-weight: 700; }
+.paste-save small { display: block; font-size: 13px; opacity: .85; }
 .all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
 
 /* list */
@@ -394,6 +398,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
     <input id="q" type="search" placeholder="Search patterns, yarn or stitches" autocomplete="off" enterkeyhint="search" aria-label="Search patterns">
     <button class="icon-btn clear hidden" id="clearQ" aria-label="Clear search"><svg><use href="#i-x"/></svg></button>
   </div>
+  <button class="paste-save" id="pasteSave" type="button"><svg aria-hidden="true"><use href="#i-link"/></svg><span><b>Save copied link</b><small>Copy a link in Instagram, Facebook or any site, then tap here</small></span></button>
   <div id="home"></div>
   <div id="listView" class="hidden">
   <div class="chips" id="proteinChips" role="group" aria-label="Filter by protein"></div>
@@ -719,8 +724,9 @@ function renderLibrary() {
   $('#libTitle').textContent = v.kind === 'home' ? 'Pattern Box' : v.title;
   $('.masthead').classList.toggle('sub', v.kind !== 'home');
   $('#openSettings').classList.toggle('hidden', v.kind !== 'home');
-  $('#q').placeholder = v.kind === 'home' ? (n ? `Search ${n} patterns, yarn or stitches` : 'Search patterns, yarn or stitches') : `Search ${v.title.toLowerCase()}`;
+  $('#q').placeholder = v.kind === 'home' ? (n ? `Search ${n} ${n === 1 ? 'patterns' : 'patterns,'} yarn or stitches` : 'Search patterns, yarn or stitches') : `Search ${v.title.toLowerCase()}`;
   $('#home').classList.toggle('hidden', !isHome || !n || !connected);
+  $('#pasteSave').classList.toggle('hidden', !isHome || !connected);
   $('#listView').classList.toggle('hidden', isHome || !connected);
   let list = [];
   if (isHome) {
@@ -1191,6 +1197,7 @@ async function runImport(payload) {
   try {
     const d = await api('/api/import', { method: 'POST', body: payload });
     done();
+    if (d.box && d.box !== 'crochet' && d.recipe) { toast(d.status === 'exists' ? 'Already saved in Recipe Box' : 'Saved to Recipe Box', 4200); return; }
     if (d.status === 'not_food' || !d.recipe) { toast(d.message || 'That post isn’t a recipe, so nothing was saved.', 4200); return; }
     upsertLocal(d.recipe);
     renderLibrary();
@@ -1650,6 +1657,14 @@ $('#q').addEventListener('input', e => { state.q = e.target.value; $('#clearQ').
 $('#clearQ').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); renderLibrary(); $('#q').focus(); });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; LS.set('pb.sort', state.sort); renderLibrary(); });
 $('#addBtn').addEventListener('click', () => openAdd());
+$('#pasteSave').addEventListener('click', async () => {
+  if (!apiBase() || !state.pw) { toast('Add your server address and password first.'); go('#/settings'); return; }
+  let text = '';
+  try { text = await navigator.clipboard.readText(); } catch { /* blocked */ }
+  const m = (text || '').match(/https?:\/\/\S+/);
+  if (!m) { openAdd(); toast(text ? 'No link was copied. Paste one here instead.' : 'Tap Paste when your iPhone asks, or paste the link here.', 4200); return; }
+  await runImport({ url: m[0] });
+});
 $('#openSettings').addEventListener('click', () => go('#/settings'));
 $('#library').addEventListener('click', e => {
   const t = e.target.closest('[data-open]');
