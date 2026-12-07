@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pattern Box</title>
+<meta name="description" content="My saved crochet patterns">
+<meta name="theme-color" content="#eeecf5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17141d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pattern Box">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeecf5;
+  --surface: #ffffff;
+  --surface-2: #e3dfee;
+  --card: #eeecf5;
+  --ink: #231d2e;
+  --soft: #625a70;
+  --faint: #8d859a;
+  --rule: #e6e2ee;
+  --line: #d6d0e3;
+  --red: #b2306b;
+  --red-ink: #ffffff;
+  --green: #4b2f73;
+  --green-btn: #4b2f73;
+  --green-ink: #ffffff;
+  --field: #ffffff;
+  --shadow: 0 10px 24px -14px rgba(0, 0, 0, .35);
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Figtree', system-ui, -apple-system, sans-serif;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17141d;
+    --surface: #241f2c;
+    --surface-2: #2f2939;
+    --card: #17141d;
+    --ink: #efeaf5;
+    --soft: #aaa2b6;
+    --faint: #7f778c;
+    --rule: #2c2635;
+    --line: #3a3346;
+    --red: #f07aa9;
+    --red-ink: #24101a;
+    --green: #c9b2ef;
+    --green-btn: #6a4a9a;
+    --green-ink: #ffffff;
+    --field: #1e2320;
+    --shadow: 0 10px 24px -14px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100vh; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2.5px solid var(--red); outline-offset: 2px; }
+.hidden { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; }
+
+/* ---------- library shell ---------- */
+.wrap { max-width: 760px; margin: 0 auto; padding: calc(var(--top) + 14px) 18px calc(var(--bottom) + 110px); }
+.masthead { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; min-height: 48px; }
+.masthead .ttl { flex: 1; min-width: 0; }
+.masthead.sub h1 { font-size: 26px; }
+.masthead h1 { font-size: 34px; line-height: 1; margin: 0; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.masthead .count { font-size: 14px; color: var(--soft); margin-top: 4px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); display: grid; place-items: center; color: var(--ink); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.plain { background: transparent; }
+.search { position: relative; }
+.search input { width: 100%; height: 50px; border-radius: 25px; border: 1.5px solid transparent; background: var(--field); padding: 0 46px; font-size: 16px; }
+.search input::placeholder { color: var(--faint); }
+.search input:focus { outline: none; border-color: var(--green); }
+.search .mag { position: absolute; left: 16px; top: 14px; width: 22px; height: 22px; color: var(--faint); pointer-events: none; }
+.search .clear { position: absolute; right: 3px; top: 3px; background: transparent; }
+
+/* home */
+.inbox { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 16px; border: 0; background: var(--surface); text-align: left; }
+.inbox .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: var(--red-ink); display: grid; place-items: center; font-weight: 700; }
+.inbox .t { flex: 1; min-width: 0; }
+.inbox b { font-weight: 600; }
+.inbox small { display: block; font-size: 14px; color: var(--soft); }
+.inbox svg { width: 18px; height: 18px; flex: none; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 10px; }
+.sec-head h2 { font-size: 22px; margin: 0; }
+.sec-head button { border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--green); padding: 6px 0; }
+.shelf { display: flex; gap: 12px; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shelf::-webkit-scrollbar { display: none; }
+.shelf .tile { flex: none; width: 150px; scroll-snap-align: start; }
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 620px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.book { display: block; text-align: left; border: 0; border-radius: 18px; background: var(--surface); padding: 10px; }
+.book .collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 1fr); gap: 4px; aspect-ratio: 1.45 / 1; }
+.book .collage > * { border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+.book .collage > :nth-child(1) { border-top-left-radius: 10px; }
+.book .collage > :nth-child(2) { border-top-right-radius: 10px; }
+.book .collage > :nth-child(3) { border-bottom-left-radius: 10px; }
+.book .collage > :nth-child(4) { border-bottom-right-radius: 10px; }
+.book .collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book .bt { font-weight: 600; font-size: 16px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book .bc { font-size: 13px; color: var(--soft); }
+.book.new { border: 1.5px dashed var(--line); background: transparent; color: var(--green); font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 150px; }
+.book.new svg { width: 26px; height: 26px; }
+.browse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.browse button { text-align: left; border-radius: 14px; border: 0; background: var(--surface); padding: 11px 10px; min-height: 64px; }
+.browse b { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.browse span { font-size: 13px; color: var(--soft); }
+.all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
+
+/* list */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 18px 2px; margin: 0 -18px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 38px; padding: 0 16px; border-radius: 19px; border: 1.5px solid var(--line); background: transparent; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--green-btn); color: var(--green-ink); border-color: var(--green-btn); }
+.chip svg { width: 16px; height: 16px; }
+.listbar { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; font-size: 14px; color: var(--soft); min-height: 24px; }
+.listbar select { border: 0; background: transparent; font-weight: 600; color: var(--ink); padding: 4px 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+@media (min-width: 620px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tile { display: block; text-align: left; border: 0; padding: 0; background: transparent; }
+.tile:active { transform: scale(.985); }
+.tile, .rc-hero { touch-action: manipulation; }
+.heart-pop { position: fixed; z-index: 60; width: 92px; height: 92px; margin: -46px 0 0 -46px; color: #ffffff; filter: drop-shadow(0 4px 12px rgba(0,0,0,.35)); pointer-events: none; animation: pop .75s ease-out forwards; }
+.heart-pop.on { color: #b2306b; }
+.heart-pop svg { width: 100%; height: 100%; }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 25% { transform: scale(1.15); opacity: 1; } 45% { transform: scale(.95); } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.05); opacity: 0; } }
+.tile .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--surface); }
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .src-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.94); color: #1b1b1b; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 10px; }
+.tile .fav-tag { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.94); color: #b2306b; display: grid; place-items: center; }
+.tile .fav-tag svg { width: 16px; height: 16px; }
+.tile .tb { padding: 8px 2px 0; }
+.tile .tt { font-weight: 600; font-size: 16px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile .tm { font-size: 13px; color: var(--soft); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .needs { color: var(--red); font-weight: 600; }
+
+/* plate placeholder for recipes without a photo */
+.plate { width: 100%; height: 100%; display: grid; place-items: center; }
+.plate i { width: 64%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+.plate i { background: repeating-linear-gradient(38deg, rgba(255,255,255,.28) 0 3px, transparent 3px 10px), repeating-linear-gradient(-52deg, rgba(0,0,0,.08) 0 2px, transparent 2px 12px), var(--food, #c45a92); }
+.progress { height: 8px; border-radius: 4px; background: var(--surface); overflow: hidden; margin: 2px 0 6px; }
+.progress div { height: 100%; background: var(--red); border-radius: 4px; }
+.progress.slim { height: 4px; border-radius: 0; margin: 0; }
+.prog-label { font-size: 14px; color: var(--soft); margin: 0 0 14px; }
+.linkish { border: 0; background: none; padding: 0; color: var(--green); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.tile .prog { color: var(--red); font-weight: 600; }
+.mat { list-style: none; margin: 0; padding: 0; }
+.mat li { border-bottom: 1px solid var(--rule); padding: 9px 0; }
+.plain { margin: 4px 0 0; }
+.rows .rowtxt { grid-template-columns: 74px 1fr; }
+.rows li.next { background: var(--surface); border-radius: 12px; margin: 2px -10px; padding: 0 10px; border-bottom-color: transparent; }
+.sts { display: inline-block; font-size: 12px; font-weight: 700; color: var(--soft); background: var(--surface); border-radius: 8px; padding: 1px 7px; margin-left: 4px; vertical-align: 1px; }
+.rows li.next .sts { background: var(--bg); }
+.pdf-tag { display: grid; place-items: center; width: 100%; height: 100%; font-weight: 800; color: var(--red); background: var(--surface); }
+.row-label { font: 800 22px/1.2 var(--display); color: var(--green); margin-bottom: 8px; }
+.done-tag { font: 700 13px var(--sans); color: var(--green-ink); background: var(--green-btn); border-radius: 10px; padding: 2px 8px; vertical-align: 4px; }
+.sts-big { color: var(--soft); font-size: 17px; margin: 12px 0 0; }
+.sts-big b { color: var(--ink); }
+.tally { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; }
+.tally-main { width: 128px; height: 128px; border-radius: 50%; border: 0; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: var(--shadow); }
+.tally-main b { font: 800 46px/1 var(--display); color: var(--ink); }
+.tally-main small { font-size: 12px; color: var(--soft); margin-top: 4px; }
+.tally-minus { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; display: grid; place-items: center; }
+.tally-minus svg { width: 20px; height: 20px; }
+.tally-reset { border: 0; background: none; color: var(--soft); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: 52px; }
+.plainlist { padding-left: 20px; margin: 0; }
+.plainlist li { padding: 6px 0; }
+
+
+.empty { text-align: center; padding: 48px 16px; color: var(--soft); }
+.empty h2 { font-size: 22px; line-height: 1.2; color: var(--ink); margin: 0 0 8px; }
+.empty p { margin: 0 auto 18px; max-width: 30em; }
+
+.add-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bottom) + 18px); height: 56px; padding: 0 26px 0 20px; border-radius: 28px; border: 0; background: var(--red); color: var(--red-ink); font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px -8px rgba(140, 30, 80, .55); z-index: 5; }
+.add-btn svg { width: 22px; height: 22px; }
+
+/* ---------- full-screen pages ---------- */
+.page { position: fixed; inset: 0; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 10; overscroll-behavior: contain; }
+.pagebar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 8px) 12px 8px; background: var(--bg); }
+.pagebar h2 { font-size: 21px; line-height: 1.2; margin: 0; flex: 1; }
+.btn { height: 46px; padding: 0 18px; border-radius: 23px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn.primary { background: var(--green-btn); border-color: var(--green-btn); color: var(--green-ink); }
+.btn.red { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+.btn.quiet { border-color: var(--line); }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.btn svg { width: 20px; height: 20px; }
+.btn:disabled { opacity: .5; }
+
+/* ---------- recipe card ---------- */
+.rc-hero { position: relative; background: var(--surface); }
+.rc-hero img, .rc-hero .plate { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; max-height: 58vh; }
+.rc-hero .plate i { width: 46%; }
+.rc-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: calc(var(--top) + 10px) 14px 0; }
+.rc-top .grp { display: flex; gap: 8px; }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: #1b1b1b; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.round svg { width: 22px; height: 22px; }
+.round.on { color: #b2306b; }
+.round.book-on { color: #4b2f73; }
+.rc { position: relative; max-width: 760px; margin: -26px auto 0; background: var(--card); border-radius: 26px 26px 0 0; padding: 22px 20px calc(var(--bottom) + 110px); min-height: 60vh; }
+.rc .from { font-size: 14px; color: var(--green); font-weight: 600; margin: 0 0 4px; }
+.rc .from a { color: inherit; text-underline-offset: 3px; }
+.rc h1 { font-size: 30px; line-height: 1.06; margin: 0 0 8px; }
+.rc .desc { color: var(--soft); margin: 0 0 14px; }
+.rc .inbooks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.rc .inbooks button { border: 0; background: var(--surface); border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 600; color: var(--green); }
+.facts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+.facts > div { background: var(--surface); border-radius: 14px; padding: 9px 12px; min-width: 0; }
+.facts dt { font-size: 12px; color: var(--soft); }
+.facts dd { margin: 0; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; display: grid; place-items: center; padding: 0; }
+.stepper button svg { width: 13px; height: 13px; }
+.stepper output { min-width: 1.6em; text-align: center; font-weight: 600; }
+.tabs { display: flex; background: var(--surface); border-radius: 23px; padding: 4px; margin: 0 0 6px; }
+.tabs button { flex: 1; height: 40px; border-radius: 20px; border: 0; background: transparent; font-weight: 600; font-size: 15px; }
+.tabs button[aria-selected="true"] { background: var(--green-btn); color: var(--green-ink); }
+.rc h2 { font-size: 22px; line-height: 1.2; margin: 22px 0 2px; }
+.rc h3 { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--red); margin: 16px 0 0; letter-spacing: 0; }
+.ing { list-style: none; margin: 0; padding: 0; }
+.ing li { border-bottom: 1px solid var(--rule); }
+.ing label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0 9px; cursor: pointer; }
+.ing input { position: absolute; opacity: 0; pointer-events: none; }
+.ing .box { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--faint); border-radius: 6px; margin-top: 1px; display: grid; place-items: center; }
+.ing .box svg { width: 15px; height: 15px; opacity: 0; color: var(--green-ink); }
+.ing input:checked + .box { background: var(--green-btn); border-color: var(--green-btn); }
+.ing input:checked + .box svg { opacity: 1; }
+.ing input:checked ~ .itxt { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--faint); }
+.ing input:checked ~ .itxt .q { color: var(--faint); }
+.ing input:focus-visible + .box { outline: 2.5px solid var(--red); outline-offset: 2px; }
+.itxt { display: grid; grid-template-columns: 68px 1fr; gap: 8px; flex: 1; min-width: 0; }
+.itxt .q { font-weight: 700; color: var(--green); }
+.itxt .full { grid-column: 1 / -1; }
+.itxt .note { color: var(--soft); }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.steps li p { margin: 0; }
+.steps li.sec { color: var(--red); font-weight: 700; font-size: 14px; border-bottom: 0; padding-bottom: 0; }
+.steps .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--green); display: grid; place-items: center; font-size: 14px; font-weight: 700; margin-top: -2px; }
+.notes { white-space: pre-wrap; margin: 8px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
+.tags span { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: var(--surface); color: var(--ink); }
+.needs-box { margin: 4px 0 18px; padding: 14px 16px; border: 1.5px dashed var(--red); border-radius: 16px; }
+.needs-box p { margin: 0 0 12px; }
+.needs-box .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px 18px calc(var(--bottom) + 14px); background: linear-gradient(to top, var(--card) 72%, transparent); display: flex; gap: 10px; justify-content: center; }
+.dock .btn { flex: 1; max-width: 380px; height: 54px; border-radius: 27px; font-size: 17px; }
+.dock .btn.share { flex: none; width: 54px; padding: 0; border-color: var(--line); background: var(--card); }
+
+/* ---------- sheet (add recipe / menus) ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(10, 14, 12, .45); z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 24px 24px 0 0; padding: 8px 20px calc(var(--bottom) + 22px); animation: up .22s ease-out; }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 12px; }
+.sheet h2 { font-size: 24px; line-height: 1.2; margin: 0 0 4px; }
+.sheet .sub { color: var(--soft); margin: 0 0 16px; font-size: 15px; }
+.field { margin: 0 0 16px; }
+.field > label:not(.btn), .field > .lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.field .hint { font-size: 13px; color: var(--soft); margin-top: 5px; }
+.input, .textarea, .select { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: var(--field); padding: 11px 13px; font-size: 16px; }
+.input:focus, .textarea:focus { outline: none; border-color: var(--green); }
+.textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
+.inrow { display: flex; gap: 8px; }
+.inrow .input { flex: 1; min-width: 0; }
+.thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.thumbs div { position: relative; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--surface); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; padding: 0; }
+.thumbs button svg { width: 14px; height: 14px; }
+.sheet .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.sheet .actions .btn { width: 100%; height: 52px; font-size: 17px; border-radius: 26px; }
+.linkbtn { background: none; border: 0; padding: 8px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.menu-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-size: 17px; text-decoration: none; color: inherit; }
+.menu-item:last-child { border-bottom: 0; }
+.menu-item svg { width: 22px; height: 22px; flex: none; }
+.menu-item small { display: block; font-size: 14px; color: var(--soft); }
+.menu-item.danger { color: var(--red); }
+.menu-item .check { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; }
+.menu-item .check svg { width: 15px; height: 15px; opacity: 0; color: var(--green-ink); }
+.menu-item[aria-checked="true"] .check { background: var(--green-btn); border-color: var(--green-btn); }
+.menu-item[aria-checked="true"] .check svg { opacity: 1; }
+
+/* working overlay */
+.working { position: fixed; inset: 0; z-index: 40; background: rgba(10, 14, 12, .55); display: grid; place-items: center; padding: 24px; }
+.working .box { background: var(--card); border-radius: 22px; padding: 26px 24px 22px; width: min(340px, 100%); text-align: center; }
+.card-anim { width: 70px; height: 70px; margin: 0 auto 16px; position: relative; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
+.card-anim i { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--red); animation: spin 1s linear infinite; }
+.card-anim i:nth-child(2) { width: 30px; height: 30px; border-top-color: var(--green); animation-duration: 1.4s; animation-direction: reverse; }
+.card-anim i:nth-child(3) { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.working p { margin: 0; font-weight: 600; }
+.working small { display: block; color: var(--soft); margin-top: 6px; }
+
+/* toast */
+.toast { position: fixed; left: 50%; top: calc(var(--top) + 12px); transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-weight: 500; max-width: calc(100% - 32px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); animation: up .2s ease-out; }
+
+/* ---------- editor ---------- */
+.edit { max-width: 760px; margin: 0 auto; padding: 8px 16px calc(var(--bottom) + 40px); }
+.edit .panel { background: var(--surface); border-radius: 18px; padding: 18px 16px 4px; margin-bottom: 14px; }
+.edit .input, .edit .textarea, .set .input { background: var(--card); }
+.edit .two { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.toggle-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-row { display: flex; gap: 14px; align-items: center; }
+.photo-row .pv { width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--card); flex: none; }
+.photo-row .pv img, .photo-row .pv .plate { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- cook mode ---------- */
+.cook { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; }
+.cook-top { display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 8px) 12px 10px; border-bottom: 1px solid var(--rule); }
+.cook-top .ttl { flex: 1; min-width: 0; }
+.cook-top .ttl div { font: 800 17px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cook-top .ttl small { color: var(--soft); font-size: 14px; }
+.cook-body { flex: 1; overflow-y: auto; padding: 28px 22px; display: flex; flex-direction: column; justify-content: center; }
+.cook-body .sec { color: var(--red); font-weight: 700; margin-bottom: 10px; }
+.cook-body .big { font-size: 27px; line-height: 1.38; margin: 0; }
+.cook-body .uses { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 17px; display: flex; flex-direction: column; gap: 6px; }
+.cook-dots { display: flex; gap: 5px; justify-content: center; padding: 6px 0 0; flex-wrap: wrap; }
+.cook-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.cook-dots i.on { background: var(--red); }
+.cook-nav { display: flex; gap: 10px; padding: 12px 16px calc(var(--bottom) + 14px); }
+.cook-nav .btn { flex: 1; height: 58px; font-size: 18px; border-radius: 29px; }
+.cook-ing { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow-y: auto; padding: calc(var(--top) + 8px) 20px calc(var(--bottom) + 30px); }
+
+/* settings */
+.set { max-width: 640px; margin: 0 auto; padding: 8px 16px calc(var(--bottom) + 40px); }
+.set .panel { background: var(--surface); border-radius: 18px; padding: 18px 16px; margin-bottom: 14px; }
+.set h3 { font-size: 19px; line-height: 1.2; margin: 0 0 6px; }
+.set p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+.set ol { margin: 0 0 12px; padding-left: 22px; font-size: 15px; }
+.set ol li { margin-bottom: 6px; }
+.copyrow { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.copyrow code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--card); border-radius: 10px; padding: 9px 10px; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
+.status { font-size: 15px; font-weight: 600; margin-top: 10px; }
+.status.ok { color: var(--green); }
+.status.bad { color: var(--red); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9-9.4C1.9 7 4.2 4 7.4 4c2 0 3.4 1.1 4.6 2.7C13.2 5.1 14.6 4 16.6 4c3.2 0 5.5 3 4.4 6.6C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-heart-f" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7.5-4.6-9-9.4C1.9 7 4.2 4 7.4 4c2 0 3.4 1.1 4.6 2.7C13.2 5.1 14.6 4 16.6 4c3.2 0 5.5 3 4.4 6.6C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6ZM2 10h2M20 10h2M9 6.5c0-1 1-1 1-2M14 6.5c0-1 1-1 1-2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+  <symbol id="i-book-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-hook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 17 5.5a2.6 2.6 0 0 0-4.2-3 2 2 0 0 0 0 2.8"/><circle cx="17" cy="17" r="4"/><path d="M14.2 14.2l5.6 5.6M14.2 19.8l5.6-5.6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<main id="library" class="wrap">
+  <header class="masthead">
+    <button class="icon-btn hidden" id="libBack" aria-label="Back to home"><svg><use href="#i-back"/></svg></button>
+    <div class="ttl">
+      <h1 id="libTitle">Pattern Box</h1>
+      <div class="count" id="count"></div>
+    </div>
+    <button class="icon-btn hidden" id="libMore" aria-label="Collection options"><svg><use href="#i-more"/></svg></button>
+    <button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <div class="search">
+    <svg class="mag"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Search patterns, yarn or stitches" autocomplete="off" enterkeyhint="search" aria-label="Search patterns">
+    <button class="icon-btn clear hidden" id="clearQ" aria-label="Clear search"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="home"></div>
+  <div id="listView" class="hidden">
+  <div class="chips" id="proteinChips" role="group" aria-label="Filter by protein"></div>
+  <div class="chips" id="mealChips" role="group" aria-label="Filter by meal"></div>
+  <div class="listbar">
+    <span id="resultInfo"></span>
+    <label><span class="sr">Sort</span>
+      <select id="sort">
+        <option value="new">Newest first</option>
+        <option value="az">A to Z</option>
+        <option value="quick">Easiest first</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+  </div>
+  <div class="empty hidden" id="empty"></div>
+</main>
+<button class="add-btn" id="addBtn"><svg><use href="#i-plus"/></svg>Add pattern</button>
+
+<div id="pageRoot"></div>
+<div id="overlayRoot"></div>
+
+<script>
+'use strict';
+
+/* ================================================================ state */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } },
+};
+const state = {
+  api: LS.get('rb.api', ''),
+  pw: LS.get('rb.pw', ''),
+  recipes: LS.get('pb.cache', []),
+  q: '',
+  protein: '',
+  meal: '',
+  favOnly: false,
+  sort: LS.get('pb.sort', 'new'),
+  checked: {},     // recipeId -> Set of checked ingredient indexes
+  scale: {},       // recipeId -> servings or multiplier
+  tab: {},         // recipeId -> 'ing' | 'steps'
+  books: LS.get('pb.books', []),   // collections: [{ id, name }]
+  view: { kind: 'home' },
+  libHash: '#/',
+};
+
+const CATEGORIES = ['Amigurumi', 'Wearable', 'Blanket', 'Bag', 'Home', 'Accessory', 'Baby', 'Holiday', 'Granny square', 'Other'];
+const SKILLS = ['Beginner', 'Easy', 'Intermediate', 'Advanced'];
+const CRAFTS = ['Crochet', 'Knitting', 'Other'];
+const PLATFORM = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', web: '', photo: 'Photo', text: '' };
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+/* ================================================================ server */
+function apiBase() { return (state.api || '').replace(/\/+$/, ''); }
+function imgUrl(r) { return r && r.image ? apiBase() + r.image : ''; }
+
+async function api(path, opts = {}) {
+  if (!apiBase()) throw new Error('Open Settings and add your server address first.');
+  const headers = { Authorization: 'Bearer ' + state.pw, 'X-Box': 'crochet', ...(opts.headers || {}) };
+  let body = opts.body;
+  if (body && !(body instanceof Blob) && typeof body !== 'string') { body = JSON.stringify(body); headers['Content-Type'] = 'application/json'; }
+  let res;
+  try { res = await fetch(apiBase() + path, { method: opts.method || 'GET', headers, body }); }
+  catch { throw new Error('Couldn’t reach your server. Check your connection or the address in Settings.'); }
+  let data = null;
+  try { data = await res.json(); } catch { /* not json */ }
+  if (!res.ok) throw new Error((data && data.error) || `The server answered ${res.status}.`);
+  return data;
+}
+
+async function refresh(quiet = true) {
+  if (!apiBase() || !state.pw) return;
+  try {
+    const d = await api('/api/recipes');
+    state.recipes = splitMeta(d.recipes || []);
+    LS.set('pb.cache', state.recipes);
+    if (state.view.kind === 'book') state.view = viewFromHash(state.libHash);
+    renderLibrary();
+    rerenderOpenRecipe();
+  } catch (e) {
+    if (!quiet) toast(e.message);
+  }
+}
+
+function upsertLocal(r) {
+  const i = state.recipes.findIndex(x => x.id === r.id);
+  if (i >= 0) state.recipes[i] = r; else state.recipes.unshift(r);
+  LS.set('pb.cache', state.recipes);
+}
+
+async function saveRecipe(r) {
+  upsertLocal(r);
+  const d = await api('/api/recipes/' + r.id, { method: 'PUT', body: r });
+  upsertLocal(d.recipe);
+  return d.recipe;
+}
+
+/* ================================================================ formatting */
+function fmtQty(n) {
+  if (n == null || !isFinite(n)) return '';
+  const whole = Math.floor(n + 1e-9);
+  const frac = n - whole;
+  const fr = [[0, ''], [1 / 8, '⅛'], [1 / 4, '¼'], [1 / 3, '⅓'], [3 / 8, '⅜'], [1 / 2, '½'], [5 / 8, '⅝'], [2 / 3, '⅔'], [3 / 4, '¾'], [7 / 8, '⅞'], [1, '']];
+  let best = fr[0], diff = 1;
+  for (const f of fr) { const d = Math.abs(frac - f[0]); if (d < diff) { diff = d; best = f; } }
+  if (diff > 0.04) return String(Math.round(n * 100) / 100);
+  const w = best[0] === 1 ? whole + 1 : whole;
+  return ((w ? String(w) : '') + best[1]) || '0';
+}
+function fmtMin(m) {
+  if (!m) return '';
+  const h = Math.floor(m / 60), mm = Math.round(m % 60);
+  return h ? `${h} hr${mm ? ' ' + mm + ' min' : ''}` : `${mm} min`;
+}
+function scaleFactor(r) {
+  const s = state.scale[r.id];
+  if (s == null) return 1;
+  return r.servings ? s / r.servings : s;
+}
+const PLURAL = { cup: 'cups', clove: 'cloves', can: 'cans', package: 'packages', stick: 'sticks', slice: 'slices', jar: 'jars', head: 'heads', sprig: 'sprigs', bunch: 'bunches', pinch: 'pinches', dash: 'dashes', quart: 'quarts', pint: 'pints', pound: 'pounds', ounce: 'ounces', tablespoon: 'tablespoons', teaspoon: 'teaspoons' };
+const SINGULAR = Object.fromEntries(Object.entries(PLURAL).map(([a, b]) => [b, a]));
+function unitFor(u, q) {
+  if (!u) return '';
+  const base = SINGULAR[u] || u;
+  return q > 1 && PLURAL[base] ? PLURAL[base] : base;
+}
+function ingHtml(i, factor) {
+  if (i.quantity != null) {
+    const q = fmtQty(i.quantity * factor) + (i.quantityMax ? '–' + fmtQty(i.quantityMax * factor) : '');
+    const unit = unitFor(i.unit, (i.quantityMax || i.quantity) * factor);
+    return `<span class="q">${esc(q)}${unit ? ' ' + esc(unit) : ''}</span><span>${esc(i.name)}${i.note ? `<span class="note">, ${esc(i.note)}</span>` : ''}</span>`;
+  }
+  return `<span class="full">${esc(i.text || i.name)}</span>`;
+}
+function sourceLabel(r) {
+  const plat = PLATFORM[r.platform];
+  if (plat === undefined || plat === '') return r.sourceName || '';
+  return plat;
+}
+function rowKeys(r) {
+  const keys = [];
+  (r.sections || []).forEach((sec, si) => (sec.rows || []).forEach((_, ri) => keys.push(si + ':' + ri)));
+  return keys;
+}
+function progressOf(r) {
+  const keys = rowKeys(r);
+  const p = r.progress || {};
+  const done = keys.filter(k => p[k]).length;
+  return { done, total: keys.length };
+}
+function tileMeta(r) {
+  if (r.status === 'needs_recipe') return '<span class="needs">Needs pattern</span>';
+  const pr = progressOf(r);
+  if (pr.done && pr.done < pr.total) return `<span class="prog">${pr.done} of ${pr.total} rows</span>`;
+  if (pr.total && pr.done === pr.total) return '<span class="prog">Finished</span>';
+  const bits = [r.skill, r.category].filter(Boolean);
+  return esc(bits.join(', ') || r.yarnWeight || sourceLabel(r) || ' ');
+}
+const PLATE = [['#efe3f1', '#c45a92'], ['#e3ecf3', '#4f7fae'], ['#f3ebdf', '#d39a3c'], ['#e5efe4', '#5f9a68'], ['#f1e4e2', '#c96a5b'], ['#ebe6f5', '#7b5fb5'], ['#f4efe0', '#b9a03f']];
+function placeholder(r) {
+  let h = 0; for (const c of String(r.title || r.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [bg, yarn] = PLATE[h % PLATE.length];
+  return `<div class="plate" style="background:${bg};--food:${yarn}" role="img" aria-label="No photo"><i></i></div>`;
+}
+
+/* ================================================================ library */
+function terms(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return [];
+  const parts = q.includes(',') ? q.split(',') : q.split(/\s+/);
+  return parts.map(s => s.trim()).filter(Boolean);
+}
+function haystack(r) {
+  if (r._hay && r._hayAt === r.updatedAt) return r._hay;
+  const mats = [(r.yarns || []).map(y => [y.name, y.color].join(' ')).join(' '), r.yarnWeight, r.hook, (r.otherMaterials || []).join(' ')].join(' ');
+  const rows = (r.sections || []).map(s => s.name + ' ' + (s.rows || []).map(x => x.text).join(' ')).join(' ');
+  const h = { title: (r.title || '').toLowerCase(), ing: (mats + ' ' + (r.abbreviations || []).map(a => a.abbr + ' ' + a.meaning).join(' ')).toLowerCase(), rest: [r.description, r.designer, r.category, r.skill, r.craft, (r.tags || []).join(' '), r.notes, rows].join(' ').toLowerCase() };
+  Object.defineProperty(r, '_hay', { value: h, writable: true, enumerable: false, configurable: true });
+  Object.defineProperty(r, '_hayAt', { value: r.updatedAt, writable: true, enumerable: false, configurable: true });
+  return h;
+}
+const inProgress = r => { const p = progressOf(r); return p.done > 0 && p.done < p.total; };
+
+/* collections: the list lives on the server as a hidden record so every phone sees it */
+const META_ID = 'meta-collections';
+function splitMeta(list) {
+  const meta = list.find(r => r.id === META_ID);
+  if (meta && Array.isArray(meta.collectionList)) { state.books = meta.collectionList; LS.set('pb.books', state.books); }
+  return list.filter(r => r.id !== META_ID);
+}
+async function saveBooks() {
+  LS.set('pb.books', state.books);
+  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Collection list', status: 'meta', collectionList: state.books } });
+}
+const bookById = id => state.books.find(b => b.id === id);
+const inBook = (r, id) => (r.collections || []).includes(id);
+
+function viewFromHash(h) {
+  let m;
+  if (h === '#/all') return { kind: 'all', title: 'All patterns' };
+  if ((m = h.match(/^#\/c\/(.+)$/))) { const v = decodeURIComponent(m[1]); return { kind: 'cat', value: v, title: v }; }
+  if ((m = h.match(/^#\/s\/(.+)$/))) { const v = decodeURIComponent(m[1]); return { kind: 'skill', value: v, title: v }; }
+  if (h === '#/free') return { kind: 'free', title: 'Free patterns' };
+  if (h === '#/progress') return { kind: 'progress', title: 'In progress' };
+  if (h === '#/fav') return { kind: 'fav', title: 'Favorites' };
+  if (h === '#/needs') return { kind: 'needs', title: 'Need a pattern' };
+  if ((m = h.match(/^#\/book\/([\w-]+)$/))) { const b = bookById(m[1]); return { kind: 'book', value: m[1], title: b ? b.name : 'Collection' }; }
+  return { kind: 'home' };
+}
+function inView(r, v) {
+  switch (v.kind) {
+    case 'cat': return r.category === v.value;
+    case 'skill': return r.skill === v.value;
+    case 'free': return r.isFree === true;
+    case 'progress': return inProgress(r);
+    case 'fav': return !!r.favorite;
+    case 'needs': return r.status === 'needs_recipe';
+    case 'book': return inBook(r, v.value);
+    default: return true;
+  }
+}
+
+function filtered(v, useChips) {
+  const t = terms(state.q);
+  let list = state.recipes.filter(r => {
+    if (!inView(r, v)) return false;
+    if (!useChips) return true;
+    if (state.favOnly && !r.favorite) return false;
+    if (state.protein && r.category !== state.protein) return false;
+    if (state.meal && r.skill !== state.meal) return false;
+    return true;
+  });
+  if (t.length) {
+    return list.map(r => {
+      const h = haystack(r);
+      let score = 0;
+      for (const term of t) {
+        const singular = term.replace(/(es|s)$/, '');
+        const inT = h.title.includes(term) || (singular.length > 2 && h.title.includes(singular));
+        const inI = h.ing.includes(term) || (singular.length > 2 && h.ing.includes(singular));
+        const inR = h.rest.includes(term);
+        if (!inT && !inI && !inR) return null;
+        score += (inT ? 3 : 0) + (inI ? 2 : 0) + (inR ? 1 : 0);
+      }
+      return { r, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score || (b.r.createdAt || 0) - (a.r.createdAt || 0)).map(x => x.r);
+  }
+  const by = {
+    new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
+    az: (a, b) => a.title.localeCompare(b.title),
+    quick: (a, b) => SKILLS.indexOf(a.skill || 'Advanced') - SKILLS.indexOf(b.skill || 'Advanced'),
+  }[state.sort] || (() => 0);
+  return list.sort(by);
+}
+
+function renderChips(show) {
+  $('#proteinChips').classList.toggle('hidden', !show);
+  if (!show) { $('#mealChips').classList.add('hidden'); return; }
+  const cats = new Set(state.recipes.map(r => r.category).filter(Boolean));
+  const skills = new Set(state.recipes.map(r => r.skill).filter(Boolean));
+  const chip = (label, pressed, data, inner) => `<button class="chip" aria-pressed="${pressed}" ${data}>${inner || esc(label)}</button>`;
+  $('#proteinChips').innerHTML =
+    chip('Favorites', state.favOnly, 'data-fav="1"', `${icon(state.favOnly ? 'heart-f' : 'heart')}Favorites`) +
+    CATEGORIES.filter(c => cats.has(c)).map(c => chip(c, state.protein === c, `data-protein="${esc(c)}"`)).join('');
+  const sList = SKILLS.filter(s => skills.has(s));
+  $('#mealChips').innerHTML = sList.length > 1 ? sList.map(s => chip(s, state.meal === s, `data-meal="${esc(s)}"`)).join('') : '';
+  $('#mealChips').classList.toggle('hidden', sList.length <= 1);
+}
+
+function tileHtml(r) {
+  return `<button class="tile" data-open="${esc(r.id)}">
+      <div class="ph">${r.image ? `<img src="${esc(imgUrl(r))}" alt="" loading="lazy">` : placeholder(r)}
+        ${sourceLabel(r) && r.image ? `<span class="src-tag">${esc(sourceLabel(r))}</span>` : ''}
+        ${r.favorite ? `<span class="fav-tag">${icon('heart-f')}</span>` : ''}
+      </div>
+      <div class="tb"><div class="tt">${esc(r.title)}</div><div class="tm">${tileMeta(r)}</div></div>
+    </button>`;
+}
+
+function renderHome() {
+  const list = state.recipes;
+  const ready = list.filter(r => r.status !== 'needs_recipe');
+  const needs = list.length - ready.length;
+  const recent = [...ready].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 8);
+  const going = ready.filter(inProgress).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  const count = fn => list.filter(fn).length;
+  const browse = [];
+  CATEGORIES.forEach(c => { const n = count(r => r.category === c); if (n) browse.push({ label: c, n, hash: '#/c/' + encodeURIComponent(c) }); });
+  SKILLS.forEach(s => { const n = count(r => r.skill === s); if (n) browse.push({ label: s, n, hash: '#/s/' + encodeURIComponent(s) }); });
+  const free = count(r => r.isFree === true); if (free) browse.push({ label: 'Free', n: free, hash: '#/free' });
+  browse.push({ label: 'Favorites', n: count(r => r.favorite), hash: '#/fav' });
+  const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
+  const cell = r => r ? `<div>${r.image ? `<img src="${esc(imgUrl(r))}" alt="" loading="lazy">` : placeholder(r)}</div>` : '<div></div>';
+  $('#home').innerHTML = `
+    ${going.length ? `<div class="sec-head"><h2>On the hook</h2><button data-go="#/progress">See all</button></div>
+    <div class="shelf">${going.slice(0, 8).map(tileHtml).join('')}</div>` : ''}
+    <div class="sec-head"><h2>Recently saved</h2><button data-go="#/all">See all</button></div>
+    <div class="shelf">${recent.map(tileHtml).join('')}</div>
+    <div class="sec-head"><h2>Your collections</h2></div>
+    <div class="books">
+      ${books.map(({ b, rs }) => `<button class="book" data-go="#/book/${esc(b.id)}"><div class="collage">${[0, 1, 2, 3].map(i => cell(rs[i])).join('')}</div><div class="bt">${esc(b.name)}</div><div class="bc">${rs.length} pattern${rs.length === 1 ? '' : 's'}</div></button>`).join('')}
+      <button class="book new" data-action="new-book">${icon('plus')}New collection</button>
+    </div>
+    <div class="sec-head"><h2>Browse</h2></div>
+    <div class="browse">${browse.map(x => `<button data-go="${x.hash}"><b>${esc(x.label)}</b><span>${x.n}</span></button>`).join('')}</div>
+    ${needs ? `<div class="sec-head"><h2>Need a pattern</h2></div><button class="inbox" data-go="#/needs"><span class="num">${needs}</span><span class="t"><b>${needs} saved post${needs === 1 ? '' : 's'}</b><small>Add screenshots, the PDF, or the pattern text to finish ${needs === 1 ? 'it' : 'them'}</small></span>${icon('chev')}</button>` : ''}
+    <button class="all-btn" data-go="#/all">All ${list.length} patterns</button>`;
+}
+
+function renderLibrary() {
+  const v = state.view;
+  const searching = !!state.q.trim();
+  const isHome = v.kind === 'home' && !searching;
+  const n = state.recipes.length;
+  const connected = !!(apiBase() && state.pw);
+  $('#libBack').classList.toggle('hidden', v.kind === 'home');
+  $('#libMore').classList.toggle('hidden', v.kind !== 'book');
+  $('#libTitle').textContent = v.kind === 'home' ? 'Pattern Box' : v.title;
+  $('.masthead').classList.toggle('sub', v.kind !== 'home');
+  $('#openSettings').classList.toggle('hidden', v.kind !== 'home');
+  $('#q').placeholder = v.kind === 'home' ? (n ? `Search ${n} patterns, yarn or stitches` : 'Search patterns, yarn or stitches') : `Search ${v.title.toLowerCase()}`;
+  $('#home').classList.toggle('hidden', !isHome || !n || !connected);
+  $('#listView').classList.toggle('hidden', isHome || !connected);
+  let list = [];
+  if (isHome) {
+    $('#count').textContent = '';
+    if (n) renderHome();
+  } else {
+    const eff = v.kind === 'home' ? { kind: 'all' } : v;
+    const useChips = eff.kind === 'all';
+    renderChips(useChips);
+    list = filtered(eff, useChips);
+    const base = state.recipes.filter(r => inView(r, eff)).length;
+    $('#count').textContent = v.kind === 'home' ? '' : `${base} pattern${base === 1 ? '' : 's'}`;
+    const narrowing = searching || (useChips && (state.protein || state.meal || state.favOnly));
+    $('#resultInfo').textContent = narrowing ? `${list.length} match${list.length === 1 ? '' : 'es'}` : '';
+    $('#sort').value = state.sort;
+    $('#sort').parentElement.classList.toggle('hidden', searching || !list.length);
+    $('#grid').innerHTML = list.map(tileHtml).join('');
+  }
+  const empty = $('#empty');
+  const show = html => { empty.innerHTML = html; empty.classList.remove('hidden'); };
+  if (!connected) show(`<h2>Connect your Pattern Box</h2><p>Use the same server address and password as Recipe Box, and your patterns will show up here.</p><button class="btn primary" data-action="settings">Open Settings</button>`);
+  else if (!n) show(`<h2>No patterns yet</h2><p>Share a crochet reel or post to your “Save Recipe” shortcut and it lands here, or tap Add pattern to paste a link, PDF or screenshots.</p>`);
+  else if (!isHome && !list.length) {
+    if (searching || state.protein || state.meal || state.favOnly) show(`<h2>Nothing matches</h2><p>Try fewer words, or separate ingredients with commas, like “chicken, rice”.</p><button class="btn quiet" data-action="clear-filters">Clear search and filters</button>`);
+    else if (v.kind === 'book') show(`<h2>This collection is empty</h2><p>Open any pattern and tap the bookmark to add it here.</p>`);
+    else if (v.kind === 'needs') show(`<h2>Nothing waiting</h2><p>Every saved post has its pattern.</p>`);
+    else show(`<h2>Nothing here yet</h2><p>Patterns show up here as you save them.</p>`);
+  } else empty.classList.add('hidden');
+}
+
+function newBookSheet(onMade) {
+  const s = sheet(`<div class="grab"></div><h2>New collection</h2><p class="sub">Group patterns any way you like, such as Christmas gifts, market prep or baby things.</p>
+    <div class="field"><label for="bookName">Name</label><input class="input" id="bookName" maxlength="40" placeholder="Christmas gifts"></div>
+    <div class="actions"><button class="btn primary" data-m="make">Create collection</button></div>`, async (m, close) => {
+    if (m !== 'make') return;
+    const name = $('#bookName', s.el).value.trim();
+    if (!name) { toast('Type a name for the collection.'); return; }
+    if (state.books.some(b => b.name.toLowerCase() === name.toLowerCase())) { toast('You already have a collection with that name.'); return; }
+    const b = { id: 'b' + Math.random().toString(36).slice(2, 10), name };
+    state.books.push(b);
+    close();
+    try { await saveBooks(); } catch (e) { toast(e.message); }
+    renderLibrary();
+    if (onMade) onMade(b); else toast(`Created “${name}”. Open a pattern and tap the bookmark to add it.`, 4200);
+  });
+}
+
+function collectionSheet(r) {
+  const sel = new Set(r.collections || []);
+  const body = () => `<div class="grab"></div><h2>Save to a collection</h2><p class="sub">${esc(r.title)}</p>
+    ${state.books.length ? state.books.map(b => `<button class="menu-item" role="menuitemcheckbox" aria-checked="${sel.has(b.id)}" data-m="t:${esc(b.id)}">${icon('book')}<span>${esc(b.name)}</span><span class="check">${icon('check')}</span></button>`).join('') : '<p class="sub">You don’t have any collections yet.</p>'}
+    <button class="menu-item" data-m="new">${icon('plus')}<span>New collection</span></button>
+    <div class="actions"><button class="btn primary" data-m="done">Done</button></div>`;
+  const s = sheet(body(), async (m, close) => {
+    if (m.startsWith('t:')) { const id = m.slice(2); sel.has(id) ? sel.delete(id) : sel.add(id); s.el.querySelector('.sheet').innerHTML = body(); return; }
+    if (m === 'new') { close(); newBookSheet(b => { r.collections = [...sel, b.id]; finish(); }); return; }
+    if (m === 'done') { close(); r.collections = [...sel]; finish(); }
+  });
+  async function finish() {
+    rerenderOpenRecipe();
+    renderLibrary();
+    try { await saveRecipe(r); toast('Collections updated'); } catch (e) { toast(e.message); }
+  }
+}
+
+function bookMenu(id) {
+  const b = bookById(id);
+  if (!b) return;
+  sheet(`<div class="grab"></div><h2>${esc(b.name)}</h2>
+    <button class="menu-item" data-m="rename">${icon('edit')}<span>Rename collection</span></button>
+    <button class="menu-item danger" data-m="delete">${icon('trash')}<span>Delete collection<small>The patterns stay in your Pattern Box</small></span></button>`, (m, close) => {
+    close();
+    if (m === 'rename') {
+      const s = sheet(`<div class="grab"></div><h2>Rename collection</h2>
+        <div class="field"><label for="bookName">Name</label><input class="input" id="bookName" maxlength="40" value="${esc(b.name)}"></div>
+        <div class="actions"><button class="btn primary" data-m="save">Save</button></div>`, async (mm, close2) => {
+        if (mm !== 'save') return;
+        const name = $('#bookName', s.el).value.trim();
+        if (!name) { toast('Type a name for the collection.'); return; }
+        b.name = name; close2();
+        state.view = viewFromHash(state.libHash);
+        renderLibrary();
+        try { await saveBooks(); } catch (e) { toast(e.message); }
+      });
+    }
+    if (m === 'delete') {
+      confirmSheet(`Delete “${b.name}”?`, 'The collection goes away. Its patterns stay in your Pattern Box.', 'Delete collection', async () => {
+        state.books = state.books.filter(x => x.id !== id);
+        const affected = state.recipes.filter(r => inBook(r, id));
+        go('#/');
+        try {
+          await saveBooks();
+          for (const r of affected) { r.collections = r.collections.filter(x => x !== id); await saveRecipe(r); }
+          toast('Collection deleted');
+        } catch (e) { toast(e.message); }
+        renderLibrary();
+      });
+    }
+  });
+}
+
+/* ================================================================ routing */
+function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
+const goBack = () => go(state.libHash || '#/');
+function route() {
+  const h = location.hash || '#/';
+  const root = $('#pageRoot');
+  closeCook();
+  clearInterval(bulkTimer);
+  let m;
+  if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = recipePage(r); bindRecipe(r); return; } }
+  if ((m = h.match(/^#\/edit\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = editPage(r); bindEdit(r); return; } }
+  if (h === '#/new') { const r = blankRecipe(); root.innerHTML = editPage(r, true); bindEdit(r, true); return; }
+  if ((m = h.match(/^#\/cook\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = ''; openCook(r); return; } }
+  if (h === '#/settings') { root.innerHTML = settingsPage(); bindSettings(); return; }
+  if (h === '#/bulk') { root.innerHTML = bulkPage(); bindBulk(); return; }
+  root.innerHTML = '';
+  document.title = 'Pattern Box';
+  const changed = state.libHash !== h;
+  state.libHash = h;
+  state.view = viewFromHash(h);
+  if (changed) { state.protein = ''; state.meal = ''; state.favOnly = false; }
+  renderLibrary();
+  if (changed) window.scrollTo(0, 0);
+}
+const byId = id => state.recipes.find(r => r.id === id);
+function rerenderOpenRecipe() {
+  const m = (location.hash || '').match(/^#\/r\/([\w-]+)/);
+  if (m) { const pg = $('.page'); const y = pg ? pg.scrollTop : 0; route(); const pg2 = $('.page'); if (pg2) pg2.scrollTop = y; }
+}
+
+/* ================================================================ pattern page */
+let progressTimer = null;
+function saveProgressSoon(r) {
+  upsertLocal(r);
+  clearTimeout(progressTimer);
+  progressTimer = setTimeout(() => { saveRecipe(r).catch(err => toast(err.message)); }, 2000);
+}
+function firstOpenRow(r) {
+  const p = r.progress || {};
+  return rowKeys(r).find(k => !p[k]) || null;
+}
+
+function recipePage(r) {
+  document.title = r.title + ' — Pattern Box';
+  const p = r.progress || {};
+  const pr = progressOf(r);
+  const tab = state.tab[r.id] || (pr.done ? 'pattern' : 'materials');
+  const books = (r.collections || []).map(bookById).filter(Boolean);
+  const next = firstOpenRow(r);
+
+  const who = r.designer || (r.sourceUrl ? r.sourceName : '');
+  const plat = sourceLabel(r);
+  const link = r.patternUrl || r.sourceUrl;
+  const from = link
+    ? `<p class="from">Pattern by <a href="${esc(link)}" target="_blank" rel="noopener">${esc(who || plat || 'the designer')}</a>${plat && who && plat !== who ? ` on ${esc(plat)}` : ''}</p>`
+    : (who ? `<p class="from">Pattern by ${esc(who)}</p>` : '');
+
+  const needs = r.status === 'needs_recipe' ? `<div class="needs-box">
+      <p><b>The pattern wasn’t in this post.</b><br>${esc(r.statusNote || 'Add screenshots, the pattern PDF, or paste the pattern text.')}</p>
+      <div class="row">
+        <button class="btn red" data-action="fix">${icon('photo')}Add screenshots, PDF or text</button>
+        ${r.sourceUrl ? `<button class="btn quiet" data-action="retry">Try again</button><a class="btn quiet" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${icon('open')}Open post</a>` : ''}
+      </div></div>` : '';
+
+  const facts = r.status === 'needs_recipe' ? '' : `<dl class="facts">
+      <div><dt>Skill</dt><dd>${esc(r.skill || '—')}</dd></div>
+      <div><dt>Hook</dt><dd>${esc(r.hook || '—')}</dd></div>
+      <div><dt>Yarn</dt><dd>${esc(r.yarnWeight || '—')}</dd></div>
+    </dl>`;
+
+  const bar = pr.total ? `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${pr.total}" aria-valuenow="${pr.done}" aria-label="Rows finished"><div style="width:${Math.round(pr.done / pr.total * 100)}%"></div></div>
+    <p class="prog-label">${pr.done ? `${pr.done} of ${pr.total} rows done` : `${pr.total} rows`}${pr.done ? ' · <button class="linkish" data-action="reset">Start over</button>' : ''}</p>` : '';
+
+  const yarnList = (r.yarns || []).map(y => `<li><span class="itxt"><span class="full"><b>${esc(y.name || 'Yarn')}</b>${y.color ? `, ${esc(y.color)}` : ''}${y.amount ? ` <span class="note">(${esc(y.amount)})</span>` : ''}</span></span></li>`).join('');
+  const other = (r.otherMaterials || []).map(m => `<li><span class="itxt"><span class="full">${esc(m)}</span></span></li>`).join('');
+  const abbr = (r.abbreviations || []).map(a => `<li><span class="itxt"><span class="q">${esc(a.abbr)}</span><span>${esc(a.meaning)}</span></span></li>`).join('');
+  const materials = `
+    ${yarnList ? `<h3>Yarn</h3><ul class="mat">${yarnList}</ul>` : ''}
+    ${r.hook ? `<h3>Hook</h3><ul class="mat"><li><span class="itxt"><span class="full">${esc(r.hook)}</span></span></li></ul>` : ''}
+    ${other ? `<h3>You’ll also need</h3><ul class="mat">${other}</ul>` : ''}
+    ${r.gauge ? `<h3>Gauge</h3><p class="plain">${esc(r.gauge)}</p>` : ''}
+    ${r.finishedSize ? `<h3>Finished size</h3><p class="plain">${esc(r.finishedSize)}</p>` : ''}
+    ${abbr ? `<h3>Abbreviations</h3><ul class="mat">${abbr}</ul>` : ''}`;
+
+  const rows = (r.sections || []).map((sec, si) => `<h3>${esc(sec.name)}</h3><ul class="ing rows">${(sec.rows || []).map((row, ri) => {
+    const k = si + ':' + ri;
+    return `<li class="${k === next && pr.done ? 'next' : ''}"><label><input type="checkbox" data-row="${k}" ${p[k] ? 'checked' : ''}><span class="box">${icon('check')}</span>
+      <span class="itxt rowtxt">${row.label ? `<span class="q">${esc(row.label)}</span>` : ''}<span class="${row.label ? '' : 'full'}">${esc(row.text)}${row.stitchCount ? ` <span class="sts">${row.stitchCount}</span>` : ''}</span></span></label></li>`;
+  }).join('')}</ul>`).join('');
+
+  const notes = `${r.notes ? `<p class="notes">${esc(r.notes)}</p>` : '<p class="plain">No notes yet. Tap ⋯ then Edit to add your own.</p>'}
+    ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}`;
+
+  const hasMat = materials.trim().length > 0;
+  return `<section class="page" aria-label="${esc(r.title)}">
+    <div class="rc-hero">
+      ${r.image ? `<img src="${esc(imgUrl(r))}" alt="">` : placeholder(r)}
+      <div class="rc-top">
+        <button class="round" data-action="back" aria-label="Back to patterns">${icon('back')}</button>
+        <div class="grp">
+          ${r.status === 'needs_recipe' ? '' : `<button class="round ${(r.collections || []).length ? 'book-on' : ''}" data-action="books" aria-label="Save to a collection">${icon((r.collections || []).length ? 'book-f' : 'book')}</button>`}
+          <button class="round ${r.favorite ? 'on' : ''}" data-action="fav" aria-label="${r.favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${!!r.favorite}">${icon(r.favorite ? 'heart-f' : 'heart')}</button>
+          <button class="round" data-action="menu" aria-label="More options">${icon('more')}</button>
+        </div>
+      </div>
+    </div>
+    <article class="rc">
+      ${from}
+      <h1>${esc(r.title)}</h1>
+      ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
+      ${books.length ? `<div class="inbooks">${books.map(b => `<button data-gobook="${esc(b.id)}">${esc(b.name)}</button>`).join('')}</div>` : ''}
+      ${needs}
+      ${facts}
+      ${bar}
+      ${r.status === 'needs_recipe' ? '' : `<div class="tabs" role="tablist">
+        <button role="tab" data-tab="materials" aria-selected="${tab === 'materials'}">Materials</button>
+        <button role="tab" data-tab="pattern" aria-selected="${tab === 'pattern'}">Pattern</button>
+        <button role="tab" data-tab="notes" aria-selected="${tab === 'notes'}">Notes</button>
+      </div>
+      ${tab === 'materials' ? (hasMat ? materials : '<p class="plain">No materials listed. Tap ⋯ then Edit to add them.</p>') : ''}
+      ${tab === 'pattern' ? rows : ''}
+      ${tab === 'notes' ? notes : ''}`}
+    </article>
+    ${r.status === 'needs_recipe' || !pr.total ? '' : `<div class="dock">
+      <button class="btn red" data-action="cook">${icon('hook')}${pr.done ? (pr.done === pr.total ? 'Look back through rows' : 'Keep going') : 'Start crocheting'}</button>
+      <button class="btn quiet share" data-action="share" aria-label="Share pattern">${icon('share')}</button>
+    </div>`}
+  </section>`;
+}
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } }
+
+function bindRecipe(r) {
+  const pg = $('.page');
+  pg.addEventListener('change', e => {
+    const k = e.target.dataset.row;
+    if (k == null) return;
+    r.progress = { ...(r.progress || {}) };
+    if (e.target.checked) r.progress[k] = true; else delete r.progress[k];
+    saveProgressSoon(r);
+    const y = pg.scrollTop; route(); $('.page').scrollTop = y;
+    renderLibrary();
+  });
+  let lastHeroTap = 0;
+  pg.addEventListener('click', async e => {
+    const hero = e.target.closest('.rc-hero');
+    if (hero && !e.target.closest('button, a')) {
+      const now = Date.now();
+      if (now - lastHeroTap < 320) { lastHeroTap = 0; toggleFavorite(r.id, hero); } else lastHeroTap = now;
+      return;
+    }
+    const tb = e.target.closest('[data-tab]');
+    if (tb) { state.tab[r.id] = tb.dataset.tab; const y = pg.scrollTop; route(); $('.page').scrollTop = y; return; }
+    const gb = e.target.closest('[data-gobook]');
+    if (gb) { go('#/book/' + gb.dataset.gobook); return; }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'back') goBack();
+    if (act === 'books') collectionSheet(r);
+    if (act === 'cook') go('#/cook/' + r.id);
+    if (act === 'share') shareMenu(r);
+    if (act === 'menu') recipeMenu(r);
+    if (act === 'fix') openAdd({ recipe: r });
+    if (act === 'retry') runImport({ recipeId: r.id });
+    if (act === 'reset') {
+      confirmSheet('Start this pattern over?', 'All rows will be unchecked.', 'Start over', () => {
+        r.progress = {}; r.counter = 0; saveProgressSoon(r); route(); renderLibrary();
+      });
+    }
+    if (act === 'fav') {
+      r.favorite = !r.favorite;
+      const y = pg.scrollTop; route(); $('.page').scrollTop = y;
+      renderLibrary();
+      try { await saveRecipe(r); } catch (err) { toast(err.message); }
+    }
+  });
+}
+
+function recipeMenu(r) {
+  sheet(`<div class="grab"></div>
+    <button class="menu-item" data-m="edit">${icon('edit')}<span>Edit pattern</span></button>
+    <button class="menu-item" data-m="redo">${icon('photo')}<span>Re-read with screenshots or text<small>Add screenshots or paste the caption to fix the ingredients</small></span></button>
+    ${r.sourceUrl ? `<a class="menu-item" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener" data-m="open">${icon('open')}<span>Open the original post</span></a>` : ''}
+    <button class="menu-item danger" data-m="delete">${icon('trash')}<span>Delete pattern</span></button>`, async (m, close) => {
+    if (m === 'edit') { close(); go('#/edit/' + r.id); }
+    if (m === 'redo') { close(); openAdd({ recipe: r }); }
+    if (m === 'open') close();
+    if (m === 'delete') {
+      close();
+      confirmSheet(`Delete “${r.title}”?`, 'This removes it from your Pattern Box. It can’t be undone.', 'Delete pattern', async () => {
+        try {
+          await api('/api/recipes/' + r.id, { method: 'DELETE' });
+          state.recipes = state.recipes.filter(x => x.id !== r.id);
+          LS.set('pb.cache', state.recipes);
+          renderLibrary();
+          goBack();
+          toast('Pattern deleted');
+        } catch (err) { toast(err.message); }
+      });
+    }
+  });
+}
+
+function shareMenu(r) {
+  sheet(`<div class="grab"></div>
+    <h2>Share “${esc(r.title)}”</h2>
+    <p class="sub">Whoever you send it to doesn’t need the app.</p>
+    <button class="menu-item" data-m="link">${icon('link')}<span>Send a link<small>Opens as a pattern page in any browser</small></span></button>
+    <button class="menu-item" data-m="text">${icon('text')}<span>Send as text<small>Ingredients and steps in a message</small></span></button>`, async (m, close) => {
+    close();
+    if (m === 'link') {
+      try {
+        const d = await api('/api/share/' + r.id, { method: 'POST' });
+        await shareOut({ title: r.title, text: r.title, url: d.url });
+      } catch (err) { toast(err.message); }
+    }
+    if (m === 'text') await shareOut({ title: r.title, text: recipeText(r) });
+  });
+}
+
+async function shareOut(data) {
+  if (navigator.share) {
+    try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(data.url ? data.url : data.text);
+    toast(data.url ? 'Link copied' : 'Pattern copied');
+  } catch { toast('Sharing isn’t available here.'); }
+}
+
+function recipeText(r) {
+  const out = [r.title.toUpperCase()];
+  if (r.designer) out.push('Pattern by ' + r.designer);
+  const facts = [r.skill, r.hook && 'Hook ' + r.hook, r.yarnWeight].filter(Boolean);
+  if (facts.length) out.push(facts.join(', '));
+  if ((r.yarns || []).length || (r.otherMaterials || []).length) {
+    out.push('', 'MATERIALS');
+    (r.yarns || []).forEach(y => out.push('• ' + [y.name, y.color].filter(Boolean).join(', ') + (y.amount ? ` (${y.amount})` : '')));
+    (r.otherMaterials || []).forEach(m => out.push('• ' + m));
+  }
+  if ((r.abbreviations || []).length) { out.push('', 'ABBREVIATIONS'); r.abbreviations.forEach(a => out.push(`${a.abbr} = ${a.meaning}`)); }
+  (r.sections || []).forEach(sec => {
+    out.push('', sec.name.toUpperCase());
+    sec.rows.forEach(row => out.push((row.label ? row.label + ': ' : '') + row.text + (row.stitchCount ? ` (${row.stitchCount})` : '')));
+  });
+  if (r.notes) out.push('', 'NOTES', r.notes);
+  if (r.sourceUrl) out.push('', 'Original: ' + (r.patternUrl || r.sourceUrl));
+  return out.join('\n');
+}
+
+/* ================================================================ sheets & toasts */
+function sheet(html, onPick) {
+  const root = $('#overlayRoot');
+  const scrim = document.createElement('div');
+  scrim.className = 'scrim';
+  scrim.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  root.appendChild(scrim);
+  const close = () => scrim.remove();
+  scrim.addEventListener('click', e => {
+    if (e.target === scrim) return close();
+    const item = e.target.closest('[data-m]');
+    if (item && onPick) onPick(item.dataset.m, close, e);
+  });
+  const first = scrim.querySelector('button, input, textarea');
+  if (first && first.tagName !== 'BUTTON') setTimeout(() => first.focus(), 60);
+  return { el: scrim, close };
+}
+function confirmSheet(title, text, label, fn) {
+  sheet(`<div class="grab"></div><h2>${esc(title)}</h2><p class="sub">${esc(text)}</p>
+    <div class="actions"><button class="btn red" data-m="yes">${esc(label)}</button><button class="btn quiet" data-m="no">Cancel</button></div>`,
+    (m, close) => { close(); if (m === 'yes') fn(); });
+}
+let toastTimer;
+function toast(msg, ms = 3200) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), ms);
+}
+function working(title, steps) {
+  const el = document.createElement('div');
+  el.className = 'working';
+  el.innerHTML = `<div class="box" role="status" aria-live="polite"><div class="card-anim"><i></i><i></i><i></i></div><p>${esc(title)}</p><small></small></div>`;
+  document.body.appendChild(el);
+  let i = 0;
+  const small = el.querySelector('small');
+  small.textContent = steps[0] || '';
+  const timer = setInterval(() => { i = Math.min(i + 1, steps.length - 1); small.textContent = steps[i]; }, 3500);
+  return () => { clearInterval(timer); el.remove(); };
+}
+
+/* ================================================================ add / import */
+async function fileToPdf(file) {
+  if (file.size > 4.5 * 1024 * 1024) throw new Error('That PDF is over 4.5 MB. Try screenshots of the pattern pages instead.');
+  const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = () => rej(new Error('That PDF couldn’t be read.')); fr.readAsDataURL(file); });
+  return { data, mime: 'application/pdf', preview: '' };
+}
+async function fileToJpeg(file, max = 1600, quality = 0.82) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('That file isn’t a photo this phone can read.')); im.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', quality));
+    const dataUrl = c.toDataURL('image/jpeg', quality);
+    return { blob, preview: dataUrl, data: dataUrl.split(',')[1], mime: 'image/jpeg' };
+  } finally { URL.revokeObjectURL(url); }
+}
+
+function openAdd(opts = {}) {
+  if (!apiBase() || !state.pw) { toast('Add your server address and password first.'); go('#/settings'); return; }
+  const fix = opts.recipe || null;
+  const photos = [];
+  const s = sheet(`<div class="grab"></div>
+    <h2>${fix ? 'Add the pattern' : 'Add a pattern'}</h2>
+    <p class="sub">${fix ? 'Screenshots of the pattern or the PDF work best. You can also paste the caption or pattern text.' : 'Paste a link from Instagram, TikTok, Pinterest, a blog or any pattern site. Add the caption, screenshots or the PDF if the post doesn’t include the pattern.'}</p>
+    ${fix ? '' : `<div class="field"><label for="addUrl">Link</label>
+      <div class="inrow"><input class="input" id="addUrl" type="url" inputmode="url" placeholder="https://" autocomplete="off" value="${esc(opts.url || '')}">
+      <button class="btn quiet" id="pasteBtn" type="button">Paste</button></div></div>`}
+    <div class="field"><label for="addText">Caption or pattern text <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+      <textarea class="textarea" id="addText" placeholder="Paste the caption or the pattern">${esc(opts.text || '')}</textarea></div>
+    <div class="field"><span class="lbl">Screenshots, photos or a PDF <span style="font-weight:400;color:var(--soft)">(optional)</span></span>
+      <label class="btn quiet" style="width:100%">${icon('photo')}Choose photos or PDF<input id="addPhotos" type="file" accept="image/*,application/pdf" multiple class="sr"></label>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="hint">Up to 6. PDFs work too. A photo of the finished project becomes the pattern picture.</div></div>
+    <div class="actions">
+      <button class="btn red" id="doImport">${fix ? 'Read pattern' : 'Save pattern'}</button>
+      ${fix ? '' : '<button class="linkbtn" id="bulkIt">Add many links at once</button><button class="linkbtn" id="typeIt">Type a pattern in yourself</button>'}
+    </div>`);
+  const el = s.el;
+  const thumbs = $('#thumbs', el);
+  const drawThumbs = () => {
+    thumbs.innerHTML = photos.map((p, i) => `<div>${p.mime === 'application/pdf' ? '<span class="pdf-tag">PDF</span>' : `<img src="${p.preview}" alt="Photo ${i + 1}">`}<button data-rm="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button></div>`).join('');
+  };
+  thumbs.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { photos.splice(+b.dataset.rm, 1); drawThumbs(); } });
+  $('#addPhotos', el).addEventListener('change', async e => {
+    for (const f of [...e.target.files].slice(0, 6 - photos.length)) {
+      try { photos.push(f.type === 'application/pdf' ? await fileToPdf(f) : await fileToJpeg(f)); } catch (err) { toast(err.message); }
+    }
+    e.target.value = '';
+    drawThumbs();
+  });
+  const paste = $('#pasteBtn', el);
+  if (paste) paste.addEventListener('click', async () => {
+    try { const t = await navigator.clipboard.readText(); if (t) $('#addUrl', el).value = t.trim(); }
+    catch { toast('Tap and hold in the box, then tap Paste.'); }
+  });
+  const typeIt = $('#typeIt', el);
+  if (typeIt) typeIt.addEventListener('click', () => { s.close(); go('#/new'); });
+  const bulkIt = $('#bulkIt', el);
+  if (bulkIt) bulkIt.addEventListener('click', () => { s.close(); go('#/bulk'); });
+  $('#doImport', el).addEventListener('click', async () => {
+    const url = fix ? '' : $('#addUrl', el).value.trim();
+    const text = $('#addText', el).value.trim();
+    if (!url && !text && !photos.length) { toast(fix ? 'Add screenshots, a PDF, or paste the pattern text.' : 'Paste a link, some text, or add photos.'); return; }
+    s.close();
+    await runImport({ url, text, images: photos.map(p => ({ mime: p.mime, data: p.data })), recipeId: fix ? fix.id : undefined });
+  });
+}
+
+async function runImport(payload) {
+  const done = working('Making your pattern card', ['Opening the post…', 'Reading the materials…', 'Writing out the rows…', 'Still working, videos and PDFs take longer…']);
+  try {
+    const d = await api('/api/import', { method: 'POST', body: payload });
+    done();
+    if (d.status === 'not_food' || !d.recipe) { toast(d.message || 'That post isn’t a recipe, so nothing was saved.', 4200); return; }
+    upsertLocal(d.recipe);
+    renderLibrary();
+    go('#/r/' + d.recipe.id);
+    if (d.status === 'exists') toast('Already in your Pattern Box');
+    else if (d.status === 'needs_recipe') toast('Saved the link, but the recipe wasn’t in the post', 4200);
+    else toast('Saved to your Pattern Box');
+  } catch (e) {
+    done();
+    toast(e.message, 5000);
+  }
+}
+
+/* ================================================================ editor */
+function blankRecipe() {
+  return { id: 'p' + Math.random().toString(36).slice(2, 12), title: '', description: '', designer: '', sourceUrl: '', platform: 'text', craft: 'Crochet', category: '', skill: '', yarnWeight: '', yarns: [], hook: '', otherMaterials: [], gauge: '', finishedSize: '', abbreviations: [], sections: [], notes: '', tags: [], favorite: false, status: 'ok', createdAt: Date.now() };
+}
+const ROW_LABEL = /^((?:rnds?|rows?|rounds?|r)\.?\s*[\d][\d\s,–\-&+to]*)\s*[:.)-]\s*(.+)$/i;
+function linesFromSections(list) {
+  const out = [];
+  (list || []).forEach(sec => {
+    if ((list || []).length > 1 || (sec.name && sec.name !== 'Pattern')) out.push(sec.name + ':');
+    (sec.rows || []).forEach(row => out.push((row.label ? row.label + ': ' : '') + row.text + (row.stitchCount ? ` (${row.stitchCount})` : '')));
+  });
+  return out.join('\n');
+}
+function parseSections(t) {
+  const out = [];
+  let cur = null;
+  const ensure = () => { if (!cur) { cur = { name: 'Pattern', rows: [] }; out.push(cur); } return cur; };
+  for (const raw of t.split('\n')) {
+    const l = raw.trim();
+    if (!l) continue;
+    const m = l.match(ROW_LABEL);
+    if (!m && /:\s*$/.test(l) && l.length < 60) { cur = { name: l.replace(/:\s*$/, ''), rows: [] }; out.push(cur); continue; }
+    let label = m ? m[1].trim().replace(/\s+/g, ' ') : '';
+    let text = m ? m[2].trim() : l;
+    let stitchCount = null;
+    const sc = text.match(/\((\d+)(?:\s*sts?)?\)\s*$/i) || text.match(/\[(\d+)(?:\s*sts?)?\]\s*$/i);
+    if (sc) { stitchCount = Number(sc[1]); text = text.slice(0, sc.index).trim(); }
+    ensure().rows.push({ label, text, stitchCount });
+  }
+  return out.filter(s => s.rows.length);
+}
+function parseYarns(t) {
+  return t.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const amt = l.match(/\(([^)]+)\)\s*$/);
+    const body = amt ? l.slice(0, amt.index).trim() : l;
+    const [name, ...rest] = body.split(',');
+    return { name: name.trim(), color: rest.join(',').trim(), amount: amt ? amt[1].trim() : '' };
+  });
+}
+function parseAbbr(t) {
+  return t.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^([^=:\-–]+?)\s*(?:=|:|–|-)\s*(.+)$/);
+    return m ? { abbr: m[1].trim(), meaning: m[2].trim() } : { abbr: l, meaning: '' };
+  });
+}
+
+function editPage(r, isNew) {
+  const chipSet = (list, chosen, attr) => list.map(x => `<button type="button" class="chip" aria-pressed="${chosen === x}" data-${attr}="${esc(x)}">${esc(x)}</button>`).join('');
+  return `<section class="page">
+    <div class="pagebar">
+      <button class="icon-btn" data-action="cancel" aria-label="Cancel">${icon('x')}</button>
+      <h2>${isNew ? 'New pattern' : 'Edit pattern'}</h2>
+      <button class="btn primary" data-action="save" style="height:40px">Save</button>
+    </div>
+    <form class="edit" onsubmit="return false">
+      <div class="panel">
+        <div class="field"><label for="eTitle">Name</label><input class="input" id="eTitle" value="${esc(r.title)}" placeholder="Mini bumblebee"></div>
+        <div class="field"><label for="eDesc">Short description</label><textarea class="textarea" id="eDesc" style="min-height:64px">${esc(r.description)}</textarea></div>
+        <div class="field"><label for="eDesigner">Designer</label><input class="input" id="eDesigner" value="${esc(r.designer || '')}"></div>
+        ${isNew ? '' : `<div class="field"><span class="lbl">Photo</span><div class="photo-row"><div class="pv">${r.image ? `<img src="${esc(imgUrl(r))}" alt="">` : placeholder(r)}</div>
+          <label class="btn quiet">${icon('photo')}Change photo<input id="ePhoto" type="file" accept="image/*" class="sr"></label></div></div>`}
+      </div>
+      <div class="panel">
+        <div class="field"><span class="lbl">Type</span><div class="toggle-chips" id="eCat">${chipSet(CATEGORIES, r.category, 'p')}</div></div>
+        <div class="field"><span class="lbl">Skill level</span><div class="toggle-chips" id="eSkill">${chipSet(SKILLS, r.skill, 'p')}</div></div>
+        <div class="field"><span class="lbl">Craft</span><div class="toggle-chips" id="eCraft">${chipSet(CRAFTS, r.craft || 'Crochet', 'p')}</div></div>
+      </div>
+      <div class="panel">
+        <div class="two" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label for="eHook">Hook</label><input class="input" id="eHook" value="${esc(r.hook || '')}" placeholder="5.0 mm (H-8)"></div>
+          <div class="field"><label for="eWeight">Yarn weight</label><input class="input" id="eWeight" value="${esc(r.yarnWeight || '')}" placeholder="Worsted (4)"></div>
+        </div>
+        <div class="field"><label for="eYarns">Yarn</label><textarea class="textarea" id="eYarns" placeholder="Brand and line, color (amount)">${esc((r.yarns || []).map(y => [y.name, y.color].filter(Boolean).join(', ') + (y.amount ? ` (${y.amount})` : '')).join('\n'))}</textarea>
+          <div class="hint">One yarn per line, like “Bernat Blanket, Lilac (1 skein)”.</div></div>
+        <div class="field"><label for="eOther">Other materials</label><textarea class="textarea" id="eOther" placeholder="Fiberfill&#10;8 mm safety eyes">${esc((r.otherMaterials || []).join('\n'))}</textarea></div>
+        <div class="two" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label for="eGauge">Gauge</label><input class="input" id="eGauge" value="${esc(r.gauge || '')}"></div>
+          <div class="field"><label for="eSize">Finished size</label><input class="input" id="eSize" value="${esc(r.finishedSize || '')}"></div>
+        </div>
+        <div class="field"><label for="eAbbr">Abbreviations</label><textarea class="textarea" id="eAbbr" placeholder="sc = single crochet">${esc((r.abbreviations || []).map(a => `${a.abbr} = ${a.meaning}`).join('\n'))}</textarea></div>
+      </div>
+      <div class="panel">
+        <div class="field"><label for="ePattern">Pattern</label><textarea class="textarea" id="ePattern" style="min-height:260px" placeholder="Body:&#10;Rnd 1: 6 sc in MR (6)&#10;Rnd 2: inc around (12)">${esc(linesFromSections(r.sections))}</textarea>
+          <div class="hint">One row per line. Start a part with a line ending in a colon, like “Head:”. A number in parentheses at the end is the stitch count.</div></div>
+        <div class="field"><label for="eNotes">Notes</label><textarea class="textarea" id="eNotes">${esc(r.notes)}</textarea></div>
+        <div class="field"><label for="eTags">Tags</label><input class="input" id="eTags" value="${esc((r.tags || []).join(', '))}" placeholder="no sew, gift"><div class="hint">Separate with commas.</div></div>
+        <div class="field"><label for="eSrc">Original link</label><input class="input" id="eSrc" type="url" value="${esc(r.sourceUrl)}"></div>
+      </div>
+      ${isNew ? '' : `<button type="button" class="btn danger" data-action="delete" style="width:100%">${icon('trash')}Delete pattern</button>`}
+    </form>
+  </section>`;
+}
+
+function bindEdit(r, isNew) {
+  const pg = $('.page');
+  pg.addEventListener('click', async e => {
+    const chip = e.target.closest('.toggle-chips .chip');
+    if (chip) {
+      const on = chip.getAttribute('aria-pressed') !== 'true';
+      chip.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      chip.setAttribute('aria-pressed', String(on));
+      return;
+    }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'cancel') go(isNew ? '#/' : '#/r/' + r.id);
+    if (act === 'delete') {
+      confirmSheet(`Delete “${r.title}”?`, 'This removes it from your Pattern Box. It can’t be undone.', 'Delete pattern', async () => {
+        try { await api('/api/recipes/' + r.id, { method: 'DELETE' }); state.recipes = state.recipes.filter(x => x.id !== r.id); LS.set('pb.cache', state.recipes); renderLibrary(); goBack(); toast('Pattern deleted'); }
+        catch (err) { toast(err.message); }
+      });
+    }
+    if (act === 'save') {
+      const title = $('#eTitle').value.trim();
+      if (!title) { toast('Give the pattern a name.'); $('#eTitle').focus(); return; }
+      const picked = id => { const c = document.querySelector(`#${id} .chip[aria-pressed="true"]`); return c ? c.dataset.p : ''; };
+      const sections = parseSections($('#ePattern').value);
+      const next = {
+        ...r,
+        title,
+        description: $('#eDesc').value.trim(),
+        designer: $('#eDesigner').value.trim(),
+        category: picked('eCat'),
+        skill: picked('eSkill'),
+        craft: picked('eCraft') || 'Crochet',
+        hook: $('#eHook').value.trim(),
+        yarnWeight: $('#eWeight').value.trim(),
+        yarns: parseYarns($('#eYarns').value),
+        otherMaterials: $('#eOther').value.split('\n').map(x => x.trim()).filter(Boolean),
+        gauge: $('#eGauge').value.trim(),
+        finishedSize: $('#eSize').value.trim(),
+        abbreviations: parseAbbr($('#eAbbr').value),
+        sections,
+        notes: $('#eNotes').value.trim(),
+        tags: $('#eTags').value.split(',').map(t => t.trim().toLowerCase()).filter(Boolean),
+        sourceUrl: $('#eSrc').value.trim(),
+        status: sections.length ? 'ok' : r.status,
+        statusNote: sections.length ? '' : r.statusNote,
+      };
+      if (linesFromSections(r.sections) !== linesFromSections(sections)) next.progress = {};
+      a.disabled = true;
+      try {
+        const saved = await saveRecipe(next);
+        renderLibrary();
+        go('#/r/' + saved.id);
+        toast('Saved');
+      } catch (err) { a.disabled = false; toast(err.message); }
+    }
+  });
+  const photo = $('#ePhoto');
+  if (photo) photo.addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const done = working('Saving photo', ['']);
+    try {
+      const j = await fileToJpeg(f, 1400, 0.85);
+      const d = await api('/api/image/' + r.id, { method: 'PUT', body: j.blob, headers: { 'Content-Type': 'image/jpeg' } });
+      upsertLocal(d.recipe);
+      Object.assign(r, { image: d.recipe.image });
+      $('.photo-row .pv').innerHTML = `<img src="${esc(imgUrl(d.recipe))}" alt="">`;
+      renderLibrary();
+    } catch (err) { toast(err.message); }
+    done();
+  });
+}
+
+/* ================================================================ cook mode */
+let wakeLock = null;
+async function startWake() { try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch { /* not allowed */ } }
+function stopWake() { try { if (wakeLock) wakeLock.release(); } catch { /* ignore */ } wakeLock = null; }
+function closeCook() { const c = $('#cookRoot'); if (c) c.remove(); stopWake(); }
+
+function openCook(r) {
+  closeCook();
+  const keys = rowKeys(r);
+  if (!keys.length) { toast('This pattern has no rows yet.'); go('#/r/' + r.id); return; }
+  const rowAt = k => { const [si, ri] = k.split(':').map(Number); return { sec: r.sections[si], row: r.sections[si].rows[ri] }; };
+  let i = Math.max(0, keys.indexOf(firstOpenRow(r) || keys[keys.length - 1]));
+  r.counter = r.counter || 0;
+  const el = document.createElement('div');
+  el.id = 'cookRoot';
+  document.body.appendChild(el);
+  startWake();
+
+  const draw = () => {
+    const k = keys[i];
+    const { sec, row } = rowAt(k);
+    const done = !!(r.progress || {})[k];
+    const pr = progressOf(r);
+    el.innerHTML = `<div class="cook" role="dialog" aria-label="Working on ${esc(r.title)}">
+      <div class="cook-top">
+        <button class="icon-btn" data-c="close" aria-label="Close">${icon('x')}</button>
+        <div class="ttl"><div>${esc(r.title)}</div><small>${esc(sec.name)}, row ${i + 1} of ${keys.length}</small></div>
+        <button class="btn quiet" data-c="mat" style="height:40px">${icon('list')}Materials</button>
+      </div>
+      <div class="progress slim"><div style="width:${Math.round(pr.done / pr.total * 100)}%"></div></div>
+      <div class="cook-body">
+        ${row.label ? `<div class="row-label">${esc(row.label)}${done ? ' <span class="done-tag">Done</span>' : ''}</div>` : (done ? '<div class="row-label"><span class="done-tag">Done</span></div>' : '')}
+        <p class="big">${esc(row.text)}</p>
+        ${row.stitchCount ? `<p class="sts-big">Ends with <b>${row.stitchCount}</b> stitches</p>` : ''}
+        <div class="tally">
+          <button class="tally-minus" data-c="minus" aria-label="Count down">${icon('minus')}</button>
+          <button class="tally-main" data-c="plus" aria-label="Count up"><b>${r.counter}</b><small>tap to count</small></button>
+          <button class="tally-reset" data-c="zero">Reset</button>
+        </div>
+      </div>
+      <div class="cook-nav">
+        <button class="btn quiet" data-c="prev" ${i === 0 ? 'disabled' : ''}>Back</button>
+        <button class="btn primary" data-c="next">${done ? (i === keys.length - 1 ? 'Close' : 'Next row') : (i === keys.length - 1 ? 'Finish' : 'Row done')}</button>
+      </div></div>`;
+  };
+  const showMat = () => {
+    const d = document.createElement('div');
+    d.className = 'cook-ing';
+    const yarn = (r.yarns || []).map(y => `<li>${esc([y.name, y.color].filter(Boolean).join(', '))}${y.amount ? ` (${esc(y.amount)})` : ''}</li>`).join('');
+    const abbr = (r.abbreviations || []).map(a => `<li><b>${esc(a.abbr)}</b> ${esc(a.meaning)}</li>`).join('');
+    d.innerHTML = `<div class="pagebar" style="padding-left:0;padding-right:0"><h2>Materials</h2><button class="icon-btn" aria-label="Close materials">${icon('x')}</button></div>
+      <ul class="plainlist">${r.hook ? `<li><b>Hook:</b> ${esc(r.hook)}</li>` : ''}${yarn}${(r.otherMaterials || []).map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+      ${abbr ? `<h3>Abbreviations</h3><ul class="plainlist">${abbr}</ul>` : ''}`;
+    d.querySelector('button').addEventListener('click', () => d.remove());
+    el.appendChild(d);
+  };
+  el.addEventListener('click', e => {
+    const c = e.target.closest('[data-c]');
+    if (!c) return;
+    const k = c.dataset.c;
+    if (k === 'close') go('#/r/' + r.id);
+    if (k === 'mat') showMat();
+    if (k === 'plus') { r.counter++; if (navigator.vibrate) navigator.vibrate(8); saveProgressSoon(r); draw(); }
+    if (k === 'minus') { r.counter = Math.max(0, r.counter - 1); saveProgressSoon(r); draw(); }
+    if (k === 'zero') { r.counter = 0; saveProgressSoon(r); draw(); }
+    if (k === 'prev' && i > 0) { i--; draw(); }
+    if (k === 'next') {
+      const key = keys[i];
+      if (!(r.progress || {})[key]) { r.progress = { ...(r.progress || {}), [key]: true }; r.counter = 0; saveProgressSoon(r); }
+      if (i < keys.length - 1) { i++; draw(); }
+      else { toast(progressOf(r).done === keys.length ? 'Pattern finished' : 'Last row'); go('#/r/' + r.id); }
+      renderLibrary();
+    }
+  });
+  draw();
+}
+
+/* ================================================================ settings */
+function settingsPage() {
+  const importUrl = apiBase() ? apiBase() + '/api/import' : 'Add your server address above first';
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>Settings</h2></div>
+    <div class="set">
+      <div class="panel">
+        <h3>Your server</h3>
+        <p>The address of your Cloudflare Worker and the password you set on it.</p>
+        <div class="field"><label for="sApi">Server address</label><input class="input" id="sApi" type="url" inputmode="url" autocomplete="off" placeholder="https://recipe-box-api.yourname.workers.dev" value="${esc(state.api)}"></div>
+        <div class="field"><label for="sPw">Password</label><input class="input" id="sPw" type="password" autocomplete="current-password" value="${esc(state.pw)}"></div>
+        <button class="btn primary" data-action="connect" style="width:100%">Connect</button>
+        <div class="status" id="sStatus"></div>
+      </div>
+      <div class="panel">
+        <h3>Sharing from Instagram and Facebook</h3>
+        <p>Use the same “Save Recipe” shortcut you already have. Crochet and knitting posts are recognized and saved here instead of in Recipe Box. Nothing else to set up.</p>
+      </div>
+      <div class="panel">
+        <h3>Add many links at once</h3>
+        <p>Paste a whole list of Instagram, Facebook or website links. Your server imports them one at a time, about every 5 minutes.</p>
+        <button class="btn quiet" data-action="bulk">Open the import list</button>
+      </div>
+      <div class="panel">
+        <h3>Backup</h3>
+        <p>Your patterns live on your server. A backup file is a spare copy you keep yourself.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn quiet" data-action="export">Download backup</button>
+          <label class="btn quiet">Restore from backup<input id="sRestore" type="file" accept="application/json,.json" class="sr"></label>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function bindSettings() {
+  const pg = $('.page');
+  pg.addEventListener('click', async e => {
+    const cp = e.target.closest('[data-copy]');
+    if (cp) { try { await navigator.clipboard.writeText($('#' + cp.dataset.copy).textContent); toast('Copied'); } catch { toast('Couldn’t copy. Press and hold the text instead.'); } return; }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    if (a.dataset.action === 'back') goBack();
+    if (a.dataset.action === 'bulk') go('#/bulk');
+    if (a.dataset.action === 'connect') {
+      state.api = $('#sApi').value.trim().replace(/\/+$/, '');
+      state.pw = $('#sPw').value.trim();
+      LS.set('rb.api', state.api); LS.set('rb.pw', state.pw);
+      const st = $('#sStatus');
+      st.className = 'status'; st.textContent = 'Checking…';
+      try {
+        const d = await api('/api/ping');
+        st.className = 'status ok';
+        st.textContent = d.gemini ? 'Connected. Pattern reading is on.' : 'Connected, but GEMINI_API_KEY isn’t set on the Worker yet.';
+        $('#cpUrl').textContent = apiBase() + '/api/import';
+        $('#cpAuth').textContent = 'Bearer ' + state.pw;
+        await refresh(false);
+      } catch (err) { st.className = 'status bad'; st.textContent = err.message; }
+    }
+    if (a.dataset.action === 'export') {
+      const blob = new Blob([JSON.stringify({ app: 'recipe-box', exported: new Date().toISOString(), recipes: [...state.recipes, { id: META_ID, title: 'Collection list', status: 'meta', collectionList: state.books }] }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url; link.download = `Pattern Box backup ${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  });
+  $('#sRestore').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const d = await api('/api/restore', { method: 'POST', body: data });
+      state.recipes = splitMeta(d.recipes); LS.set('pb.cache', state.recipes); renderLibrary();
+      toast(`Restored ${d.added} pattern${d.added === 1 ? '' : 's'}`);
+    } catch (err) { toast(err.message || 'That file couldn’t be read.'); }
+    e.target.value = '';
+  });
+}
+
+/* ================================================================ bulk import */
+let bulkTimer = null;
+function bulkPage() {
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>Add many links</h2></div>
+    <div class="set">
+      <div class="panel">
+        <h3>Paste your links</h3>
+        <p>One per line, or paste any text with links in it. Links already in your Pattern Box are skipped.</p>
+        <div class="field"><label class="sr" for="bLinks">Links</label>
+          <textarea class="textarea" id="bLinks" style="min-height:180px" placeholder="https://www.instagram.com/reel/…&#10;https://www.instagram.com/p/…"></textarea></div>
+        <button class="btn red" data-action="queue" style="width:100%">Add to the import list</button>
+      </div>
+      <div class="panel">
+        <h3>Import list</h3>
+        <div id="bStatus"><p>Checking…</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn quiet" data-action="runone">Import the next one now</button>
+          <button class="btn quiet danger" data-action="clearq">Clear the list</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Getting all your saved Instagram posts</h3>
+        <p>In Instagram, go to Settings, then Accounts Center, then Your information and permissions, then Download your information. Request only <b>Saved</b>, in <b>JSON</b> format. When the file arrives, open <b>saved_posts.json</b>, copy everything in it, and paste it above. The links get picked out automatically.</p>
+      </div>
+    </div>
+  </section>`;
+}
+function ago(t) {
+  if (!t) return 'never';
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} hr ago`;
+}
+function drawBulk(s) {
+  const box = $('#bStatus');
+  if (!box) return;
+  const lines = [];
+  lines.push(`<p style="color:var(--ink);font-size:17px;margin-bottom:6px"><b>${s.waiting}</b> waiting, <b>${s.done}</b> imported${s.needs ? `, <b>${s.needs}</b> need a pattern` : ''}${s.notFood ? `, <b>${s.notFood}</b> skipped (not a pattern)` : ''}${s.failed.length ? `, <b>${s.failed.length}</b> couldn’t be opened` : ''}</p>`);
+  if (s.pausedUntil && s.pausedUntil > Date.now()) {
+    lines.push(`<p>Paused: Gemini’s free daily limit is used up. It tries again around ${new Date(s.pausedUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.</p>`);
+  } else if (s.waiting) {
+    const stale = s.lastRun && Date.now() - s.lastRun > 20 * 60000;
+    const mins = s.waiting * 5;
+    lines.push(`<p>Last import ${ago(s.lastRun)}. About ${mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr'} to go.</p>`);
+    if (!s.lastRun || stale) lines.push(`<p style="color:var(--red)">If this hasn’t moved after 10 minutes, the server’s schedule isn’t on yet. Add the Cron Trigger in Cloudflare (see the setup guide).</p>`);
+  } else if (s.done || s.needs || s.notFood) {
+    lines.push('<p>All done. New patterns are in your library.</p>');
+  } else {
+    lines.push('<p>The list is empty.</p>');
+  }
+  if (s.needs) lines.push('<p>Patterns marked “Needs pattern” had no instructions in the post. Open them to add screenshots or the PDF.</p>');
+  if (s.failed.length) lines.push(`<details><summary style="cursor:pointer;color:var(--soft)">Links that couldn’t be opened</summary><ul style="font-size:14px;padding-left:18px">${s.failed.slice(-20).map(f => `<li style="overflow-wrap:anywhere">${esc(f.url)}</li>`).join('')}</ul></details>`);
+  box.innerHTML = lines.join('');
+}
+async function loadBulk() {
+  try { drawBulk(await api('/api/queue')); } catch (e) { const b = $('#bStatus'); if (b) b.innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`; }
+}
+function bindBulk() {
+  loadBulk();
+  bulkTimer = setInterval(() => { loadBulk(); refresh(); }, 20000);
+  $('.page').addEventListener('click', async e => {
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'back') goBack();
+    if (act === 'queue') {
+      const text = $('#bLinks').value;
+      if (!/https?:\/\//.test(text)) { toast('Paste at least one link.'); return; }
+      a.disabled = true;
+      try {
+        const d = await api('/api/queue', { method: 'POST', body: { links: text } });
+        $('#bLinks').value = '';
+        drawBulk(d);
+        toast(d.added ? `Added ${d.added} link${d.added === 1 ? '' : 's'}${d.skipped ? `, skipped ${d.skipped} already saved` : ''}` : 'Those links are already saved or in the list');
+      } catch (err) { toast(err.message); }
+      a.disabled = false;
+    }
+    if (act === 'runone') {
+      a.disabled = true;
+      const done = working('Importing the next link', ['Opening the post…', 'Reading the ingredients…', 'Still working, videos take longer…']);
+      try { drawBulk(await api('/api/queue/run', { method: 'POST' })); await refresh(); } catch (err) { toast(err.message); }
+      done();
+      a.disabled = false;
+    }
+    if (act === 'clearq') {
+      confirmSheet('Clear the import list?', 'Links still waiting will be removed. Patterns already imported stay.', 'Clear list', async () => {
+        try { drawBulk(await api('/api/queue', { method: 'DELETE' })); toast('List cleared'); } catch (err) { toast(err.message); }
+      });
+    }
+  });
+}
+
+/* ================================================================ double tap to favorite */
+let tapTimer = null, tapId = null;
+function popHeart(el, on) {
+  if (!el) return;
+  const b = el.getBoundingClientRect();
+  const h = document.createElement('div');
+  h.className = 'heart-pop' + (on ? ' on' : '');
+  h.innerHTML = icon(on ? 'heart-f' : 'heart');
+  h.style.left = (b.left + b.width / 2) + 'px';
+  h.style.top = (b.top + b.height / 2) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 800);
+}
+async function toggleFavorite(id, el) {
+  const r = byId(id);
+  if (!r) return;
+  r.favorite = !r.favorite;
+  popHeart(el, r.favorite);
+  if (navigator.vibrate) navigator.vibrate(12);
+  renderLibrary();
+  rerenderOpenRecipe();
+  toast(r.favorite ? 'Added to favorites' : 'Removed from favorites', 1600);
+  try { await saveRecipe(r); } catch (err) { toast(err.message); }
+}
+
+/* ================================================================ library events */
+$('#q').addEventListener('input', e => { state.q = e.target.value; $('#clearQ').classList.toggle('hidden', !state.q); renderLibrary(); });
+$('#clearQ').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); renderLibrary(); $('#q').focus(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; LS.set('pb.sort', state.sort); renderLibrary(); });
+$('#addBtn').addEventListener('click', () => openAdd());
+$('#openSettings').addEventListener('click', () => go('#/settings'));
+$('#library').addEventListener('click', e => {
+  const t = e.target.closest('[data-open]');
+  if (t) {
+    // One tap opens the recipe; a quick second tap favorites it instead.
+    const id = t.dataset.open;
+    if (tapTimer && tapId === id) { clearTimeout(tapTimer); tapTimer = null; toggleFavorite(id, t.querySelector('.ph')); }
+    else { clearTimeout(tapTimer); tapId = id; tapTimer = setTimeout(() => { tapTimer = null; go('#/r/' + id); }, 260); }
+    return;
+  }
+  const g = e.target.closest('[data-go]');
+  if (g) { go(g.dataset.go); return; }
+  if (e.target.closest('#libBack')) { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); go('#/'); return; }
+  if (e.target.closest('#libMore')) { if (state.view.kind === 'book') bookMenu(state.view.value); return; }
+  if (e.target.closest('[data-action="new-book"]')) { newBookSheet(); return; }
+  const c = e.target.closest('.chip');
+  if (c) {
+    if (c.dataset.fav) state.favOnly = !state.favOnly;
+    if (c.dataset.protein) state.protein = state.protein === c.dataset.protein ? '' : c.dataset.protein;
+    if (c.dataset.meal) state.meal = state.meal === c.dataset.meal ? '' : c.dataset.meal;
+    renderLibrary();
+    return;
+  }
+  const a = e.target.closest('[data-action]');
+  if (a && a.dataset.action === 'settings') go('#/settings');
+  if (a && a.dataset.action === 'clear-filters') { state.q = ''; state.protein = ''; state.meal = ''; state.favOnly = false; $('#q').value = ''; $('#clearQ').classList.add('hidden'); renderLibrary(); }
+});
+window.addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    refresh();
+    if (location.hash.startsWith('#/cook/')) startWake();
+  }
+});
+
+/* ================================================================ start */
+(function start() {
+  state.recipes = splitMeta(state.recipes);
+  renderLibrary();
+  // Links shared into the app (Android share target, or ?url= links).
+  const p = new URLSearchParams(location.search);
+  const sharedUrl = p.get('url') || '';
+  const sharedText = p.get('text') || '';
+  if (sharedUrl || sharedText) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    const m = (sharedUrl + ' ' + sharedText).match(/https?:\/\/\S+/);
+    setTimeout(() => openAdd({ url: m ? m[0] : '', text: m ? '' : sharedText }), 50);
+  }
+  route();
+  refresh();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>
