@@ -1,6 +1,6 @@
 // Recipe Box service worker: always tries the network first so updates show up,
 // and falls back to the saved copy when you're offline.
-const CACHE = 'recipe-box-v1';
+const CACHE = 'recipe-box-v2';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png'])).catch(() => {}));

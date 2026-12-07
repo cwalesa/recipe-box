@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recipe Box</title>
 <meta name="description" content="My saved recipes">
-<meta name="theme-color" content="#c9d8c5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17221d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,47 +16,55 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --tin: #c9d8c5;
-  --tin-deep: #b3c7ae;
+  --bg: #ffffff;
+  --surface: #f1f2ee;
+  --surface-2: #e7e8e2;
   --card: #ffffff;
-  --ink: #22304a;
-  --soft: #5d6a80;
-  --faint: #8c97a8;
-  --rule: #bcd3ea;
-  --red: #cf3a35;
+  --ink: #1b1b1b;
+  --soft: #5b5b5b;
+  --faint: #8a8b85;
+  --rule: #ecece7;
+  --line: #dcdcd5;
+  --red: #d9432b;
   --red-ink: #ffffff;
-  --field: #ffffff;
-  --line: rgba(34, 48, 74, .16);
-  --shadow: 0 1px 0 rgba(34, 48, 74, .10), 0 8px 22px -16px rgba(34, 48, 74, .45);
-  --serif: 'Young Serif', Georgia, serif;
-  --sans: 'Onest', system-ui, -apple-system, sans-serif;
+  --green: #1f4d3a;
+  --green-btn: #1f4d3a;
+  --green-ink: #ffffff;
+  --field: #f1f2ee;
+  --shadow: 0 10px 24px -14px rgba(0, 0, 0, .35);
+  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'Figtree', system-ui, -apple-system, sans-serif;
   --top: env(safe-area-inset-top, 0px);
   --bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --tin: #17221d;
-    --tin-deep: #22312a;
-    --card: #232c33;
-    --ink: #e9eef5;
-    --soft: #a5b1c2;
-    --faint: #7d899a;
-    --rule: #3a4d63;
-    --red: #ef6a5f;
-    --red-ink: #1b1414;
-    --field: #1d252b;
-    --line: rgba(233, 238, 245, .14);
-    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 26px -18px rgba(0, 0, 0, .8);
+    --bg: #121513;
+    --surface: #1e2320;
+    --surface-2: #29302b;
+    --card: #121513;
+    --ink: #eef0ea;
+    --soft: #a9b0a6;
+    --faint: #7f877d;
+    --rule: #262c28;
+    --line: #343b36;
+    --red: #f0705a;
+    --red-ink: #1b0f0c;
+    --green: #8fcaa3;
+    --green-btn: #2f6b51;
+    --green-ink: #ffffff;
+    --field: #1e2320;
+    --shadow: 0 10px 24px -14px rgba(0, 0, 0, .8);
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--tin); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100vh; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); min-height: 100vh; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
@@ -64,63 +72,98 @@ a { color: inherit; }
 .hidden { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; }
 
-/* ---------- library ---------- */
-.wrap { max-width: 760px; margin: 0 auto; padding: calc(var(--top) + 14px) 16px calc(var(--bottom) + 110px); }
-.masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.masthead h1 { font: 400 30px/1 var(--serif); margin: 0; letter-spacing: -.01em; }
+/* ---------- library shell ---------- */
+.wrap { max-width: 760px; margin: 0 auto; padding: calc(var(--top) + 14px) 18px calc(var(--bottom) + 110px); }
+.masthead { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; min-height: 48px; }
+.masthead .ttl { flex: 1; min-width: 0; }
+.masthead.sub h1 { font-size: 26px; }
+.masthead h1 { font-size: 34px; line-height: 1; margin: 0; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .masthead .count { font-size: 14px; color: var(--soft); margin-top: 4px; }
-.icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; display: grid; place-items: center; color: var(--ink); }
-.icon-btn svg { width: 24px; height: 24px; }
+.icon-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); display: grid; place-items: center; color: var(--ink); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.plain { background: transparent; }
 .search { position: relative; }
-.search input { width: 100%; height: 48px; border-radius: 12px; border: 1.5px solid transparent; background: var(--field); padding: 0 44px 0 44px; font-size: 16px; box-shadow: var(--shadow); }
+.search input { width: 100%; height: 50px; border-radius: 25px; border: 1.5px solid transparent; background: var(--field); padding: 0 46px; font-size: 16px; }
 .search input::placeholder { color: var(--faint); }
-.search input:focus { outline: none; border-color: var(--ink); }
-.search .mag { position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; color: var(--faint); pointer-events: none; }
-.search .clear { position: absolute; right: 4px; top: 4px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 2px; margin: 0 -16px; scrollbar-width: none; }
+.search input:focus { outline: none; border-color: var(--green); }
+.search .mag { position: absolute; left: 16px; top: 14px; width: 22px; height: 22px; color: var(--faint); pointer-events: none; }
+.search .clear { position: absolute; right: 3px; top: 3px; background: transparent; }
+
+/* home */
+.inbox { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed var(--red); background: transparent; text-align: left; }
+.inbox .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: var(--red-ink); display: grid; place-items: center; font-weight: 700; }
+.inbox .t { flex: 1; min-width: 0; }
+.inbox b { font-weight: 600; }
+.inbox small { display: block; font-size: 14px; color: var(--soft); }
+.inbox svg { width: 18px; height: 18px; flex: none; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 10px; }
+.sec-head h2 { font-size: 22px; margin: 0; }
+.sec-head button { border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--green); padding: 6px 0; }
+.shelf { display: flex; gap: 12px; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shelf::-webkit-scrollbar { display: none; }
+.shelf .tile { flex: none; width: 150px; scroll-snap-align: start; }
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 620px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.book { display: block; text-align: left; border: 0; border-radius: 18px; background: var(--surface); padding: 10px; }
+.book .collage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 1fr); gap: 4px; aspect-ratio: 1.45 / 1; }
+.book .collage > * { border-radius: 4px; overflow: hidden; background: var(--surface-2); }
+.book .collage > :nth-child(1) { border-top-left-radius: 10px; }
+.book .collage > :nth-child(2) { border-top-right-radius: 10px; }
+.book .collage > :nth-child(3) { border-bottom-left-radius: 10px; }
+.book .collage > :nth-child(4) { border-bottom-right-radius: 10px; }
+.book .collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.book .bt { font-weight: 600; font-size: 16px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book .bc { font-size: 13px; color: var(--soft); }
+.book.new { border: 1.5px dashed var(--line); background: transparent; color: var(--green); font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 150px; }
+.book.new svg { width: 26px; height: 26px; }
+.browse { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.browse button { text-align: left; border-radius: 14px; border: 1.5px solid var(--line); background: transparent; padding: 11px 10px; min-height: 64px; }
+.browse b { display: block; font-weight: 600; font-size: 15px; line-height: 1.2; }
+.browse span { font-size: 13px; color: var(--soft); }
+.all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
+
+/* list */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 18px 2px; margin: 0 -18px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; height: 36px; padding: 0 14px; border-radius: 18px; border: 1.5px solid var(--line); background: transparent; font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--tin); border-color: var(--ink); }
+.chip { flex: none; height: 38px; padding: 0 16px; border-radius: 19px; border: 1.5px solid var(--line); background: transparent; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--green-btn); color: var(--green-ink); border-color: var(--green-btn); }
 .chip svg { width: 16px; height: 16px; }
-.listbar { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; font-size: 14px; color: var(--soft); }
+.listbar { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; font-size: 14px; color: var(--soft); min-height: 24px; }
 .listbar select { border: 0; background: transparent; font-weight: 600; color: var(--ink); padding: 4px 0; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
 @media (min-width: 620px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.tile { display: block; text-align: left; border: 0; padding: 0; background: var(--card); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); }
+.tile { display: block; text-align: left; border: 0; padding: 0; background: transparent; }
 .tile:active { transform: scale(.985); }
-.tile .ph { position: relative; aspect-ratio: 1 / 1; background: var(--tin-deep); }
+.tile .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 18px; overflow: hidden; background: var(--surface); }
 .tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tile .src-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.92); color: #22304a; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 10px; }
-.tile .fav-tag { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.92); color: #cf3a35; display: grid; place-items: center; }
+.tile .src-tag { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.94); color: #1b1b1b; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 10px; }
+.tile .fav-tag { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.94); color: #d9432b; display: grid; place-items: center; }
 .tile .fav-tag svg { width: 16px; height: 16px; }
-.tile .tb { border-top: 3px solid var(--red); padding: 9px 10px 11px; }
-.tile .tt { font: 400 16px/1.22 var(--serif); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.44em; }
-.tile .tm { font-size: 13px; color: var(--soft); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .tb { padding: 8px 2px 0; }
+.tile .tt { font-weight: 600; font-size: 16px; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile .tm { font-size: 13px; color: var(--soft); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile .needs { color: var(--red); font-weight: 600; }
 
-/* gingham placeholder for recipes without a photo */
-.gingham { width: 100%; height: 100%; display: grid; place-items: center; padding: 14px;
-  background-color: #f7f3f1;
-  background-image:
-    linear-gradient(90deg, rgba(207,58,53,.22) 50%, transparent 50%),
-    linear-gradient(rgba(207,58,53,.22) 50%, transparent 50%);
-  background-size: 28px 28px; }
-.gingham span { background: #fff; color: #22304a; font: 400 15px/1.2 var(--serif); padding: 8px 10px; border-radius: 4px; text-align: center; box-shadow: 0 1px 0 rgba(0,0,0,.08); max-width: 100%; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* plate placeholder for recipes without a photo */
+.plate { width: 100%; height: 100%; display: grid; place-items: center; }
+.plate i { width: 64%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.12); }
+.plate i::after { content: ''; width: 64%; aspect-ratio: 1; border-radius: 50%; background: var(--food, #e3b26e); }
 
 .empty { text-align: center; padding: 48px 16px; color: var(--soft); }
-.empty h2 { font: 400 22px/1.2 var(--serif); color: var(--ink); margin: 0 0 8px; }
+.empty h2 { font-size: 22px; line-height: 1.2; color: var(--ink); margin: 0 0 8px; }
 .empty p { margin: 0 auto 18px; max-width: 30em; }
 
-.add-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bottom) + 18px); height: 54px; padding: 0 26px 0 20px; border-radius: 27px; border: 0; background: var(--red); color: var(--red-ink); font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px -10px rgba(140, 30, 26, .7); z-index: 5; }
+.add-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bottom) + 18px); height: 56px; padding: 0 26px 0 20px; border-radius: 28px; border: 0; background: var(--red); color: var(--red-ink); font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px -8px rgba(160, 40, 20, .6); z-index: 5; }
 .add-btn svg { width: 22px; height: 22px; }
 
 /* ---------- full-screen pages ---------- */
-.page { position: fixed; inset: 0; background: var(--tin); overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 10; overscroll-behavior: contain; }
-.pagebar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 6px; padding: calc(var(--top) + 6px) 8px 6px; background: var(--tin); }
-.pagebar h2 { font: 400 20px/1.2 var(--serif); margin: 0; flex: 1; }
-.btn { height: 46px; padding: 0 18px; border-radius: 10px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.btn.primary { background: var(--ink); color: var(--tin); }
+.page { position: fixed; inset: 0; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 10; overscroll-behavior: contain; }
+.pagebar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 8px) 12px 8px; background: var(--bg); }
+.pagebar h2 { font-size: 21px; line-height: 1.2; margin: 0; flex: 1; }
+.btn { height: 46px; padding: 0 18px; border-radius: 23px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn.primary { background: var(--green-btn); border-color: var(--green-btn); color: var(--green-ink); }
 .btn.red { background: var(--red); border-color: var(--red); color: var(--red-ink); }
 .btn.quiet { border-color: var(--line); }
 .btn.danger { border-color: var(--red); color: var(--red); }
@@ -128,143 +171,151 @@ a { color: inherit; }
 .btn:disabled { opacity: .5; }
 
 /* ---------- recipe card ---------- */
-.rc-hero { position: relative; background: var(--tin-deep); }
-.rc-hero img, .rc-hero .gingham { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; max-height: 62vh; }
-.rc-hero .gingham span { font-size: 20px; padding: 12px 16px; }
-.rc-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: calc(var(--top) + 8px) 10px 0; }
+.rc-hero { position: relative; background: var(--surface); }
+.rc-hero img, .rc-hero .plate { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; max-height: 58vh; }
+.rc-hero .plate i { width: 46%; }
+.rc-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: calc(var(--top) + 10px) 14px 0; }
 .rc-top .grp { display: flex; gap: 8px; }
-.round { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.94); color: #22304a; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: #1b1b1b; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .round svg { width: 22px; height: 22px; }
-.round.on { color: #cf3a35; }
-.rc { position: relative; max-width: 760px; margin: -18px auto 0; background: var(--card); border-radius: 14px 14px 0 0; padding: 0 20px calc(var(--bottom) + 110px); min-height: 60vh; }
-.rc::before { content: ''; display: block; height: 3px; background: var(--red); margin: 0 -20px; border-radius: 14px 14px 0 0; }
-.rc h1 { font: 400 28px/1.15 var(--serif); margin: 18px 0 8px; letter-spacing: -.005em; }
-.rc .desc { color: var(--soft); margin: 0 0 10px; }
-.rc .from { font-size: 14px; color: var(--soft); margin: 0 0 16px; }
-.rc .from a { color: var(--ink); font-weight: 600; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-.facts { display: grid; grid-template-columns: auto auto 1fr; gap: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 6px; }
-.facts > div { padding: 10px 14px 10px 0; margin-right: 14px; border-right: 1px solid var(--rule); min-width: 0; }
-.facts > div:last-child { border-right: 0; margin-right: 0; }
-.facts dt { font-size: 13px; color: var(--soft); }
+.round.on { color: #d9432b; }
+.round.book-on { color: #1f4d3a; }
+.rc { position: relative; max-width: 760px; margin: -26px auto 0; background: var(--card); border-radius: 26px 26px 0 0; padding: 22px 20px calc(var(--bottom) + 110px); min-height: 60vh; }
+.rc .from { font-size: 14px; color: var(--green); font-weight: 600; margin: 0 0 4px; }
+.rc .from a { color: inherit; text-underline-offset: 3px; }
+.rc h1 { font-size: 30px; line-height: 1.06; margin: 0 0 8px; }
+.rc .desc { color: var(--soft); margin: 0 0 14px; }
+.rc .inbooks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.rc .inbooks button { border: 0; background: var(--surface); border-radius: 12px; padding: 4px 10px; font-size: 13px; font-weight: 600; color: var(--green); }
+.facts { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; margin: 0 0 14px; }
+.facts > div { background: var(--surface); border-radius: 14px; padding: 9px 12px; min-width: 0; }
+.facts dt { font-size: 12px; color: var(--soft); }
 .facts dd { margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.stepper { display: inline-flex; align-items: center; gap: 4px; margin-top: 1px; }
-.stepper button { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; display: grid; place-items: center; padding: 0; }
-.stepper button svg { width: 14px; height: 14px; }
-.stepper output { min-width: 2.2em; text-align: center; font-weight: 600; }
-.rc h2 { font: 400 22px/1.2 var(--serif); margin: 24px 0 2px; display: flex; justify-content: space-between; align-items: baseline; }
-.rc h2 small { font: 500 14px var(--sans); color: var(--soft); }
-.rc h3 { font-size: 15px; font-weight: 600; color: var(--red); margin: 16px 0 0; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; display: grid; place-items: center; padding: 0; }
+.stepper button svg { width: 13px; height: 13px; }
+.stepper output { min-width: 1.6em; text-align: center; font-weight: 600; }
+.tabs { display: flex; background: var(--surface); border-radius: 23px; padding: 4px; margin: 0 0 6px; }
+.tabs button { flex: 1; height: 40px; border-radius: 20px; border: 0; background: transparent; font-weight: 600; font-size: 15px; }
+.tabs button[aria-selected="true"] { background: var(--green-btn); color: var(--green-ink); }
+.rc h2 { font-size: 22px; line-height: 1.2; margin: 22px 0 2px; }
+.rc h3 { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--red); margin: 16px 0 0; letter-spacing: 0; }
 .ing { list-style: none; margin: 0; padding: 0; }
 .ing li { border-bottom: 1px solid var(--rule); }
 .ing label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0 9px; cursor: pointer; }
 .ing input { position: absolute; opacity: 0; pointer-events: none; }
-.ing .box { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--faint); border-radius: 5px; margin-top: 1px; display: grid; place-items: center; }
-.ing .box svg { width: 15px; height: 15px; opacity: 0; color: var(--card); }
-.ing input:checked + .box { background: var(--ink); border-color: var(--ink); }
+.ing .box { flex: none; width: 22px; height: 22px; border: 1.5px solid var(--faint); border-radius: 6px; margin-top: 1px; display: grid; place-items: center; }
+.ing .box svg { width: 15px; height: 15px; opacity: 0; color: var(--green-ink); }
+.ing input:checked + .box { background: var(--green-btn); border-color: var(--green-btn); }
 .ing input:checked + .box svg { opacity: 1; }
 .ing input:checked ~ .itxt { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--faint); }
+.ing input:checked ~ .itxt .q { color: var(--faint); }
 .ing input:focus-visible + .box { outline: 2.5px solid var(--red); outline-offset: 2px; }
-.ing b { font-weight: 600; }
-.ing .note { color: var(--soft); }
+.itxt { display: grid; grid-template-columns: 68px 1fr; gap: 8px; flex: 1; min-width: 0; }
+.itxt .q { font-weight: 700; color: var(--green); }
+.itxt .full { grid-column: 1 / -1; }
+.itxt .note { color: var(--soft); }
 .steps { list-style: none; margin: 0; padding: 0; }
 .steps li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .steps li p { margin: 0; }
-.steps li.sec { color: var(--red); font-weight: 600; font-size: 15px; border-bottom: 0; padding-bottom: 0; }
-.steps .n { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 14px; font-weight: 600; margin-top: -1px; }
+.steps li.sec { color: var(--red); font-weight: 700; font-size: 14px; border-bottom: 0; padding-bottom: 0; }
+.steps .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--green); display: grid; place-items: center; font-size: 14px; font-weight: 700; margin-top: -2px; }
 .notes { white-space: pre-wrap; margin: 8px 0 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; }
-.tags span { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: var(--tin); color: var(--ink); }
-.needs-box { margin: 4px 0 18px; padding: 14px 16px; border: 1.5px dashed var(--red); border-radius: 10px; }
+.tags span { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: var(--surface); color: var(--ink); }
+.needs-box { margin: 4px 0 18px; padding: 14px 16px; border: 1.5px dashed var(--red); border-radius: 16px; }
 .needs-box p { margin: 0 0 12px; }
 .needs-box .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px 16px calc(var(--bottom) + 12px); background: linear-gradient(to top, var(--card) 70%, transparent); display: flex; gap: 10px; justify-content: center; }
-.dock .btn { flex: 1; max-width: 360px; height: 52px; font-size: 17px; }
-.dock .btn.share { flex: none; width: 52px; padding: 0; }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 12px 18px calc(var(--bottom) + 14px); background: linear-gradient(to top, var(--card) 72%, transparent); display: flex; gap: 10px; justify-content: center; }
+.dock .btn { flex: 1; max-width: 380px; height: 54px; border-radius: 27px; font-size: 17px; }
+.dock .btn.share { flex: none; width: 54px; padding: 0; border-color: var(--line); background: var(--card); }
 
 /* ---------- sheet (add recipe / menus) ---------- */
-.scrim { position: fixed; inset: 0; background: rgba(15, 22, 34, .45); z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
-.sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 16px 16px 0 0; padding: 8px 20px calc(var(--bottom) + 22px); animation: up .22s ease-out; }
+.scrim { position: fixed; inset: 0; background: rgba(10, 14, 12, .45); z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; background: var(--card); border-radius: 24px 24px 0 0; padding: 8px 20px calc(var(--bottom) + 22px); animation: up .22s ease-out; }
 @keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
 .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 4px auto 12px; }
-.sheet h2 { font: 400 23px/1.2 var(--serif); margin: 0 0 4px; }
+.sheet h2 { font-size: 24px; line-height: 1.2; margin: 0 0 4px; }
 .sheet .sub { color: var(--soft); margin: 0 0 16px; font-size: 15px; }
 .field { margin: 0 0 16px; }
 .field > label:not(.btn), .field > .lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
 .field .hint { font-size: 13px; color: var(--soft); margin-top: 5px; }
-.input, .textarea, .select { width: 100%; border: 1.5px solid var(--line); border-radius: 10px; background: var(--field); padding: 11px 12px; font-size: 16px; }
-.input:focus, .textarea:focus { outline: none; border-color: var(--ink); }
+.input, .textarea, .select { width: 100%; border: 1.5px solid var(--line); border-radius: 14px; background: var(--field); padding: 11px 13px; font-size: 16px; }
+.input:focus, .textarea:focus { outline: none; border-color: var(--green); }
 .textarea { min-height: 96px; resize: vertical; line-height: 1.45; }
 .inrow { display: flex; gap: 8px; }
 .inrow .input { flex: 1; min-width: 0; }
 .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.thumbs div { position: relative; width: 72px; height: 72px; border-radius: 8px; overflow: hidden; background: var(--tin); }
+.thumbs div { position: relative; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--surface); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .thumbs button { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; padding: 0; }
 .thumbs button svg { width: 14px; height: 14px; }
 .sheet .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
-.sheet .actions .btn { width: 100%; height: 52px; font-size: 17px; }
+.sheet .actions .btn { width: 100%; height: 52px; font-size: 17px; border-radius: 26px; }
 .linkbtn { background: none; border: 0; padding: 8px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
-.menu-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; font-size: 17px; }
+.menu-item { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 4px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-size: 17px; text-decoration: none; color: inherit; }
 .menu-item:last-child { border-bottom: 0; }
 .menu-item svg { width: 22px; height: 22px; flex: none; }
 .menu-item small { display: block; font-size: 14px; color: var(--soft); }
 .menu-item.danger { color: var(--red); }
+.menu-item .check { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; }
+.menu-item .check svg { width: 15px; height: 15px; opacity: 0; color: var(--green-ink); }
+.menu-item[aria-checked="true"] .check { background: var(--green-btn); border-color: var(--green-btn); }
+.menu-item[aria-checked="true"] .check svg { opacity: 1; }
 
 /* working overlay */
-.working { position: fixed; inset: 0; z-index: 40; background: rgba(15, 22, 34, .55); display: grid; place-items: center; padding: 24px; }
-.working .box { background: var(--card); border-radius: 14px; padding: 26px 24px 22px; width: min(340px, 100%); text-align: center; }
-.card-anim { width: 74px; height: 52px; margin: 0 auto 16px; position: relative; }
-.card-anim i { position: absolute; inset: 0; border-radius: 4px; background: var(--card); border: 1.5px solid var(--ink); border-top: 4px solid var(--red); animation: flip 1.4s ease-in-out infinite; }
-.card-anim i:nth-child(2) { animation-delay: .23s; }
-.card-anim i:nth-child(3) { animation-delay: .46s; }
-@keyframes flip { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-10px) rotate(-6deg); } }
+.working { position: fixed; inset: 0; z-index: 40; background: rgba(10, 14, 12, .55); display: grid; place-items: center; padding: 24px; }
+.working .box { background: var(--card); border-radius: 22px; padding: 26px 24px 22px; width: min(340px, 100%); text-align: center; }
+.card-anim { width: 70px; height: 70px; margin: 0 auto 16px; position: relative; border-radius: 50%; background: var(--surface); display: grid; place-items: center; }
+.card-anim i { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--red); animation: spin 1s linear infinite; }
+.card-anim i:nth-child(2) { width: 30px; height: 30px; border-top-color: var(--green); animation-duration: 1.4s; animation-direction: reverse; }
+.card-anim i:nth-child(3) { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .working p { margin: 0; font-weight: 600; }
 .working small { display: block; color: var(--soft); margin-top: 6px; }
 
 /* toast */
-.toast { position: fixed; left: 50%; top: calc(var(--top) + 12px); transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--tin); padding: 12px 18px; border-radius: 10px; font-weight: 500; max-width: calc(100% - 32px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); animation: up .2s ease-out; }
+.toast { position: fixed; left: 50%; top: calc(var(--top) + 12px); transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-weight: 500; max-width: calc(100% - 32px); box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); animation: up .2s ease-out; }
 
 /* ---------- editor ---------- */
 .edit { max-width: 760px; margin: 0 auto; padding: 8px 16px calc(var(--bottom) + 40px); }
-.edit .panel { background: var(--card); border-radius: 10px; padding: 18px 16px 4px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.edit .panel { background: var(--surface); border-radius: 18px; padding: 18px 16px 4px; margin-bottom: 14px; }
+.edit .input, .edit .textarea, .set .input { background: var(--card); }
 .edit .two { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 .toggle-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .photo-row { display: flex; gap: 14px; align-items: center; }
-.photo-row .pv { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; background: var(--tin); flex: none; }
-.photo-row .pv img, .photo-row .pv .gingham { width: 100%; height: 100%; object-fit: cover; }
-.photo-row .pv .gingham span { display: none; }
+.photo-row .pv { width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--card); flex: none; }
+.photo-row .pv img, .photo-row .pv .plate { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- cook mode ---------- */
-.cook { position: fixed; inset: 0; z-index: 20; background: var(--card); display: flex; flex-direction: column; }
-.cook-top { display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 8px) 10px 8px; border-bottom: 3px solid var(--red); }
+.cook { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; }
+.cook-top { display: flex; align-items: center; gap: 8px; padding: calc(var(--top) + 8px) 12px 10px; border-bottom: 1px solid var(--rule); }
 .cook-top .ttl { flex: 1; min-width: 0; }
-.cook-top .ttl div { font: 400 17px/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cook-top .ttl div { font: 800 17px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cook-top .ttl small { color: var(--soft); font-size: 14px; }
 .cook-body { flex: 1; overflow-y: auto; padding: 28px 22px; display: flex; flex-direction: column; justify-content: center; }
-.cook-body .sec { color: var(--red); font-weight: 600; margin-bottom: 10px; }
+.cook-body .sec { color: var(--red); font-weight: 700; margin-bottom: 10px; }
 .cook-body .big { font-size: 27px; line-height: 1.38; margin: 0; }
-.cook-body .uses { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 17px; }
-.cook-body .uses b { color: var(--ink); font-weight: 600; }
+.cook-body .uses { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 17px; display: flex; flex-direction: column; gap: 6px; }
 .cook-dots { display: flex; gap: 5px; justify-content: center; padding: 6px 0 0; flex-wrap: wrap; }
-.cook-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+.cook-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
 .cook-dots i.on { background: var(--red); }
 .cook-nav { display: flex; gap: 10px; padding: 12px 16px calc(var(--bottom) + 14px); }
-.cook-nav .btn { flex: 1; height: 58px; font-size: 18px; }
-.cook-ing { position: fixed; inset: 0; z-index: 25; background: var(--card); overflow-y: auto; padding: calc(var(--top) + 8px) 20px calc(var(--bottom) + 30px); }
+.cook-nav .btn { flex: 1; height: 58px; font-size: 18px; border-radius: 29px; }
+.cook-ing { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow-y: auto; padding: calc(var(--top) + 8px) 20px calc(var(--bottom) + 30px); }
 
 /* settings */
 .set { max-width: 640px; margin: 0 auto; padding: 8px 16px calc(var(--bottom) + 40px); }
-.set .panel { background: var(--card); border-radius: 10px; padding: 18px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.set h3 { font: 400 19px/1.2 var(--serif); margin: 0 0 6px; }
+.set .panel { background: var(--surface); border-radius: 18px; padding: 18px 16px; margin-bottom: 14px; }
+.set h3 { font-size: 19px; line-height: 1.2; margin: 0 0 6px; }
 .set p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
 .set ol { margin: 0 0 12px; padding-left: 22px; font-size: 15px; }
 .set ol li { margin-bottom: 6px; }
 .copyrow { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-.copyrow code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--tin); border-radius: 8px; padding: 9px 10px; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
+.copyrow code { flex: 1; min-width: 0; overflow-wrap: anywhere; background: var(--card); border-radius: 10px; padding: 9px 10px; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
 .status { font-size: 15px; font-weight: 600; margin-top: 10px; }
-.status.ok { color: #2f7a3e; }
+.status.ok { color: var(--green); }
 .status.bad { color: var(--red); }
-@media (prefers-color-scheme: dark) { .status.ok { color: #7fcf8d; } }
 </style>
 </head>
 <body>
@@ -288,22 +339,29 @@ a { color: inherit; }
   <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
   <symbol id="i-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
   <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+  <symbol id="i-book-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-list"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
 </svg>
 
 <main id="library" class="wrap">
   <header class="masthead">
-    <div>
-      <h1>Recipe Box</h1>
+    <button class="icon-btn hidden" id="libBack" aria-label="Back to home"><svg><use href="#i-back"/></svg></button>
+    <div class="ttl">
+      <h1 id="libTitle">Recipe Box</h1>
       <div class="count" id="count"></div>
     </div>
+    <button class="icon-btn hidden" id="libMore" aria-label="Cookbook options"><svg><use href="#i-more"/></svg></button>
     <button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
   </header>
   <div class="search">
     <svg class="mag"><use href="#i-search"/></svg>
-    <input id="q" type="search" placeholder="Search a dish or ingredients" autocomplete="off" enterkeyhint="search" aria-label="Search recipes">
+    <input id="q" type="search" placeholder="Search recipes or ingredients" autocomplete="off" enterkeyhint="search" aria-label="Search recipes">
     <button class="icon-btn clear hidden" id="clearQ" aria-label="Clear search"><svg><use href="#i-x"/></svg></button>
   </div>
+  <div id="home"></div>
+  <div id="listView" class="hidden">
   <div class="chips" id="proteinChips" role="group" aria-label="Filter by protein"></div>
   <div class="chips" id="mealChips" role="group" aria-label="Filter by meal"></div>
   <div class="listbar">
@@ -317,6 +375,7 @@ a { color: inherit; }
     </label>
   </div>
   <div class="grid" id="grid"></div>
+  </div>
   <div class="empty hidden" id="empty"></div>
 </main>
 <button class="add-btn" id="addBtn"><svg><use href="#i-plus"/></svg>Add recipe</button>
@@ -343,6 +402,10 @@ const state = {
   sort: LS.get('rb.sort', 'new'),
   checked: {},     // recipeId -> Set of checked ingredient indexes
   scale: {},       // recipeId -> servings or multiplier
+  tab: {},         // recipeId -> 'ing' | 'steps'
+  books: LS.get('rb.books', []),   // cookbooks: [{ id, name }]
+  view: { kind: 'home' },
+  libHash: '#/',
 };
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Turkey', 'Seafood', 'Lamb', 'Eggs', 'Tofu', 'Beans'];
@@ -376,8 +439,9 @@ async function refresh(quiet = true) {
   if (!apiBase() || !state.pw) return;
   try {
     const d = await api('/api/recipes');
-    state.recipes = d.recipes || [];
+    state.recipes = splitMeta(d.recipes || []);
     LS.set('rb.cache', state.recipes);
+    if (state.view.kind === 'book') state.view = viewFromHash(state.libHash);
     renderLibrary();
     rerenderOpenRecipe();
   } catch (e) {
@@ -431,9 +495,9 @@ function ingHtml(i, factor) {
   if (i.quantity != null) {
     const q = fmtQty(i.quantity * factor) + (i.quantityMax ? '–' + fmtQty(i.quantityMax * factor) : '');
     const unit = unitFor(i.unit, (i.quantityMax || i.quantity) * factor);
-    return `<b>${esc(q)}${unit ? ' ' + esc(unit) : ''}</b> ${esc(i.name)}${i.note ? `<span class="note">, ${esc(i.note)}</span>` : ''}`;
+    return `<span class="q">${esc(q)}${unit ? ' ' + esc(unit) : ''}</span><span>${esc(i.name)}${i.note ? `<span class="note">, ${esc(i.note)}</span>` : ''}</span>`;
   }
-  return esc(i.text || i.name);
+  return `<span class="full">${esc(i.text || i.name)}</span>`;
 }
 function sourceLabel(r) {
   const plat = PLATFORM[r.platform];
@@ -448,7 +512,12 @@ function tileMeta(r) {
   else if (r.mealTypes && r.mealTypes.length) bits.push(r.mealTypes[0]);
   return esc(bits.join(', ') || sourceLabel(r) || ' ');
 }
-function placeholder(r) { return `<div class="gingham"><span>${esc(r.title)}</span></div>`; }
+const PLATE = [['#e8d3b9', '#e3b26e'], ['#d7dfcf', '#8a4a2c'], ['#f0d9c8', '#e08a4a'], ['#d6e3e8', '#f2a65a'], ['#eadfcc', '#a8713f'], ['#e3dce8', '#c8573a'], ['#dfe6d3', '#6f8f3a']];
+function placeholder(r) {
+  let h = 0; for (const c of String(r.title || r.id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const [bg, food] = PLATE[h % PLATE.length];
+  return `<div class="plate" style="background:${bg};--food:${food}" role="img" aria-label="No photo"><i></i></div>`;
+}
 
 /* ================================================================ library */
 function terms(q) {
@@ -467,16 +536,55 @@ function haystack(r) {
 }
 function isVeg(r) { return r.status !== 'needs_recipe' && !(r.proteins || []).some(p => MEAT.includes(p)); }
 
-function filtered() {
+/* cookbooks: the list lives on the server as a hidden record so every phone sees it */
+const META_ID = 'meta-cookbooks';
+function splitMeta(list) {
+  const meta = list.find(r => r.id === META_ID);
+  if (meta && Array.isArray(meta.cookbookList)) { state.books = meta.cookbookList; LS.set('rb.books', state.books); }
+  return list.filter(r => r.id !== META_ID);
+}
+async function saveBooks() {
+  LS.set('rb.books', state.books);
+  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books } });
+}
+const bookById = id => state.books.find(b => b.id === id);
+const inBook = (r, id) => (r.cookbooks || []).includes(id);
+
+function viewFromHash(h) {
+  let m;
+  if (h === '#/all') return { kind: 'all', title: 'All recipes' };
+  if ((m = h.match(/^#\/p\/(.+)$/))) { const v = decodeURIComponent(m[1]); return { kind: 'protein', value: v, title: v }; }
+  if ((m = h.match(/^#\/m\/(.+)$/))) { const v = decodeURIComponent(m[1]); return { kind: 'meal', value: v, title: v === 'Dessert' ? 'Desserts' : v }; }
+  if (h === '#/quick') return { kind: 'quick', title: 'Under 30 minutes' };
+  if (h === '#/fav') return { kind: 'fav', title: 'Favorites' };
+  if (h === '#/needs') return { kind: 'needs', title: 'Need a recipe' };
+  if ((m = h.match(/^#\/book\/([\w-]+)$/))) { const b = bookById(m[1]); return { kind: 'book', value: m[1], title: b ? b.name : 'Cookbook' }; }
+  return { kind: 'home' };
+}
+function inView(r, v) {
+  switch (v.kind) {
+    case 'protein': return v.value === 'Vegetarian' ? isVeg(r) : (r.proteins || []).includes(v.value);
+    case 'meal': return (r.mealTypes || []).includes(v.value);
+    case 'quick': return r.status !== 'needs_recipe' && !!r.totalMinutes && r.totalMinutes <= 30;
+    case 'fav': return !!r.favorite;
+    case 'needs': return r.status === 'needs_recipe';
+    case 'book': return inBook(r, v.value);
+    default: return true;
+  }
+}
+
+function filtered(v, useChips) {
   const t = terms(state.q);
   let list = state.recipes.filter(r => {
+    if (!inView(r, v)) return false;
+    if (!useChips) return true;
     if (state.favOnly && !r.favorite) return false;
     if (state.protein === 'Vegetarian' ? !isVeg(r) : state.protein && !(r.proteins || []).includes(state.protein)) return false;
     if (state.meal && !(r.mealTypes || []).includes(state.meal)) return false;
     return true;
   });
   if (t.length) {
-    list = list.map(r => {
+    return list.map(r => {
       const h = haystack(r);
       let score = 0;
       for (const term of t) {
@@ -489,7 +597,6 @@ function filtered() {
       }
       return { r, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score || (b.r.createdAt || 0) - (a.r.createdAt || 0)).map(x => x.r);
-    return list;
   }
   const by = {
     new: (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
@@ -499,14 +606,16 @@ function filtered() {
   return list.sort(by);
 }
 
-function renderChips() {
+function renderChips(show) {
+  $('#proteinChips').classList.toggle('hidden', !show);
+  if (!show) { $('#mealChips').classList.add('hidden'); return; }
   const proteins = new Set();
   const meals = new Set();
   let veg = 0;
   for (const r of state.recipes) {
     (r.proteins || []).forEach(p => proteins.add(p));
     (r.mealTypes || []).forEach(m => meals.add(m));
-    if (isVeg(r) && r.status !== 'needs_recipe') veg++;
+    if (isVeg(r)) veg++;
   }
   const pList = PROTEIN_ORDER.filter(p => proteins.has(p));
   if (veg) pList.push('Vegetarian');
@@ -519,53 +628,180 @@ function renderChips() {
   $('#mealChips').classList.toggle('hidden', mList.length <= 1);
 }
 
-function renderLibrary() {
-  renderChips();
-  const list = filtered();
-  const n = state.recipes.length;
-  $('#count').textContent = n ? `${n} recipe${n === 1 ? '' : 's'}` : '';
-  const filtering = state.q || state.protein || state.meal || state.favOnly;
-  $('#resultInfo').textContent = filtering ? `${list.length} match${list.length === 1 ? '' : 'es'}` : '';
-  $('#sort').value = state.sort;
-  $('#sort').parentElement.classList.toggle('hidden', !!state.q || !n);
-  $('#grid').innerHTML = list.map(r => `
-    <button class="tile" data-open="${esc(r.id)}">
+function tileHtml(r) {
+  return `<button class="tile" data-open="${esc(r.id)}">
       <div class="ph">${r.image ? `<img src="${esc(imgUrl(r))}" alt="" loading="lazy">` : placeholder(r)}
         ${sourceLabel(r) && r.image ? `<span class="src-tag">${esc(sourceLabel(r))}</span>` : ''}
         ${r.favorite ? `<span class="fav-tag">${icon('heart-f')}</span>` : ''}
       </div>
       <div class="tb"><div class="tt">${esc(r.title)}</div><div class="tm">${tileMeta(r)}</div></div>
-    </button>`).join('');
-  const empty = $('#empty');
-  if (!apiBase() || !state.pw) {
-    empty.innerHTML = `<h2>Connect your Recipe Box</h2><p>Add your server address and password once, and your recipes will show up here.</p><button class="btn primary" data-action="settings">Open Settings</button>`;
-    empty.classList.remove('hidden');
-  } else if (!n) {
-    empty.innerHTML = `<h2>No recipes yet</h2><p>Share a reel or post to the “Save Recipe” shortcut, or tap Add recipe to paste a link.</p>`;
-    empty.classList.remove('hidden');
-  } else if (!list.length) {
-    empty.innerHTML = `<h2>Nothing matches</h2><p>Try fewer words, or separate ingredients with commas, like “chicken, rice”.</p><button class="btn quiet" data-action="clear-filters">Clear search and filters</button>`;
-    empty.classList.remove('hidden');
+    </button>`;
+}
+
+function renderHome() {
+  const list = state.recipes;
+  const needs = list.filter(r => r.status === 'needs_recipe').length;
+  const recent = [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 8);
+  const count = fn => list.filter(fn).length;
+  const browse = [];
+  PROTEIN_ORDER.forEach(p => { const n = count(r => (r.proteins || []).includes(p)); if (n) browse.push({ label: p, n, hash: '#/p/' + encodeURIComponent(p) }); });
+  const veg = count(isVeg); if (veg) browse.push({ label: 'Vegetarian', n: veg, hash: '#/p/Vegetarian' });
+  const quick = count(r => inView(r, { kind: 'quick' })); if (quick) browse.push({ label: 'Under 30 min', n: quick, hash: '#/quick' });
+  browse.push({ label: 'Favorites', n: count(r => r.favorite), hash: '#/fav' });
+  MEAL_ORDER.filter(m => !['Lunch', 'Dinner'].includes(m)).forEach(m => { const n = count(r => (r.mealTypes || []).includes(m)); if (n) browse.push({ label: m === 'Dessert' ? 'Desserts' : m, n, hash: '#/m/' + encodeURIComponent(m) }); });
+  const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
+  const cell = r => r ? `<div>${r.image ? `<img src="${esc(imgUrl(r))}" alt="" loading="lazy">` : placeholder(r)}</div>` : '<div></div>';
+  $('#home').innerHTML = `
+    ${needs ? `<button class="inbox" data-go="#/needs"><span class="num">${needs}</span><span class="t"><b>Need a recipe</b><small>Saved posts missing ingredients</small></span>${icon('chev')}</button>` : ''}
+    <div class="sec-head"><h2>Recently saved</h2><button data-go="#/all">See all</button></div>
+    <div class="shelf">${recent.map(tileHtml).join('')}</div>
+    <div class="sec-head"><h2>Your cookbooks</h2></div>
+    <div class="books">
+      ${books.map(({ b, rs }) => `<button class="book" data-go="#/book/${esc(b.id)}"><div class="collage">${[0, 1, 2, 3].map(i => cell(rs[i])).join('')}</div><div class="bt">${esc(b.name)}</div><div class="bc">${rs.length} recipe${rs.length === 1 ? '' : 's'}</div></button>`).join('')}
+      <button class="book new" data-action="new-book">${icon('plus')}New cookbook</button>
+    </div>
+    <div class="sec-head"><h2>Browse</h2></div>
+    <div class="browse">${browse.map(x => `<button data-go="${x.hash}"><b>${esc(x.label)}</b><span>${x.n}</span></button>`).join('')}</div>
+    <button class="all-btn" data-go="#/all">All ${list.length} recipes</button>`;
+}
+
+function renderLibrary() {
+  const v = state.view;
+  const searching = !!state.q.trim();
+  const isHome = v.kind === 'home' && !searching;
+  const n = state.recipes.length;
+  const connected = !!(apiBase() && state.pw);
+  $('#libBack').classList.toggle('hidden', v.kind === 'home');
+  $('#libMore').classList.toggle('hidden', v.kind !== 'book');
+  $('#libTitle').textContent = v.kind === 'home' ? 'Recipe Box' : v.title;
+  $('.masthead').classList.toggle('sub', v.kind !== 'home');
+  $('#openSettings').classList.toggle('hidden', v.kind !== 'home');
+  $('#q').placeholder = v.kind === 'home' ? (n ? `Search ${n} recipes or ingredients` : 'Search recipes or ingredients') : `Search ${v.title.toLowerCase()}`;
+  $('#home').classList.toggle('hidden', !isHome || !n || !connected);
+  $('#listView').classList.toggle('hidden', isHome || !connected);
+  let list = [];
+  if (isHome) {
+    $('#count').textContent = '';
+    if (n) renderHome();
   } else {
-    empty.classList.add('hidden');
+    const eff = v.kind === 'home' ? { kind: 'all' } : v;
+    const useChips = eff.kind === 'all';
+    renderChips(useChips);
+    list = filtered(eff, useChips);
+    const base = state.recipes.filter(r => inView(r, eff)).length;
+    $('#count').textContent = v.kind === 'home' ? '' : `${base} recipe${base === 1 ? '' : 's'}`;
+    const narrowing = searching || (useChips && (state.protein || state.meal || state.favOnly));
+    $('#resultInfo').textContent = narrowing ? `${list.length} match${list.length === 1 ? '' : 'es'}` : '';
+    $('#sort').value = state.sort;
+    $('#sort').parentElement.classList.toggle('hidden', searching || !list.length);
+    $('#grid').innerHTML = list.map(tileHtml).join('');
   }
+  const empty = $('#empty');
+  const show = html => { empty.innerHTML = html; empty.classList.remove('hidden'); };
+  if (!connected) show(`<h2>Connect your Recipe Box</h2><p>Add your server address and password once, and your recipes will show up here.</p><button class="btn primary" data-action="settings">Open Settings</button>`);
+  else if (!n) show(`<h2>No recipes yet</h2><p>Share a reel or post to the “Save Recipe” shortcut, or tap Add recipe to paste a link.</p>`);
+  else if (!isHome && !list.length) {
+    if (searching || state.protein || state.meal || state.favOnly) show(`<h2>Nothing matches</h2><p>Try fewer words, or separate ingredients with commas, like “chicken, rice”.</p><button class="btn quiet" data-action="clear-filters">Clear search and filters</button>`);
+    else if (v.kind === 'book') show(`<h2>This cookbook is empty</h2><p>Open any recipe and tap the bookmark to add it here.</p>`);
+    else if (v.kind === 'needs') show(`<h2>Nothing waiting</h2><p>Every saved post has its recipe.</p>`);
+    else show(`<h2>Nothing here yet</h2><p>Recipes show up here as you save them.</p>`);
+  } else empty.classList.add('hidden');
+}
+
+function newBookSheet(onMade) {
+  const s = sheet(`<div class="grab"></div><h2>New cookbook</h2><p class="sub">Group recipes any way you like, such as weeknight dinners or holidays.</p>
+    <div class="field"><label for="bookName">Name</label><input class="input" id="bookName" maxlength="40" placeholder="Weeknight dinners"></div>
+    <div class="actions"><button class="btn primary" data-m="make">Create cookbook</button></div>`, async (m, close) => {
+    if (m !== 'make') return;
+    const name = $('#bookName', s.el).value.trim();
+    if (!name) { toast('Type a name for the cookbook.'); return; }
+    if (state.books.some(b => b.name.toLowerCase() === name.toLowerCase())) { toast('You already have a cookbook with that name.'); return; }
+    const b = { id: 'b' + Math.random().toString(36).slice(2, 10), name };
+    state.books.push(b);
+    close();
+    try { await saveBooks(); } catch (e) { toast(e.message); }
+    renderLibrary();
+    if (onMade) onMade(b); else toast(`Created “${name}”. Open a recipe and tap the bookmark to add it.`, 4200);
+  });
+}
+
+function cookbookSheet(r) {
+  const sel = new Set(r.cookbooks || []);
+  const body = () => `<div class="grab"></div><h2>Save to a cookbook</h2><p class="sub">${esc(r.title)}</p>
+    ${state.books.length ? state.books.map(b => `<button class="menu-item" role="menuitemcheckbox" aria-checked="${sel.has(b.id)}" data-m="t:${esc(b.id)}">${icon('book')}<span>${esc(b.name)}</span><span class="check">${icon('check')}</span></button>`).join('') : '<p class="sub">You don’t have any cookbooks yet.</p>'}
+    <button class="menu-item" data-m="new">${icon('plus')}<span>New cookbook</span></button>
+    <div class="actions"><button class="btn primary" data-m="done">Done</button></div>`;
+  const s = sheet(body(), async (m, close) => {
+    if (m.startsWith('t:')) { const id = m.slice(2); sel.has(id) ? sel.delete(id) : sel.add(id); s.el.querySelector('.sheet').innerHTML = body(); return; }
+    if (m === 'new') { close(); newBookSheet(b => { r.cookbooks = [...sel, b.id]; finish(); }); return; }
+    if (m === 'done') { close(); r.cookbooks = [...sel]; finish(); }
+  });
+  async function finish() {
+    rerenderOpenRecipe();
+    renderLibrary();
+    try { await saveRecipe(r); toast('Cookbooks updated'); } catch (e) { toast(e.message); }
+  }
+}
+
+function bookMenu(id) {
+  const b = bookById(id);
+  if (!b) return;
+  sheet(`<div class="grab"></div><h2>${esc(b.name)}</h2>
+    <button class="menu-item" data-m="rename">${icon('edit')}<span>Rename cookbook</span></button>
+    <button class="menu-item danger" data-m="delete">${icon('trash')}<span>Delete cookbook<small>The recipes stay in your Recipe Box</small></span></button>`, (m, close) => {
+    close();
+    if (m === 'rename') {
+      const s = sheet(`<div class="grab"></div><h2>Rename cookbook</h2>
+        <div class="field"><label for="bookName">Name</label><input class="input" id="bookName" maxlength="40" value="${esc(b.name)}"></div>
+        <div class="actions"><button class="btn primary" data-m="save">Save</button></div>`, async (mm, close2) => {
+        if (mm !== 'save') return;
+        const name = $('#bookName', s.el).value.trim();
+        if (!name) { toast('Type a name for the cookbook.'); return; }
+        b.name = name; close2();
+        state.view = viewFromHash(state.libHash);
+        renderLibrary();
+        try { await saveBooks(); } catch (e) { toast(e.message); }
+      });
+    }
+    if (m === 'delete') {
+      confirmSheet(`Delete “${b.name}”?`, 'The cookbook goes away. Its recipes stay in your Recipe Box.', 'Delete cookbook', async () => {
+        state.books = state.books.filter(x => x.id !== id);
+        const affected = state.recipes.filter(r => inBook(r, id));
+        go('#/');
+        try {
+          await saveBooks();
+          for (const r of affected) { r.cookbooks = r.cookbooks.filter(x => x !== id); await saveRecipe(r); }
+          toast('Cookbook deleted');
+        } catch (e) { toast(e.message); }
+        renderLibrary();
+      });
+    }
+  });
 }
 
 /* ================================================================ routing */
 function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
+const goBack = () => go(state.libHash || '#/');
 function route() {
   const h = location.hash || '#/';
   const root = $('#pageRoot');
   closeCook();
+  clearInterval(bulkTimer);
   let m;
   if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = recipePage(r); bindRecipe(r); return; } }
   if ((m = h.match(/^#\/edit\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = editPage(r); bindEdit(r); return; } }
   if (h === '#/new') { const r = blankRecipe(); root.innerHTML = editPage(r, true); bindEdit(r, true); return; }
   if ((m = h.match(/^#\/cook\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = ''; openCook(r); return; } }
   if (h === '#/settings') { root.innerHTML = settingsPage(); bindSettings(); return; }
+  if (h === '#/bulk') { root.innerHTML = bulkPage(); bindBulk(); return; }
   root.innerHTML = '';
-  closeCook();
   document.title = 'Recipe Box';
+  const changed = state.libHash !== h;
+  state.libHash = h;
+  state.view = viewFromHash(h);
+  if (changed) { state.protein = ''; state.meal = ''; state.favOnly = false; }
+  renderLibrary();
+  if (changed) window.scrollTo(0, 0);
 }
 const byId = id => state.recipes.find(r => r.id === id);
 function rerenderOpenRecipe() {
@@ -596,6 +832,8 @@ function recipePage(r) {
     return `${head}<li><span class="n">${num}</span><p>${esc(s.text)}</p></li>`;
   }).join('');
 
+  const tab = state.tab[r.id] || 'ing';
+  const books = (r.cookbooks || []).map(bookById).filter(Boolean);
   const scaleVal = state.scale[r.id] != null ? state.scale[r.id] : (r.servings || 1);
   const servingsCell = r.servings
     ? `<dt>Servings</dt><dd><span class="stepper"><button data-scale="-1" aria-label="Fewer servings">${icon('minus')}</button><output>${fmtQty(scaleVal)}</output><button data-scale="1" aria-label="More servings">${icon('plus')}</button></span></dd>`
@@ -606,7 +844,7 @@ function recipePage(r) {
       <div><dt>${r.proteins && r.proteins.length ? 'Protein' : 'Meal'}</dt><dd>${esc((r.proteins && r.proteins.length ? r.proteins : r.mealTypes || []).join(', ') || '—')}</dd></div>
     </dl>`;
 
-  const who = r.author || r.sourceName;
+  const who = r.author || (r.sourceUrl ? r.sourceName : '');
   const plat = sourceLabel(r);
   const from = r.sourceUrl
     ? `<p class="from">From <a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">${esc(who || plat || 'the original')}</a>${plat && who && plat !== who ? ` on ${esc(plat)}` : ''}${r.recipeUrl ? `, full recipe at <a href="${esc(r.recipeUrl)}" target="_blank" rel="noopener">${esc(hostOf(r.recipeUrl))}</a>` : ''}</p>`
@@ -625,24 +863,30 @@ function recipePage(r) {
       <div class="rc-top">
         <button class="round" data-action="back" aria-label="Back to recipes">${icon('back')}</button>
         <div class="grp">
+          ${r.status === 'needs_recipe' ? '' : `<button class="round ${(r.cookbooks || []).length ? 'book-on' : ''}" data-action="books" aria-label="Save to a cookbook">${icon((r.cookbooks || []).length ? 'book-f' : 'book')}</button>`}
           <button class="round ${r.favorite ? 'on' : ''}" data-action="fav" aria-label="${r.favorite ? 'Remove from favorites' : 'Add to favorites'}" aria-pressed="${!!r.favorite}">${icon(r.favorite ? 'heart-f' : 'heart')}</button>
           <button class="round" data-action="menu" aria-label="More options">${icon('more')}</button>
         </div>
       </div>
     </div>
     <article class="rc">
+      ${from}
       <h1>${esc(r.title)}</h1>
       ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
-      ${from}
+      ${books.length ? `<div class="inbooks">${books.map(b => `<button data-gobook="${esc(b.id)}">${esc(b.name)}</button>`).join('')}</div>` : ''}
       ${needs}
       ${facts}
-      ${ingList ? `<h2>Ingredients <small>${(r.ingredients || []).length} items</small></h2>${ingList}` : ''}
-      ${steps ? `<h2>Steps</h2><ol class="steps">${steps}</ol>` : ''}
+      ${ingList && steps ? `<div class="tabs" role="tablist">
+        <button role="tab" data-tab="ing" aria-selected="${tab === 'ing'}">Ingredients (${(r.ingredients || []).length})</button>
+        <button role="tab" data-tab="steps" aria-selected="${tab === 'steps'}">Steps (${num})</button>
+      </div>` : ''}
+      ${ingList && (tab === 'ing' || !steps) ? ingList : ''}
+      ${steps && (tab === 'steps' || !ingList) ? `<ol class="steps">${steps}</ol>` : ''}
       ${r.notes ? `<h2>Notes</h2><p class="notes">${esc(r.notes)}</p>` : ''}
       ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     </article>
     ${r.status === 'needs_recipe' ? '' : `<div class="dock">
-      <button class="btn primary" data-action="cook">${icon('pot')}Start cooking</button>
+      <button class="btn red" data-action="cook">${icon('pot')}Start cooking</button>
       <button class="btn quiet share" data-action="share" aria-label="Share recipe">${icon('share')}</button>
     </div>`}
   </section>`;
@@ -668,10 +912,15 @@ function bindRecipe(r) {
       const y = pg.scrollTop; route(); $('.page').scrollTop = y;
       return;
     }
+    const tb = e.target.closest('[data-tab]');
+    if (tb) { state.tab[r.id] = tb.dataset.tab; const y = pg.scrollTop; route(); $('.page').scrollTop = y; return; }
+    const gb = e.target.closest('[data-gobook]');
+    if (gb) { go('#/book/' + gb.dataset.gobook); return; }
     const a = e.target.closest('[data-action]');
     if (!a) return;
     const act = a.dataset.action;
-    if (act === 'back') go('#/');
+    if (act === 'back') goBack();
+    if (act === 'books') cookbookSheet(r);
     if (act === 'cook') go('#/cook/' + r.id);
     if (act === 'share') shareMenu(r);
     if (act === 'menu') recipeMenu(r);
@@ -703,7 +952,7 @@ function recipeMenu(r) {
           state.recipes = state.recipes.filter(x => x.id !== r.id);
           LS.set('rb.cache', state.recipes);
           renderLibrary();
-          go('#/');
+          goBack();
           toast('Recipe deleted');
         } catch (err) { toast(err.message); }
       });
@@ -835,7 +1084,7 @@ function openAdd(opts = {}) {
       <div class="hint">Up to 6. A photo of the finished dish becomes the recipe picture.</div></div>
     <div class="actions">
       <button class="btn red" id="doImport">${fix ? 'Read recipe' : 'Save recipe'}</button>
-      ${fix ? '' : '<button class="linkbtn" id="typeIt">Type a recipe in yourself</button>'}
+      ${fix ? '' : '<button class="linkbtn" id="bulkIt">Add many links at once</button><button class="linkbtn" id="typeIt">Type a recipe in yourself</button>'}
     </div>`);
   const el = s.el;
   const thumbs = $('#thumbs', el);
@@ -857,6 +1106,8 @@ function openAdd(opts = {}) {
   });
   const typeIt = $('#typeIt', el);
   if (typeIt) typeIt.addEventListener('click', () => { s.close(); go('#/new'); });
+  const bulkIt = $('#bulkIt', el);
+  if (bulkIt) bulkIt.addEventListener('click', () => { s.close(); go('#/bulk'); });
   $('#doImport', el).addEventListener('click', async () => {
     const url = fix ? '' : $('#addUrl', el).value.trim();
     const text = $('#addText', el).value.trim();
@@ -871,6 +1122,7 @@ async function runImport(payload) {
   try {
     const d = await api('/api/import', { method: 'POST', body: payload });
     done();
+    if (d.status === 'not_food' || !d.recipe) { toast(d.message || 'That post isn’t a recipe, so nothing was saved.', 4200); return; }
     upsertLocal(d.recipe);
     renderLibrary();
     go('#/r/' + d.recipe.id);
@@ -987,7 +1239,7 @@ function bindEdit(r, isNew) {
     if (act === 'cancel') go(isNew ? '#/' : '#/r/' + r.id);
     if (act === 'delete') {
       confirmSheet(`Delete “${r.title}”?`, 'This removes it from your Recipe Box. It can’t be undone.', 'Delete recipe', async () => {
-        try { await api('/api/recipes/' + r.id, { method: 'DELETE' }); state.recipes = state.recipes.filter(x => x.id !== r.id); LS.set('rb.cache', state.recipes); renderLibrary(); go('#/'); toast('Recipe deleted'); }
+        try { await api('/api/recipes/' + r.id, { method: 'DELETE' }); state.recipes = state.recipes.filter(x => x.id !== r.id); LS.set('rb.cache', state.recipes); renderLibrary(); goBack(); toast('Recipe deleted'); }
         catch (err) { toast(err.message); }
       });
     }
@@ -1080,7 +1332,7 @@ function openCook(r) {
       <div class="cook-body" data-c="next-area">
         ${s.section ? `<div class="sec">${esc(s.section)}</div>` : ''}
         <p class="big">${esc(s.text)}</p>
-        ${uses.length ? `<div class="uses">${uses.map(u => ingHtml(u, f)).join('<br>')}</div>` : ''}
+        ${uses.length ? `<div class="uses">${uses.map(u => `<div class="itxt">${ingHtml(u, f)}</div>`).join('')}</div>` : ''}
       </div>
       <div class="cook-dots" aria-hidden="true">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="cook-nav">
@@ -1146,6 +1398,11 @@ function settingsPage() {
         <p>In Instagram or Facebook, tap Share, then Share to / More, then Save Recipe.</p>
       </div>
       <div class="panel">
+        <h3>Add many links at once</h3>
+        <p>Paste a whole list of Instagram, Facebook or website links. Your server imports them one at a time, about every 5 minutes.</p>
+        <button class="btn quiet" data-action="bulk">Open the import list</button>
+      </div>
+      <div class="panel">
         <h3>Backup</h3>
         <p>Your recipes live on your server. A backup file is a spare copy you keep yourself.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1163,7 +1420,8 @@ function bindSettings() {
     if (cp) { try { await navigator.clipboard.writeText($('#' + cp.dataset.copy).textContent); toast('Copied'); } catch { toast('Couldn’t copy. Press and hold the text instead.'); } return; }
     const a = e.target.closest('[data-action]');
     if (!a) return;
-    if (a.dataset.action === 'back') go('#/');
+    if (a.dataset.action === 'back') goBack();
+    if (a.dataset.action === 'bulk') go('#/bulk');
     if (a.dataset.action === 'connect') {
       state.api = $('#sApi').value.trim().replace(/\/+$/, '');
       state.pw = $('#sPw').value.trim();
@@ -1180,7 +1438,7 @@ function bindSettings() {
       } catch (err) { st.className = 'status bad'; st.textContent = err.message; }
     }
     if (a.dataset.action === 'export') {
-      const blob = new Blob([JSON.stringify({ app: 'recipe-box', exported: new Date().toISOString(), recipes: state.recipes }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'recipe-box', exported: new Date().toISOString(), recipes: [...state.recipes, { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books }] }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url; link.download = `Recipe Box backup ${new Date().toISOString().slice(0, 10)}.json`;
@@ -1194,10 +1452,102 @@ function bindSettings() {
     try {
       const data = JSON.parse(await f.text());
       const d = await api('/api/restore', { method: 'POST', body: data });
-      state.recipes = d.recipes; LS.set('rb.cache', state.recipes); renderLibrary();
+      state.recipes = splitMeta(d.recipes); LS.set('rb.cache', state.recipes); renderLibrary();
       toast(`Restored ${d.added} recipe${d.added === 1 ? '' : 's'}`);
     } catch (err) { toast(err.message || 'That file couldn’t be read.'); }
     e.target.value = '';
+  });
+}
+
+/* ================================================================ bulk import */
+let bulkTimer = null;
+function bulkPage() {
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>Add many links</h2></div>
+    <div class="set">
+      <div class="panel">
+        <h3>Paste your links</h3>
+        <p>One per line, or paste any text with links in it. Links already in your Recipe Box are skipped.</p>
+        <div class="field"><label class="sr" for="bLinks">Links</label>
+          <textarea class="textarea" id="bLinks" style="min-height:180px" placeholder="https://www.instagram.com/reel/…&#10;https://www.instagram.com/p/…"></textarea></div>
+        <button class="btn red" data-action="queue" style="width:100%">Add to the import list</button>
+      </div>
+      <div class="panel">
+        <h3>Import list</h3>
+        <div id="bStatus"><p>Checking…</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn quiet" data-action="runone">Import the next one now</button>
+          <button class="btn quiet danger" data-action="clearq">Clear the list</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Getting all your saved Instagram posts</h3>
+        <p>In Instagram, go to Settings, then Accounts Center, then Your information and permissions, then Download your information. Request only <b>Saved</b>, in <b>JSON</b> format. When the file arrives, open <b>saved_posts.json</b>, copy everything in it, and paste it above. The links get picked out automatically.</p>
+      </div>
+    </div>
+  </section>`;
+}
+function ago(t) {
+  if (!t) return 'never';
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} hr ago`;
+}
+function drawBulk(s) {
+  const box = $('#bStatus');
+  if (!box) return;
+  const lines = [];
+  lines.push(`<p style="color:var(--ink);font-size:17px;margin-bottom:6px"><b>${s.waiting}</b> waiting, <b>${s.done}</b> imported${s.needs ? `, <b>${s.needs}</b> need a recipe` : ''}${s.notFood ? `, <b>${s.notFood}</b> skipped (not food)` : ''}${s.failed.length ? `, <b>${s.failed.length}</b> couldn’t be opened` : ''}</p>`);
+  if (s.pausedUntil && s.pausedUntil > Date.now()) {
+    lines.push(`<p>Paused: Gemini’s free daily limit is used up. It tries again around ${new Date(s.pausedUntil).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.</p>`);
+  } else if (s.waiting) {
+    const stale = s.lastRun && Date.now() - s.lastRun > 20 * 60000;
+    const mins = s.waiting * 5;
+    lines.push(`<p>Last import ${ago(s.lastRun)}. About ${mins < 60 ? mins + ' min' : Math.round(mins / 60) + ' hr'} to go.</p>`);
+    if (!s.lastRun || stale) lines.push(`<p style="color:var(--red)">If this hasn’t moved after 10 minutes, the server’s schedule isn’t on yet. Add the Cron Trigger in Cloudflare (see the setup guide).</p>`);
+  } else if (s.done || s.needs || s.notFood) {
+    lines.push('<p>All done. New recipes are in your library.</p>');
+  } else {
+    lines.push('<p>The list is empty.</p>');
+  }
+  if (s.needs) lines.push('<p>Recipes marked “Needs recipe” had no recipe in the post. Open them to add screenshots.</p>');
+  if (s.failed.length) lines.push(`<details><summary style="cursor:pointer;color:var(--soft)">Links that couldn’t be opened</summary><ul style="font-size:14px;padding-left:18px">${s.failed.slice(-20).map(f => `<li style="overflow-wrap:anywhere">${esc(f.url)}</li>`).join('')}</ul></details>`);
+  box.innerHTML = lines.join('');
+}
+async function loadBulk() {
+  try { drawBulk(await api('/api/queue')); } catch (e) { const b = $('#bStatus'); if (b) b.innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`; }
+}
+function bindBulk() {
+  loadBulk();
+  bulkTimer = setInterval(() => { loadBulk(); refresh(); }, 20000);
+  $('.page').addEventListener('click', async e => {
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'back') goBack();
+    if (act === 'queue') {
+      const text = $('#bLinks').value;
+      if (!/https?:\/\//.test(text)) { toast('Paste at least one link.'); return; }
+      a.disabled = true;
+      try {
+        const d = await api('/api/queue', { method: 'POST', body: { links: text } });
+        $('#bLinks').value = '';
+        drawBulk(d);
+        toast(d.added ? `Added ${d.added} link${d.added === 1 ? '' : 's'}${d.skipped ? `, skipped ${d.skipped} already saved` : ''}` : 'Those links are already saved or in the list');
+      } catch (err) { toast(err.message); }
+      a.disabled = false;
+    }
+    if (act === 'runone') {
+      a.disabled = true;
+      const done = working('Importing the next link', ['Opening the post…', 'Reading the ingredients…', 'Still working, videos take longer…']);
+      try { drawBulk(await api('/api/queue/run', { method: 'POST' })); await refresh(); } catch (err) { toast(err.message); }
+      done();
+      a.disabled = false;
+    }
+    if (act === 'clearq') {
+      confirmSheet('Clear the import list?', 'Links still waiting will be removed. Recipes already imported stay.', 'Clear list', async () => {
+        try { drawBulk(await api('/api/queue', { method: 'DELETE' })); toast('List cleared'); } catch (err) { toast(err.message); }
+      });
+    }
   });
 }
 
@@ -1210,6 +1560,11 @@ $('#openSettings').addEventListener('click', () => go('#/settings'));
 $('#library').addEventListener('click', e => {
   const t = e.target.closest('[data-open]');
   if (t) { go('#/r/' + t.dataset.open); return; }
+  const g = e.target.closest('[data-go]');
+  if (g) { go(g.dataset.go); return; }
+  if (e.target.closest('#libBack')) { state.q = ''; $('#q').value = ''; $('#clearQ').classList.add('hidden'); go('#/'); return; }
+  if (e.target.closest('#libMore')) { if (state.view.kind === 'book') bookMenu(state.view.value); return; }
+  if (e.target.closest('[data-action="new-book"]')) { newBookSheet(); return; }
   const c = e.target.closest('.chip');
   if (c) {
     if (c.dataset.fav) state.favOnly = !state.favOnly;
@@ -1232,6 +1587,7 @@ document.addEventListener('visibilitychange', () => {
 
 /* ================================================================ start */
 (function start() {
+  state.recipes = splitMeta(state.recipes);
   renderLibrary();
   // Links shared into the app (Android share target, or ?url= links).
   const p = new URLSearchParams(location.search);
