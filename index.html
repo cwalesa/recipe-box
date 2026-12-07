@@ -133,6 +133,36 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .pd-txt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pd-txt span { font-size: 13px; color: var(--soft); }
 .set .ing li { border-bottom-color: var(--rule); }
+.rc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.rc-chips .chip { height: 34px; background: var(--surface); border-color: transparent; }
+.rc-chips .chip[aria-pressed="true"] { background: var(--green-btn); }
+.rc-chips .chip.static { color: var(--green); }
+.df-note { background: var(--surface); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; font-size: 14px; color: var(--soft); }
+.df-note b { color: var(--green); }
+.made { background: var(--surface); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; }
+.made-top { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; color: var(--soft); }
+.made-top b { color: var(--ink); font-size: 15px; }
+.made .stars, .rate button.on { color: #e0a21b; }
+.made p { margin: 6px 0 0; font-size: 15px; }
+.rate { display: flex; gap: 6px; margin: 0 0 14px; }
+.rate button { width: 48px; height: 48px; border: 0; background: var(--surface); border-radius: 12px; font-size: 26px; color: var(--faint); }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tchip { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 16px; border: 0; background: var(--surface); color: var(--green); font-weight: 600; font-size: 14px; }
+.tchip svg, .tbtn svg { width: 16px; height: 16px; }
+.tbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+#timerBar { position: fixed; left: 0; right: 0; top: calc(var(--top) + 8px); z-index: 45; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.tpill { pointer-events: auto; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 22px; border: 0; background: var(--ink); color: var(--bg); box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); max-width: calc(100% - 32px); }
+.tpill span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tpill small { opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tpill svg { width: 18px; height: 18px; flex: none; }
+.tpill.done { background: var(--red); color: var(--red-ink); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(217,67,43,.3); } }
+.have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.have .chip svg { width: 14px; height: 14px; }
+.fridge-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border: 0; border-radius: 16px; background: var(--surface); text-align: left; }
+.fridge-row .pd-txt span { white-space: normal; }
+.empty-line { color: var(--soft); text-align: center; }
+.linkish { border: 0; background: none; padding: 4px 2px; color: var(--green); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .all-btn { width: 100%; height: 52px; margin-top: 16px; border-radius: 26px; border: 0; background: var(--green-btn); color: var(--green-ink); font-weight: 600; font-size: 16px; }
 
 /* list */
@@ -359,6 +389,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   <symbol id="i-book-f" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4V3Z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
 </svg>
 
@@ -425,6 +456,8 @@ const state = {
   libHash: '#/',
   plan: LS.get('rb.plan', null),
   returnTo: null,
+  df: {},
+  fridge: LS.get('rb.fridge', []),
 };
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Turkey', 'Seafood', 'Lamb', 'Eggs', 'Tofu', 'Beans'];
@@ -577,6 +610,7 @@ function viewFromHash(h) {
   if ((m = h.match(/^#\/m\/(.+)$/))) { const v = decodeURIComponent(m[1]); return { kind: 'meal', value: v, title: v === 'Dessert' ? 'Desserts' : v }; }
   if (h === '#/quick') return { kind: 'quick', title: 'Under 30 minutes' };
   if (h === '#/fav') return { kind: 'fav', title: 'Favorites' };
+  if (h === '#/df') return { kind: 'df', title: 'Dairy free' };
   if (h === '#/needs') return { kind: 'needs', title: 'Need a recipe' };
   if ((m = h.match(/^#\/book\/([\w-]+)$/))) { const b = bookById(m[1]); return { kind: 'book', value: m[1], title: b ? b.name : 'Cookbook' }; }
   return { kind: 'home' };
@@ -587,6 +621,7 @@ function inView(r, v) {
     case 'meal': return (r.mealTypes || []).includes(v.value);
     case 'quick': return r.status !== 'needs_recipe' && !!r.totalMinutes && r.totalMinutes <= 30;
     case 'fav': return !!r.favorite;
+    case 'df': return isDairyFree(r);
     case 'needs': return r.status === 'needs_recipe';
     case 'book': return inBook(r, v.value);
     default: return true;
@@ -667,7 +702,7 @@ function renderHome() {
   PROTEIN_ORDER.forEach(p => { const n = count(r => (r.proteins || []).includes(p)); if (n) browse.push({ label: p, n, hash: '#/p/' + encodeURIComponent(p) }); });
   const veg = count(isVeg); if (veg) browse.push({ label: 'Vegetarian', n: veg, hash: '#/p/Vegetarian' });
   const quick = count(r => inView(r, { kind: 'quick' })); if (quick) browse.push({ label: 'Under 30 min', n: quick, hash: '#/quick' });
-  browse.unshift({ label: 'Dinner plan', n: state.plan ? 'This week' : 'Mon to Fri', hash: '#/plan' });
+  browse.unshift({ label: 'Dinner plan', n: state.plan ? 'This week' : 'Mon to Fri', hash: '#/plan' }, { label: 'What can I make?', n: 'From what you have', hash: '#/fridge' }, { label: 'Dairy free', n: count(isDairyFree), hash: '#/df' });
   browse.push({ label: 'Favorites', n: count(r => r.favorite), hash: '#/fav' });
   MEAL_ORDER.filter(m => !['Lunch', 'Dinner'].includes(m)).forEach(m => { const n = count(r => (r.mealTypes || []).includes(m)); if (n) browse.push({ label: m === 'Dessert' ? 'Desserts' : m, n, hash: '#/m/' + encodeURIComponent(m) }); });
   const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
@@ -809,12 +844,13 @@ function route() {
   closeCook();
   clearInterval(bulkTimer);
   let m;
-  if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = recipePage(r); bindRecipe(r); return; } }
+  if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { if (state.view.kind === 'df' && r.dairyFree && state.df[r.id] === undefined) state.df[r.id] = true; root.innerHTML = recipePage(r); bindRecipe(r); return; } }
   if ((m = h.match(/^#\/edit\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = editPage(r); bindEdit(r); return; } }
   if (h === '#/new') { const r = blankRecipe(); root.innerHTML = editPage(r, true); bindEdit(r, true); return; }
   if ((m = h.match(/^#\/cook\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = ''; openCook(r); return; } }
   if (h === '#/settings') { root.innerHTML = settingsPage(); bindSettings(); return; }
   if (h === '#/bulk') { root.innerHTML = bulkPage(); bindBulk(); return; }
+  if (h === '#/fridge') { state.returnTo = '#/fridge'; root.innerHTML = fridgePage(); bindFridge(); return; }
   if (h === '#/plan') { state.returnTo = '#/plan'; root.innerHTML = planPage(); bindPlan(); return; }
   state.returnTo = null;
   root.innerHTML = '';
@@ -832,13 +868,190 @@ function rerenderOpenRecipe() {
   if (m) { const pg = $('.page'); const y = pg ? pg.scrollTop : 0; route(); const pg2 = $('.page'); if (pg2) pg2.scrollTop = y; }
 }
 
+/* ================================================================ dairy free */
+const DAIRY_RE = /\b(milk|butter|buttermilk|cream|creamer|cheese|cheddar|mozzarella|parmesan|parmigiano|ricotta|feta|gouda|brie|provolone|colby|monterey jack|pepper jack|swiss|mascarpone|cotija|queso|yogurt|yoghurt|ghee|whey|casein|half[- ]and[- ]half|kefir|custard|alfredo)\b/i;
+const NOT_DAIRY_RE = /\b(coconut|almond|oat|soy|rice|cashew|plant|vegan|dairy[- ]free|non[- ]?dairy|peanut|nut|apple|cocoa|shea|sunflower|seed|tartar|butternut|butter beans?|butterhead|buttercup)\b/i;
+function hasDairy(r) {
+  return (r.ingredients || []).some(i => { const t = (i.name || i.text || '').toLowerCase(); return DAIRY_RE.test(t) && !NOT_DAIRY_RE.test(t); });
+}
+const isDairyFree = r => r.status !== 'needs_recipe' && (r.ingredients || []).length > 0 && (!hasDairy(r) || !!r.dairyFree);
+function dfOn(r) { return !!(r.dairyFree && state.df[r.id]); }
+function viewOf(r) { return dfOn(r) ? { ingredients: r.dairyFree.ingredients, steps: r.dairyFree.steps } : { ingredients: r.ingredients || [], steps: r.steps || [] }; }
+
+async function toggleDairyFree(r) {
+  if (state.df[r.id]) { state.df[r.id] = false; rerenderOpenRecipe(); return; }
+  if (!r.dairyFree) {
+    const done = working('Making it dairy free', ['Finding the dairy…', 'Choosing swaps…', 'Updating the steps…']);
+    try {
+      const d = await api('/api/dairy-free/' + r.id, { method: 'POST' });
+      upsertLocal(d.recipe);
+      Object.assign(r, d.recipe);
+    } catch (e) { done(); toast(e.message, 4500); return; }
+    done();
+  }
+  state.df[r.id] = true;
+  delete state.checked[r.id];
+  rerenderOpenRecipe();
+  renderLibrary();
+}
+
+/* ================================================================ made it notes */
+const fmtDate = t => new Date(t).toLocaleDateString([], { month: 'short', day: 'numeric', year: new Date(t).getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+const stars = n => n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+function madeSummary(r) {
+  const made = r.made || [];
+  if (!made.length) return '';
+  const last = made[made.length - 1];
+  const rated = made.filter(m => m.rating);
+  const avg = rated.length ? Math.round(rated.reduce((a, m) => a + m.rating, 0) / rated.length) : 0;
+  const lastNote = [...made].reverse().find(m => m.note);
+  return `<div class="made">
+    <div class="made-top"><b>Made ${made.length === 1 ? 'once' : made.length + ' times'}</b><span>last ${fmtDate(last.at)}</span>${avg ? `<span class="stars" aria-label="${avg} out of 5">${stars(avg)}</span>` : ''}</div>
+    ${lastNote ? `<p>“${esc(lastNote.note)}”</p>` : ''}
+  </div>`;
+}
+function madeSheet(r) {
+  let rating = 0;
+  const s = sheet(`<div class="grab"></div><h2>You made ${esc(r.title)}</h2><p class="sub">Rate it and note anything you’d change next time.</p>
+    <div class="rate" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-m="r:${n}" aria-label="${n} star${n === 1 ? '' : 's'}">☆</button>`).join('')}</div>
+    <div class="field"><label for="madeNote">Notes for next time <span style="font-weight:400;color:var(--soft)">(optional)</span></label>
+      <textarea class="textarea" id="madeNote" placeholder="Used half the garlic. Needed 5 more minutes."></textarea></div>
+    <div class="actions"><button class="btn red" data-m="save">Save</button></div>`, async (m, close) => {
+    if (m.startsWith('r:')) {
+      rating = +m.slice(2);
+      s.el.querySelectorAll('.rate button').forEach((b, k) => { b.textContent = k < rating ? '★' : '☆'; b.classList.toggle('on', k < rating); });
+      return;
+    }
+    if (m === 'save') {
+      const note = $('#madeNote', s.el).value.trim();
+      r.made = [...(r.made || []), { at: Date.now(), rating, note }];
+      close();
+      rerenderOpenRecipe();
+      renderLibrary();
+      try { await saveRecipe(r); toast('Saved to your cooking notes'); } catch (e) { toast(e.message); }
+    }
+  });
+}
+
+/* ================================================================ timers */
+state.timers = [];
+let timerTick = null, audioCtx = null;
+function parseDurations(text) {
+  const out = [];
+  const re = /(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?)\b/gi;
+  let m;
+  while ((m = re.exec(text)) && out.length < 3) {
+    const n = parseFloat(m[1]);
+    const u = m[3].toLowerCase();
+    const secs = Math.round(n * (u.startsWith('h') ? 3600 : u.startsWith('m') ? 60 : 1));
+    if (secs < 10 || secs > 12 * 3600) continue;
+    const label = u.startsWith('h') ? `${n} hr` : u.startsWith('m') ? `${n} min` : `${n} sec`;
+    if (!out.some(o => o.secs === secs)) out.push({ secs, label });
+  }
+  return out;
+}
+const timerButtons = (text, stepLabel, cls = 'tchip') => parseDurations(text).map(d => `<button class="${cls}" data-timer="${d.secs}" data-tlabel="${esc(stepLabel + ', ' + d.label)}">${icon('timer')}${cls === 'tchip' ? d.label : 'Start ' + d.label + ' timer'}</button>`).join('');
+function beep() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.35, 0.7].forEach(t => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.25, audioCtx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.3);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.3);
+    });
+  } catch { /* no sound */ }
+}
+function startTimer(secs, label) {
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch { /* ignore */ }
+  state.timers.push({ id: Math.random().toString(36).slice(2), label, end: Date.now() + secs * 1000, done: false });
+  startWake();
+  drawTimers();
+  if (!timerTick) timerTick = setInterval(drawTimers, 1000);
+  toast(`Timer started: ${label}`, 1800);
+}
+function drawTimers() {
+  let bar = $('#timerBar');
+  if (!state.timers.length) { if (bar) bar.remove(); clearInterval(timerTick); timerTick = null; return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'timerBar'; bar.setAttribute('aria-live', 'polite'); document.body.appendChild(bar); bar.addEventListener('click', e => { const b = e.target.closest('[data-tid]'); if (b) { state.timers = state.timers.filter(t => t.id !== b.dataset.tid); drawTimers(); } }); }
+  const now = Date.now();
+  for (const t of state.timers) {
+    if (!t.done && now >= t.end) { t.done = true; beep(); if (navigator.vibrate) navigator.vibrate([300, 150, 300]); toast(`Time’s up: ${t.label}`, 5000); }
+    if (t.done && (now - t.end) % 10000 < 1000 && now - t.end > 900) beep();
+  }
+  const clock = t => { const left = Math.max(0, Math.round((t.end - now) / 1000)); return t.done ? 'Done' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; };
+  const key = state.timers.map(t => t.id + (t.done ? 'd' : '')).join(',');
+  if (bar.dataset.key !== key) {
+    bar.dataset.key = key;
+    bar.innerHTML = state.timers.map(t => `<button class="tpill ${t.done ? 'done' : ''}" data-tid="${t.id}" aria-label="${esc(t.label)}. ${t.done ? 'Done. Tap to dismiss.' : 'Tap to cancel.'}">${icon('timer')}<span>${clock(t)}</span><small>${esc(t.label)}</small>${icon('x')}</button>`).join('');
+  } else {
+    state.timers.forEach(t => { const sp = bar.querySelector(`[data-tid="${t.id}"] span`); if (sp) sp.textContent = clock(t); });
+  }
+}
+
+/* ================================================================ what can I make */
+const STAPLES = /\b(salt|pepper|water|oil|olive oil|vegetable oil|cooking spray|ice)\b/i;
+function fridgePage() {
+  const have = state.fridge;
+  const results = fridgeMatches(have);
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>What can I make?</h2></div>
+    <div class="set">
+      <div class="panel">
+        <p>Add what you have. Salt, pepper, oil and water are assumed.</p>
+        <div class="inrow"><input class="input" id="fridgeIn" placeholder="chicken, rice, peppers" autocomplete="off" enterkeyhint="done"><button class="btn primary" data-action="add-have">Add</button></div>
+        <div class="have">${have.map((h, i) => `<button class="chip" aria-pressed="true" data-rm-have="${i}">${esc(h)} ${icon('x')}</button>`).join('')}${have.length ? '<button class="linkish" data-action="clear-have">Clear all</button>' : ''}</div>
+      </div>
+      ${have.length ? (results.length ? results.map(x => `<button class="fridge-row" data-open-r="${esc(x.r.id)}">
+          <span class="pd-img">${x.r.image ? `<img src="${esc(imgUrl(x.r))}" alt="">` : placeholder(x.r)}</span>
+          <span class="pd-txt"><small>Have ${x.have} of ${x.total}</small><b>${esc(x.r.title)}</b><span>${x.missing.length ? 'Need ' + esc(x.missing.slice(0, 4).join(', ')) + (x.missing.length > 4 ? ` and ${x.missing.length - 4} more` : '') : 'You have everything'}</span></span>
+        </button>`).join('') : '<p class="empty-line">None of your recipes use those yet. Try adding a few more things.</p>') : ''}
+    </div>
+  </section>`;
+}
+function fridgeMatches(have) {
+  if (!have.length) return [];
+  const terms = have.map(h => h.toLowerCase().replace(/(es|s)$/, ''));
+  return state.recipes.filter(r => r.status !== 'needs_recipe' && (r.ingredients || []).length).map(r => {
+    const items = r.ingredients.filter(i => !STAPLES.test(i.name || i.text || '') || /\b(chicken|beef|pork|fish)\b/i.test(i.name || ''));
+    const names = items.map(i => (i.name || i.text || '').toLowerCase());
+    const hit = names.map(n => terms.some(t => t.length > 1 && n.includes(t)));
+    const hits = hit.filter(Boolean).length;
+    return { r, have: hits, total: names.length, missing: items.filter((_, k) => !hit[k]).map(i => i.name || i.text), score: hits / Math.max(1, names.length) + hits * 0.01 };
+  }).filter(x => x.have > 0).sort((a, b) => b.score - a.score).slice(0, 30);
+}
+function bindFridge() {
+  const pg = $('.page');
+  const add = () => {
+    const inp = $('#fridgeIn');
+    const vals = inp.value.split(',').map(v => v.trim().toLowerCase()).filter(Boolean);
+    if (!vals.length) return;
+    state.fridge = [...new Set([...state.fridge, ...vals])];
+    LS.set('rb.fridge', state.fridge);
+    route(); setTimeout(() => { const i = $('#fridgeIn'); if (i) i.focus(); }, 30);
+  };
+  $('#fridgeIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  pg.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm-have]');
+    if (rm) { state.fridge.splice(+rm.dataset.rmHave, 1); LS.set('rb.fridge', state.fridge); route(); return; }
+    const o = e.target.closest('[data-open-r]');
+    if (o) { go('#/r/' + o.dataset.openR); return; }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    if (a.dataset.action === 'back') { state.returnTo = null; goBack(); }
+    if (a.dataset.action === 'add-have') add();
+    if (a.dataset.action === 'clear-have') { state.fridge = []; LS.set('rb.fridge', []); route(); }
+  });
+}
+
 /* ================================================================ recipe page */
 function recipePage(r) {
   document.title = r.title + ' — Recipe Box';
   const f = scaleFactor(r);
   const checked = state.checked[r.id] || new Set();
+  const V = viewOf(r);
   const groups = [];
-  (r.ingredients || []).forEach((ing, idx) => {
+  V.ingredients.forEach((ing, idx) => {
     const sec = ing.section || '';
     let g = groups.find(x => x.section === sec);
     if (!g) groups.push((g = { section: sec, items: [] }));
@@ -848,11 +1061,12 @@ function recipePage(r) {
     <li><label><input type="checkbox" data-ing="${idx}" ${checked.has(idx) ? 'checked' : ''}><span class="box">${icon('check')}</span><span class="itxt">${ingHtml(ing, f)}</span></label></li>`).join('')}</ul>`).join('');
   let last = '';
   let num = 0;
-  const steps = (r.steps || []).map(s => {
+  const steps = V.steps.map(s => {
     const head = s.section && s.section !== last ? `<li class="sec">${esc(s.section)}</li>` : '';
     if (s.section) last = s.section;
     num++;
-    return `${head}<li><span class="n">${num}</span><p>${esc(s.text)}</p></li>`;
+    const tb = timerButtons(s.text, 'Step ' + num);
+    return `${head}<li><span class="n">${num}</span><p>${esc(s.text)}${tb ? `<span class="tchips">${tb}</span>` : ''}</p></li>`;
   }).join('');
 
   const tab = state.tab[r.id] || 'ing';
@@ -899,8 +1113,14 @@ function recipePage(r) {
       ${books.length ? `<div class="inbooks">${books.map(b => `<button data-gobook="${esc(b.id)}">${esc(b.name)}</button>`).join('')}</div>` : ''}
       ${needs}
       ${facts}
+      ${r.status === 'needs_recipe' ? '' : `<div class="rc-chips">
+        ${hasDairy(r) || r.dairyFree ? `<button class="chip" aria-pressed="${dfOn(r)}" data-action="df">${dfOn(r) ? icon('check') : ''}Dairy free</button>` : `<span class="chip static">${icon('check')}Dairy free</span>`}
+        <button class="chip" data-action="made">${icon('check')}I made this</button>
+      </div>`}
+      ${dfOn(r) ? `<div class="df-note"><b>Showing the dairy-free version.</b>${r.dairyFree.swaps.length ? ' ' + esc(r.dairyFree.swaps.join('; ')) + '.' : ''}${r.dairyFree.notes ? ' ' + esc(r.dairyFree.notes) : ''}</div>` : ''}
+      ${madeSummary(r)}
       ${ingList && steps ? `<div class="tabs" role="tablist">
-        <button role="tab" data-tab="ing" aria-selected="${tab === 'ing'}">Ingredients (${(r.ingredients || []).length})</button>
+        <button role="tab" data-tab="ing" aria-selected="${tab === 'ing'}">Ingredients (${V.ingredients.length})</button>
         <button role="tab" data-tab="steps" aria-selected="${tab === 'steps'}">Steps (${num})</button>
       </div>` : ''}
       ${ingList && (tab === 'ing' || !steps) ? ingList : ''}
@@ -942,6 +1162,8 @@ function bindRecipe(r) {
       const y = pg.scrollTop; route(); $('.page').scrollTop = y;
       return;
     }
+    const tm = e.target.closest('[data-timer]');
+    if (tm) { startTimer(+tm.dataset.timer, tm.dataset.tlabel); return; }
     const tb = e.target.closest('[data-tab]');
     if (tb) { state.tab[r.id] = tb.dataset.tab; const y = pg.scrollTop; route(); $('.page').scrollTop = y; return; }
     const gb = e.target.closest('[data-gobook]');
@@ -951,6 +1173,8 @@ function bindRecipe(r) {
     const act = a.dataset.action;
     if (act === 'back') goBack();
     if (act === 'books') cookbookSheet(r);
+    if (act === 'df') { delete state.checked[r.id]; toggleDairyFree(r); }
+    if (act === 'made') madeSheet(r);
     if (act === 'cook') go('#/cook/' + r.id);
     if (act === 'share') shareMenu(r);
     if (act === 'menu') recipeMenu(r);
@@ -1332,7 +1556,8 @@ function closeCook() { const c = $('#cookRoot'); if (c) c.remove(); stopWake(); 
 
 function openCook(r) {
   closeCook();
-  const steps = r.steps || [];
+  const V = viewOf(r);
+  const steps = V.steps;
   if (!steps.length) { toast('This recipe has no steps yet.'); go('#/r/' + r.id); return; }
   const f = scaleFactor(r);
   let i = 0;
@@ -1343,7 +1568,7 @@ function openCook(r) {
 
   const usesFor = text => {
     const t = text.toLowerCase();
-    return (r.ingredients || []).filter(ing => {
+    return V.ingredients.filter(ing => {
       const name = (ing.name || '').toLowerCase().replace(/\(.*?\)/g, '').trim();
       if (!name) return false;
       const words = name.split(/\s+/).filter(w => w.length > 3);
@@ -1363,6 +1588,7 @@ function openCook(r) {
       <div class="cook-body" data-c="next-area">
         ${s.section ? `<div class="sec">${esc(s.section)}</div>` : ''}
         <p class="big">${esc(s.text)}</p>
+        ${parseDurations(s.text).length ? `<div class="tbtns">${timerButtons(s.text, 'Step ' + (i + 1), 'btn quiet tbtn')}</div>` : ''}
         ${uses.length ? `<div class="uses">${uses.map(u => `<div class="itxt">${ingHtml(u, f)}</div>`).join('')}</div>` : ''}
       </div>
       <div class="cook-dots" aria-hidden="true">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
@@ -1375,18 +1601,20 @@ function openCook(r) {
     const d = document.createElement('div');
     d.className = 'cook-ing';
     d.innerHTML = `<div class="pagebar" style="padding-left:0;padding-right:0"><h2>Ingredients</h2><button class="icon-btn" aria-label="Close ingredients">${icon('x')}</button></div>
-      <ul class="ing">${(r.ingredients || []).map(ing => `<li><label><span class="itxt">${ingHtml(ing, f)}</span></label></li>`).join('')}</ul>`;
+      <ul class="ing">${V.ingredients.map(ing => `<li><label><span class="itxt">${ingHtml(ing, f)}</span></label></li>`).join('')}</ul>`;
     d.querySelector('button').addEventListener('click', () => d.remove());
     el.appendChild(d);
   };
   el.addEventListener('click', e => {
+    const tm = e.target.closest('[data-timer]');
+    if (tm) { startTimer(+tm.dataset.timer, tm.dataset.tlabel); return; }
     const c = e.target.closest('[data-c]');
     if (!c) return;
     const k = c.dataset.c;
     if (k === 'close') { go('#/r/' + r.id); }
     if (k === 'ing') showIng();
     if (k === 'prev' && i > 0) { i--; draw(); }
-    if (k === 'next') { if (i < steps.length - 1) { i++; draw(); } else go('#/r/' + r.id); }
+    if (k === 'next') { if (i < steps.length - 1) { i++; draw(); } else { go('#/r/' + r.id); setTimeout(() => madeSheet(r), 250); } }
   });
   let sx = null;
   el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
