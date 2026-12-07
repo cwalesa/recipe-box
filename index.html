@@ -885,7 +885,10 @@ function route() {
   closeCook();
   clearInterval(bulkTimer);
   let m;
-  if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { if (state.view.kind === 'df' && r.dairyFree && state.df[r.id] === undefined) state.df[r.id] = true; root.innerHTML = recipePage(r); bindRecipe(r); return; } }
+  // The dairy-free view only lasts while you're on that recipe (and cooking it).
+  const onRecipe = (h.match(/^#\/(?:r|cook)\/([\w-]+)/) || [])[1];
+  for (const id of Object.keys(state.df)) if (id !== onRecipe) delete state.df[id];
+  if ((m = h.match(/^#\/r\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = recipePage(r); bindRecipe(r); return; } }
   if ((m = h.match(/^#\/edit\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = editPage(r); bindEdit(r); return; } }
   if (h === '#/new') { const r = blankRecipe(); root.innerHTML = editPage(r, true); bindEdit(r, true); return; }
   if ((m = h.match(/^#\/cook\/([\w-]+)/))) { const r = byId(m[1]); if (r) { root.innerHTML = ''; openCook(r); return; } }
@@ -915,12 +918,12 @@ const NOT_DAIRY_RE = /\b(coconut|almond|oat|soy|rice|cashew|plant|vegan|dairy[- 
 function hasDairy(r) {
   return (r.ingredients || []).some(i => { const t = (i.name || i.text || '').toLowerCase(); return DAIRY_RE.test(t) && !NOT_DAIRY_RE.test(t); });
 }
-const isDairyFree = r => r.status !== 'needs_recipe' && (r.ingredients || []).length > 0 && (!hasDairy(r) || !!r.dairyFree);
+const isDairyFree = r => r.status !== 'needs_recipe' && (r.ingredients || []).length > 0 && !hasDairy(r);
 function dfOn(r) { return !!(r.dairyFree && state.df[r.id]); }
 function viewOf(r) { return dfOn(r) ? { ingredients: r.dairyFree.ingredients, steps: r.dairyFree.steps } : { ingredients: r.ingredients || [], steps: r.steps || [] }; }
 
 async function toggleDairyFree(r) {
-  if (state.df[r.id]) { state.df[r.id] = false; rerenderOpenRecipe(); return; }
+  if (state.df[r.id]) { delete state.df[r.id]; rerenderOpenRecipe(); return; }
   if (!r.dairyFree) {
     const done = working('Making it dairy free', ['Finding the dairy…', 'Choosing swaps…', 'Updating the steps…']);
     try {
