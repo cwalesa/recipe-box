@@ -1733,7 +1733,12 @@ function openCook(r) {
       if (!name) return false;
       const words = name.split(/\s+/).filter(w => w.length > 3);
       const key = words[words.length - 1] || name;
-      return t.includes(name) || (key.length > 3 && t.includes(key.replace(/s$/, '')));
+      const has = w => w.length > 3 && t.includes(w.replace(/s$/, ''));
+      if (t.includes(name) || has(key)) return true;
+      // Steps often name the specific word, not the category: "parmesan" for
+      // "grated parmesan cheese", "orzo" for "dry orzo pasta".
+      const generic = /^(cheese|pasta|noodles|broth|stock|sauce)s?$/;
+      return generic.test(key) && words.length > 1 && has(words[words.length - 2]);
     });
   };
   const draw = () => {
