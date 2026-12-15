@@ -480,6 +480,7 @@ const state = {
   checked: {},     // recipeId -> Set of checked ingredient indexes
   scale: {},       // recipeId -> servings or multiplier
   tab: {},         // recipeId -> 'ing' | 'steps'
+  metric: LS.get('rb.metric', []), // metric recipes switched back to their original units
   books: LS.get('rb.books', []),   // cookbooks: [{ id, name }]
   view: { kind: 'home' },
   libHash: '#/',
@@ -565,7 +566,7 @@ function scaleFactor(r) {
   if (s == null) return 1;
   return r.servings ? s / r.servings : s;
 }
-const PLURAL = { cup: 'cups', clove: 'cloves', can: 'cans', package: 'packages', stick: 'sticks', slice: 'slices', jar: 'jars', head: 'heads', sprig: 'sprigs', bunch: 'bunches', pinch: 'pinches', dash: 'dashes', quart: 'quarts', pint: 'pints', pound: 'pounds', ounce: 'ounces', tablespoon: 'tablespoons', teaspoon: 'teaspoons' };
+const PLURAL = { cup: 'cups', clove: 'cloves', can: 'cans', package: 'packages', stick: 'sticks', slice: 'slices', jar: 'jars', head: 'heads', sprig: 'sprigs', bunch: 'bunches', pinch: 'pinches', dash: 'dashes', quart: 'quarts', gallon: 'gallons', pint: 'pints', pound: 'pounds', ounce: 'ounces', tablespoon: 'tablespoons', teaspoon: 'teaspoons' };
 const SINGULAR = Object.fromEntries(Object.entries(PLURAL).map(([a, b]) => [b, a]));
 function unitFor(u, q) {
   if (!u) return '';
@@ -920,7 +921,95 @@ function hasDairy(r) {
 }
 const isDairyFree = r => r.status !== 'needs_recipe' && (r.ingredients || []).length > 0 && !hasDairy(r);
 function dfOn(r) { return !!(r.dairyFree && state.df[r.id]); }
-function viewOf(r) { return dfOn(r) ? { ingredients: r.dairyFree.ingredients, steps: r.dairyFree.steps } : { ingredients: r.ingredients || [], steps: r.steps || [] }; }
+function viewOf(r) {
+  const v = dfOn(r) ? { ingredients: r.dairyFree.ingredients, steps: r.dairyFree.steps } : { ingredients: r.ingredients || [], steps: r.steps || [] };
+  return usOn(r) ? toUS(v) : v;
+}
+
+/* ================================================================ US measurements
+   Metric recipes show in cups, tablespoons, ounces and °F by default. The chip on the
+   recipe page switches back to the original; that choice is remembered per recipe. */
+const METRIC_UNIT = /^(g|grams?|gr|kg|kilos?|kilograms?|ml|millilit(?:er|re)s?|l|lit(?:er|re)s?|dl|cl)$/i;
+const METRIC_TEXT = /\d\s?(?:g|kg|ml|l)\b|\d\s?°\s?C\b|\d\s?degrees?\s?(?:C|celsius)\b|\b\d{2,3}C\b/i;
+function isMetric(r) {
+  const v = dfOn(r) ? r.dairyFree : r;
+  return (v.ingredients || []).some(i => METRIC_UNIT.test(i.unit || '') || METRIC_TEXT.test((i.name || '') + ' ' + (i.note || '')))
+    || (v.steps || []).some(s => METRIC_TEXT.test(s.text || ''));
+}
+function usOn(r) { return isMetric(r) && !(state.metric || []).includes(r.id); }
+function toggleUS(r) {
+  const m = state.metric || [];
+  state.metric = m.includes(r.id) ? m.filter(x => x !== r.id) : m.concat(r.id);
+  LS.set('rb.metric', state.metric);
+  delete state.checked[r.id];
+  rerenderOpenRecipe();
+}
+// grams in one US cup, for things usually measured by volume in American recipes
+const GRAMS_PER_CUP = [
+  [/bread flour/, 130], [/whole wheat flour|wholemeal flour/, 120], [/almond flour|ground almonds/, 96], [/cornstarch|cornflour/, 128], [/flour/, 125],
+  [/powdered sugar|icing sugar|confectioners/, 120], [/brown sugar/, 213], [/sugar/, 200],
+  [/butter/, 227], [/honey|maple syrup|golden syrup|molasses|treacle/, 340],
+  [/cocoa/, 85], [/rolled oats|oats/, 90], [/rice/, 190], [/couscous/, 180], [/orzo/, 170], [/lentils/, 200],
+  [/parmesan|pecorino/, 100], [/shredded|grated/, 113], [/chocolate chips/, 170], [/chocolate/, 170],
+  [/breadcrumbs|panko/, 60], [/yogurt|yoghurt|sour cream|creme fraiche|crème fraîche/, 245], [/cream cheese|ricotta/, 230],
+  [/baking soda|bicarbonate/, 288], [/baking powder/, 230], [/table salt|fine salt/, 288], [/salt/, 160], [/yeast/, 150],
+  [/cinnamon|paprika|cumin|chili powder|chilli powder|turmeric|ground|spice|pepper/, 110],
+  [/milk|water|stock|broth|cream|juice|oil|vinegar|wine|sauce/, 240],
+];
+const ML = { ml: 1, millilitre: 1, milliliter: 1, cl: 10, dl: 100, l: 1000, litre: 1000, liter: 1000 };
+const GR = { g: 1, gr: 1, gram: 1, kg: 1000, kilo: 1000, kilogram: 1000 };
+const snap = (n, step) => Math.max(step, Math.round(n / step) * step);
+function snapFrac(n) { // nearest kitchen fraction (eighths and thirds)
+  const w = Math.floor(n), f = n - w;
+  const best = [0, 1 / 8, 1 / 4, 1 / 3, 3 / 8, 1 / 2, 5 / 8, 2 / 3, 3 / 4, 7 / 8, 1].reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a);
+  return w + best || 1 / 8;
+}
+function mlToUS(ml) {
+  if (ml < 14) return [snapFrac(ml / 4.93), 'tsp'];
+  if (ml < 59) return [snap(ml / 14.79, 0.5), 'tbsp'];
+  if (ml >= 946 * 4) return [snapFrac(ml / 3785), 'gallon'];
+  if (ml >= 946 * 1.5) return [snapFrac(ml / 946.4), 'quart'];
+  return [snapFrac(ml / 236.6), 'cup'];
+}
+function gToUS(g, name) {
+  if (/butter/i.test(name) && !/peanut|almond|nut butter/i.test(name) && g < 227) return [snap(g / 14.2, 0.5), 'tbsp'];
+  const row = GRAMS_PER_CUP.find(([re]) => re.test(name.toLowerCase()));
+  if (row) return mlToUS(g / row[1] * 236.6);
+  const oz = g / 28.35;
+  if (oz >= 16) return [snapFrac(oz / 16), 'lb'];
+  if (oz < 0.25) return null; // too small to be useful in ounces; keep grams
+  return [snap(oz, oz < 4 ? 0.25 : 0.5), 'oz'];
+}
+// Converts metric amounts written inside text: "400g can", "200 ml stock", "180°C", "20cm pan"
+function usText(t) {
+  if (!t) return t;
+  // oven temps round to dial settings (350, 375); lower ones like doneness temps to 5
+  const toF = (m, c) => { const f = c * 9 / 5 + 32, step = f >= 250 ? 25 : 5; return `${Math.round(f / step) * step}°F`; };
+  t = t.replace(/(\d+)\s?(?:°\s?C|degrees?\s?(?:C|celsius))\b/gi, toF);
+  // a bare "180C" only counts when the text is clearly about heat
+  if (/oven|preheat|bake|roast|fan|heat/i.test(t)) t = t.replace(/\b(\d{2,3})C\b/g, toF);
+  return t
+    .replace(/(\d+(?:\.\d+)?)\s?(ml|l|g|kg)\b/gi, (m, n, u) => {
+      u = u.toLowerCase();
+      const r = ML[u] ? mlToUS(n * ML[u]) : gToUS(n * GR[u], '');
+      return r ? `${fmtQty(r[0])} ${unitFor(r[1], r[0])}` : m;
+    })
+    .replace(/(\d+(?:\.\d+)?)\s?(cm|mm)\b/gi, (m, n, u) => { const inch = n * (u.toLowerCase() === 'mm' ? 0.1 : 1) / 2.54; return `${fmtQty(inch >= 4 ? Math.round(inch) : snap(inch, 0.25))}-inch`; });
+}
+function toUS(v) {
+  const ingredients = v.ingredients.map(i => {
+    const out = { ...i, name: usText(i.name), note: usText(i.note), text: usText(i.text) };
+    const u = (i.unit || '').toLowerCase().replace(/s$/, '');
+    if (i.quantity == null || !METRIC_UNIT.test(u)) return out;
+    const conv = q => ML[u] ? mlToUS(q * ML[u]) : gToUS(q * GR[u], i.name || '');
+    const a = conv(i.quantity);
+    if (!a) return out;
+    out.quantity = a[0]; out.unit = a[1];
+    if (i.quantityMax) { const b = conv(i.quantityMax); out.quantityMax = b && b[1] === a[1] ? b[0] : null; }
+    return out;
+  });
+  return { ingredients, steps: v.steps.map(s => ({ ...s, text: usText(s.text) })) };
+}
 
 async function toggleDairyFree(r) {
   if (state.df[r.id]) { delete state.df[r.id]; rerenderOpenRecipe(); return; }
@@ -1269,6 +1358,7 @@ function recipePage(r) {
       ${cookFactChips(r)}
       ${r.status === 'needs_recipe' ? '' : `<div class="rc-chips">
         ${hasDairy(r) || r.dairyFree ? `<button class="chip" aria-pressed="${dfOn(r)}" data-action="df">${dfOn(r) ? icon('check') : ''}Dairy free</button>` : `<span class="chip static">${icon('check')}Dairy free</span>`}
+        ${isMetric(r) ? `<button class="chip" aria-pressed="${usOn(r)}" data-action="us" aria-label="${usOn(r) ? 'Showing US measurements. Tap for the original metric amounts.' : 'Showing metric. Tap for US measurements.'}">${usOn(r) ? icon('check') : ''}US measurements</button>` : ''}
         <button class="chip" data-action="made">${icon('check')}I made this</button>
       </div>`}
       ${dfOn(r) ? `<div class="df-note"><b>Showing the dairy-free version.</b>${r.dairyFree.swaps.length ? ' ' + esc(r.dairyFree.swaps.join('; ')) + '.' : ''}${r.dairyFree.notes ? ' ' + esc(r.dairyFree.notes) : ''}</div>` : ''}
@@ -1330,6 +1420,7 @@ function bindRecipe(r) {
     if (act === 'back') goBack();
     if (act === 'books') cookbookSheet(r);
     if (act === 'df') { delete state.checked[r.id]; toggleDairyFree(r); }
+    if (act === 'us') toggleUS(r);
     if (act === 'made') madeSheet(r);
     if (act === 'cook') go('#/cook/' + r.id);
     if (act === 'share') shareMenu(r);
@@ -1408,13 +1499,15 @@ function recipeText(r) {
   if (meta.length) out.push(meta.join(', '));
   out.push('', 'INGREDIENTS');
   let sec = '';
-  for (const i of r.ingredients || []) {
+  const base = { ingredients: r.ingredients || [], steps: r.steps || [] };
+  const V = usOn(r) ? toUS(base) : base;
+  for (const i of V.ingredients) {
     if (i.section && i.section !== sec) { out.push('', i.section + ':'); sec = i.section; }
     const q = i.quantity != null ? fmtQty(i.quantity * f) + (i.quantityMax ? '-' + fmtQty(i.quantityMax * f) : '') + (i.unit ? ' ' + unitFor(i.unit, (i.quantityMax || i.quantity) * f) : '') + ' ' : '';
     out.push('• ' + (i.quantity != null ? q + i.name + (i.note ? ', ' + i.note : '') : (i.text || i.name)));
   }
   out.push('', 'STEPS');
-  (r.steps || []).forEach((s, n) => out.push(`${n + 1}. ${s.text}`));
+  V.steps.forEach((s, n) => out.push(`${n + 1}. ${s.text}`));
   if (r.notes) out.push('', 'NOTES', r.notes);
   if (r.sourceUrl) out.push('', 'From: ' + r.sourceUrl);
   return out.join('\n');
