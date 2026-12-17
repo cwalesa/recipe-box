@@ -162,6 +162,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
 .fridge-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border: 0; border-radius: 16px; background: var(--surface); text-align: left; }
 .fridge-row .pd-txt span { white-space: normal; }
 .empty-line { color: var(--soft); text-align: center; }
+.cart-btn { position: relative; }
+.cart-btn .badge { position: absolute; top: 0; right: -2px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--red); color: var(--red-ink); font: 700 11.5px/19px var(--sans); text-align: center; }
+.shop .ing li { display: flex; align-items: center; gap: 4px; }
+.shop .ing label { flex: 1; min-width: 0; }
+.shop .rm { width: 38px; height: 38px; color: var(--faint); }
+.shop .rm svg { width: 18px; height: 18px; }
+.shop h3 { margin-top: 14px; color: var(--green); font-size: 16px; }
+.shop h3:first-child { margin-top: 0; }
+.from-r { display: block; font-size: 12.5px; color: var(--faint); margin-top: 1px; text-decoration: none; }
+.sheet .ing.pick { margin-bottom: 14px; }
+.ing.pick input:checked ~ .itxt { color: var(--ink); text-decoration: none; }
+.ing.pick input:checked ~ .itxt .q { color: var(--green); }
+.ing.pick input:not(:checked) ~ .itxt { color: var(--faint); }
+.ing.pick input:not(:checked) ~ .itxt .q { color: var(--faint); }
 .linkish { border: 0; background: none; padding: 4px 2px; color: var(--green); font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .facts-row { margin-top: -4px; }
 .chip.fact { background: transparent !important; border: 1.5px solid var(--line) !important; color: var(--ink); }
@@ -419,6 +433,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
   <symbol id="i-oven" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="10" width="12" height="8" rx="1"/><path d="M7 6.5h1M11 6.5h1M15 6.5h2"/></symbol>
   <symbol id="i-fan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="4"/><circle cx="12" cy="13" r="4"/><path d="M9 6.5h6"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11h10.3L20.2 8H6.3"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></symbol>
 </svg>
 
@@ -430,6 +445,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.0
       <div class="count" id="count"></div>
     </div>
     <button class="icon-btn hidden" id="libMore" aria-label="Cookbook options"><svg><use href="#i-more"/></svg></button>
+    <button class="icon-btn cart-btn" id="openCart" aria-label="Shopping list"><svg><use href="#i-cart"/></svg><span class="badge hidden" id="cartBadge"></span></button>
     <button class="icon-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
   </header>
   <div class="search">
@@ -488,6 +504,8 @@ const state = {
   returnTo: null,
   df: {},
   fridge: LS.get('rb.fridge', []),
+  shop: LS.get('rb.shop', null) || { items: [] },
+  shopDirty: false,
 };
 
 const PROTEIN_ORDER = ['Chicken', 'Beef', 'Pork', 'Turkey', 'Seafood', 'Lamb', 'Eggs', 'Tofu', 'Beans'];
@@ -624,11 +642,12 @@ function splitMeta(list) {
   const meta = list.find(r => r.id === META_ID);
   if (meta && Array.isArray(meta.cookbookList)) { state.books = meta.cookbookList; LS.set('rb.books', state.books); }
   if (meta && meta.plan !== undefined) { state.plan = meta.plan; LS.set('rb.plan', state.plan); }
+  if (meta && meta.shop && Array.isArray(meta.shop.items) && !state.shopDirty) { state.shop = meta.shop; LS.set('rb.shop', state.shop); }
   return list.filter(r => r.id !== META_ID);
 }
 async function saveBooks() {
   LS.set('rb.books', state.books);
-  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books, plan: state.plan } });
+  await api('/api/recipes/' + META_ID, { method: 'PUT', body: { id: META_ID, title: 'Cookbook list', status: 'meta', cookbookList: state.books, plan: state.plan, shop: state.shop } });
 }
 const bookById = id => state.books.find(b => b.id === id);
 const inBook = (r, id) => (r.cookbooks || []).includes(id);
@@ -734,7 +753,7 @@ function renderHome() {
   PROTEIN_ORDER.forEach(p => { const n = count(r => (r.proteins || []).includes(p)); if (n) browse.push({ label: p, n, hash: '#/p/' + encodeURIComponent(p) }); });
   const veg = count(isVeg); if (veg) browse.push({ label: 'Vegetarian', n: veg, hash: '#/p/Vegetarian' });
   const quick = count(r => inView(r, { kind: 'quick' })); if (quick) browse.push({ label: 'Under 30 min', n: quick, hash: '#/quick' });
-  browse.unshift({ label: 'Dinner plan', n: state.plan ? 'This week' : 'Mon to Fri', hash: '#/plan' }, { label: 'What can I make?', n: 'From what you have', hash: '#/fridge' }, { label: 'Dairy free', n: count(isDairyFree), hash: '#/df' });
+  browse.unshift({ label: 'Shopping list', n: shopLeft() ? `${shopLeft()} to buy` : 'Empty', hash: '#/list' }, { label: 'Dinner plan', n: state.plan ? 'This week' : 'Mon to Fri', hash: '#/plan' }, { label: 'What can I make?', n: 'From what you have', hash: '#/fridge' }, { label: 'Dairy free', n: count(isDairyFree), hash: '#/df' });
   browse.push({ label: 'Favorites', n: count(r => r.favorite), hash: '#/fav' });
   MEAL_ORDER.filter(m => !['Lunch', 'Dinner'].includes(m)).forEach(m => { const n = count(r => (r.mealTypes || []).includes(m)); if (n) browse.push({ label: m === 'Dessert' ? 'Desserts' : m, n, hash: '#/m/' + encodeURIComponent(m) }); });
   const books = state.books.map(b => ({ b, rs: list.filter(r => inBook(r, b.id)) }));
@@ -767,6 +786,8 @@ function renderLibrary() {
   $('#libTitle').textContent = v.kind === 'home' ? 'Recipe Box' : v.title;
   $('.masthead').classList.toggle('sub', v.kind !== 'home');
   $('#openSettings').classList.toggle('hidden', v.kind !== 'home');
+  $('#openCart').classList.toggle('hidden', v.kind !== 'home');
+  updateCartBadge();
   $('#q').placeholder = v.kind === 'home' ? (n ? `Search ${n} ${n === 1 ? 'recipe' : 'recipes'} or ingredients` : 'Search recipes or ingredients') : `Search ${v.title.toLowerCase()}`;
   $('#home').classList.toggle('hidden', !isHome || !n || !connected);
   $('#listView').classList.toggle('hidden', isHome || !connected);
@@ -896,6 +917,7 @@ function route() {
   if (h === '#/settings') { root.innerHTML = settingsPage(); bindSettings(); return; }
   if (h === '#/bulk') { root.innerHTML = bulkPage(); bindBulk(); return; }
   if (h === '#/fridge') { state.returnTo = '#/fridge'; root.innerHTML = fridgePage(); bindFridge(); return; }
+  if (h === '#/list') { root.innerHTML = shopPage(); bindShop(); return; }
   if (h === '#/plan') { state.returnTo = '#/plan'; root.innerHTML = planPage(); bindPlan(); return; }
   state.returnTo = null;
   root.innerHTML = '';
@@ -1360,6 +1382,7 @@ function recipePage(r) {
         ${hasDairy(r) || r.dairyFree ? `<button class="chip" aria-pressed="${dfOn(r)}" data-action="df">${dfOn(r) ? icon('check') : ''}Dairy free</button>` : `<span class="chip static">${icon('check')}Dairy free</span>`}
         ${isMetric(r) ? `<button class="chip" aria-pressed="${usOn(r)}" data-action="us" aria-label="${usOn(r) ? 'Showing US measurements. Tap for the original metric amounts.' : 'Showing metric. Tap for US measurements.'}">${usOn(r) ? icon('check') : ''}US measurements</button>` : ''}
         <button class="chip" data-action="made">${icon('check')}I made this</button>
+        <button class="chip" data-action="to-list">${icon('cart')}Add to list</button>
       </div>`}
       ${dfOn(r) ? `<div class="df-note"><b>Showing the dairy-free version.</b>${r.dairyFree.swaps.length ? ' ' + esc(r.dairyFree.swaps.join('; ')) + '.' : ''}${r.dairyFree.notes ? ' ' + esc(r.dairyFree.notes) : ''}</div>` : ''}
       ${madeSummary(r)}
@@ -1422,6 +1445,7 @@ function bindRecipe(r) {
     if (act === 'df') { delete state.checked[r.id]; toggleDairyFree(r); }
     if (act === 'us') toggleUS(r);
     if (act === 'made') madeSheet(r);
+    if (act === 'to-list') addRecipeToShop(r);
     if (act === 'cook') go('#/cook/' + r.id);
     if (act === 'share') shareMenu(r);
     if (act === 'menu') recipeMenu(r);
@@ -1480,13 +1504,14 @@ function shareMenu(r) {
   });
 }
 
-async function shareOut(data) {
+async function shareOut(full) {
+  const { copiedMsg, ...data } = full;
   if (navigator.share) {
     try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try {
     await navigator.clipboard.writeText(data.url ? data.url : data.text);
-    toast(data.url ? 'Link copied' : 'Recipe copied');
+    toast(data.url ? 'Link copied' : (copiedMsg || 'Recipe copied'));
   } catch { toast('Sharing isn’t available here.'); }
 }
 
@@ -2109,6 +2134,7 @@ function planPage() {
         ${stale ? `<button class="btn primary" data-action="relist" style="width:100%;margin:4px 0 8px">Update list for the new dinners</button>` : ''}
         ${pl.note ? `<p>${esc(pl.note)}</p>` : ''}
         ${list}
+        ${!stale && pl.groups && pl.groups.length ? `<button class="btn primary" data-action="plan-to-list" style="width:100%;margin-top:12px">${icon('cart')}Add to my shopping list</button>` : ''}
       </div>
       <button class="btn quiet" data-action="plan" style="width:100%">Plan a new week</button>`}
     </div>
@@ -2160,6 +2186,13 @@ function bindPlan() {
       if (state.plan) confirmSheet('Plan a new week?', 'This replaces the current dinners and shopping list.', 'Plan a new week', () => fetchPlan({ pick: true }, 'Planning your week'));
       else fetchPlan({ pick: true }, 'Planning your week');
     }
+    if (act === 'plan-to-list') {
+      const pl = state.plan;
+      const items = [];
+      (pl.groups || []).forEach((g, gi) => { if (/probably have/i.test(g.name)) return; g.items.forEach((it, ii) => { if (!(pl.checked || {})[gi + ':' + ii]) items.push({ name: it, from: 'Dinner plan', aisle: AISLE_ORDER.includes(g.name) ? g.name : aisleOf(it) }); }); });
+      const n = addToShop(items);
+      toast(n ? `Added ${n} item${n === 1 ? '' : 's'} to your shopping list` : 'Everything on this list is checked off.');
+    }
     if (act === 'relist') fetchPlan({ ids: state.plan.ids }, 'Updating the shopping list');
     if (act === 'share-list') {
       const pl = state.plan;
@@ -2168,6 +2201,178 @@ function bindPlan() {
       await shareOut({ title: 'Shopping list', text: lines.join('\n').trim() });
     }
   });
+}
+
+/* ================================================================ shopping list */
+const AISLE_ORDER = ['Produce', 'Meat & seafood', 'Dairy & eggs', 'Bakery', 'Pantry', 'Spices', 'Frozen', 'Other'];
+const AISLE_RULES = [
+  ['Frozen', /\bfrozen\b/],
+  ['Pantry', /\b(broth|stock|bouillon|canned|cans?|tomato (sauce|paste)|crushed tomatoes|diced tomatoes|marinara|pasta sauce|enchilada sauce|coconut milk|evaporated milk|condensed milk|cream of \w+|soup|peanut butter|almond butter|tortilla chips|chocolate chips?|vanilla|egg noodles|bread ?crumbs|baking (soda|powder))\b/],
+  ['Spices', /\b(seasoning|rub|spice)\b/],
+  ['Meat & seafood', /\b(chicken|beef|steaks?|pork|bacon|sausages?|ham|turkey|lamb|brisket|ribs|roast|chuck|sirloin|tenderloin|shrimp|salmon|tuna|cod|tilapia|fish|crab|lobster|scallops?|chorizo|pepperoni|prosciutto|salami|meatballs?|hot dogs?|brats?|bratwurst|kielbasa|venison|ground meat)\b/],
+  ['Dairy & eggs', /\b(milk|butter|cheeses?|cream|sour cream|yogurt|eggs?|egg whites?|egg yolks?|half[- ]and[- ]half|buttermilk|parmesan|mozzarella|cheddar|ricotta|feta|ghee|cottage)\b/],
+  ['Bakery', /\b(bread|buns?|rolls?|tortillas?|pitas?|naan|bagels?|croissants?|baguettes?|english muffins?|hoagies?|brioche|sourdough)\b/],
+  ['Produce', /\bfresh\b.*\b(basil|cilantro|parsley|thyme|rosemary|oregano|dill|mint|sage|chives|ginger)\b|\bsprigs?\b/],
+  ['Spices', /\b(dried|powder|ground|flakes|seasoning|paprika|cumin|cinnamon|nutmeg|oregano|bay leaf|bay leaves|cayenne|turmeric|curry|garam masala|coriander|allspice|cloves? \(?ground|thyme|rosemary|sage|peppercorns?|black pepper|salt|rub|everything bagel)\b/],
+  ['Produce', /\b(apples?|bananas?|lemons?|limes?|oranges?|berries|strawberries|blueberries|raspberries|grapes|avocados?|tomato(es)?|potato(es)?|onions?|shallots?|garlic|ginger|scallions?|green onions?|leeks?|carrots?|celery|bell peppers?|jalape\w*|poblanos?|serranos?|habaneros?|chiles?|chilies|cucumbers?|zucchini|squash|pumpkin|eggplants?|mushrooms?|spinach|kale|lettuce|romaine|arugula|cabbage|broccoli|cauliflower|brussels sprouts|asparagus|green beans|corn|snap peas|cilantro|parsley|basil|mint|dill|chives|radish(es)?|beets?|mango(es)?|pineapple|peach(es)?|pears?|cherries|melon|watermelon|salad|slaw|sprouts|fennel|okra|herbs?)\b/],
+  ['Pantry', /\b(sauce|paste|salsa|ketchup|mustard|mayo|mayonnaise|vinegar|soy|worcestershire|honey|syrup|jam|jelly|pasta|spaghetti|noodles?|macaroni|penne|rigatoni|lasagna|rice|quinoa|oats|flour|sugar|baking (soda|powder)|cornstarch|breadcrumbs|panko|beans|lentils|chickpeas|oil|cooking spray|chips|crackers|cereal|nuts|almonds|pecans|walnuts|peanuts|cashews|raisins|cocoa|extract|yeast|taco shells|olives|pickles|capers|broth|wine|beer|sriracha|hot sauce|bbq|barbecue|dressing|tahini|molasses|gelatin|pudding|cake mix|marshmallows)\b/],
+];
+function aisleOf(name) {
+  const n = String(name || '').toLowerCase();
+  for (const [a, re] of AISLE_RULES) if (re.test(n)) return a;
+  return 'Other';
+}
+const SHOP_STAPLES = /^(kosher |sea |table |fine |coarse )?salt\b|^(freshly |fresh )?(ground )?(black )?pepper$|^salt and (black )?pepper|^water\b|^ice\b|^(extra[- ]virgin )?olive oil$|^(vegetable|canola|neutral|cooking) oil$|^cooking spray$/i;
+function shopKey(name) {
+  return String(name || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b(fresh|large|small|medium|boneless|skinless)\b/g, ' ').replace(/\s+/g, ' ').trim().replace(/(es|s)$/, '');
+}
+const UNIT_ALIAS = { tbsp: 'tablespoon', tbs: 'tablespoon', tbl: 'tablespoon', tsp: 'teaspoon', lb: 'pound', lbs: 'pound', oz: 'ounce', c: 'cup', g: 'gram', grams: 'gram', kg: 'kilogram', ml: 'milliliter', l: 'liter', qt: 'quart', pt: 'pint', pkg: 'package' };
+function unitKey(u) {
+  const s = String(u || '').toLowerCase().replace(/\.$/, '').trim();
+  const one = SINGULAR[s] || s;
+  return UNIT_ALIAS[one] || one;
+}
+function shopText(it) {
+  if (it.qty == null) return it.name;
+  return `${fmtQty(it.qty)}${it.unit ? ' ' + unitFor(it.unit, it.qty) : ''} ${it.name}`;
+}
+const shopLeft = () => state.shop.items.filter(i => !i.done).length;
+function updateCartBadge() {
+  const b = $('#cartBadge');
+  if (!b) return;
+  const n = shopLeft();
+  b.textContent = n > 99 ? '99+' : String(n);
+  b.classList.toggle('hidden', !n);
+  $('#openCart').setAttribute('aria-label', n ? `Shopping list, ${n} item${n === 1 ? '' : 's'}` : 'Shopping list');
+}
+let shopSaveTimer = null;
+function saveShopSoon() {
+  LS.set('rb.shop', state.shop);
+  state.shopDirty = true;
+  updateCartBadge();
+  clearTimeout(shopSaveTimer);
+  // Saved quietly: in a store with bad signal it just tries again on the next change.
+  shopSaveTimer = setTimeout(() => saveBooks().then(() => { state.shopDirty = false; }).catch(() => {}), 1200);
+}
+function addToShop(items) {
+  let added = 0;
+  for (const raw of items) {
+    const name = String(raw.name || '').trim();
+    if (!name) continue;
+    const it = { name, qty: raw.qty != null && isFinite(raw.qty) ? raw.qty : null, unit: raw.unit || '', from: raw.from ? [raw.from] : [], aisle: raw.aisle || aisleOf(name) };
+    const k = shopKey(name), u = unitKey(it.unit);
+    const same = state.shop.items.find(x => !x.done && shopKey(x.name) === k && unitKey(x.unit) === u && (x.qty == null) === (it.qty == null));
+    if (same) {
+      if (same.qty != null) same.qty = Math.round((same.qty + it.qty) * 1000) / 1000;
+      for (const f of it.from) if (!same.from.includes(f)) same.from.push(f);
+    } else {
+      state.shop.items.push({ id: randId(), ...it, done: false });
+    }
+    added++;
+  }
+  saveShopSoon();
+  return added;
+}
+const randId = () => Math.random().toString(36).slice(2, 10);
+
+function shopPage() {
+  const items = state.shop.items;
+  const left = items.filter(i => !i.done);
+  const done = items.filter(i => i.done);
+  const row = it => `<li data-row="${esc(it.id)}"><label><input type="checkbox" data-shop="${esc(it.id)}" ${it.done ? 'checked' : ''}><span class="box">${icon('check')}</span>
+      <span class="itxt">${it.qty != null ? `<span class="q">${esc(fmtQty(it.qty) + (it.unit ? ' ' + unitFor(it.unit, it.qty) : ''))}</span><span>${esc(it.name)}${fromLine(it)}</span>` : `<span class="full">${esc(it.name)}${fromLine(it)}</span>`}</span></label>
+      <button class="icon-btn plain rm" data-rm="${esc(it.id)}" aria-label="Remove ${esc(it.name)}">${icon('x')}</button></li>`;
+  const groups = AISLE_ORDER.map(a => ({ a, rs: left.filter(i => (AISLE_ORDER.includes(i.aisle) ? i.aisle : 'Other') === a) })).filter(g => g.rs.length);
+  return `<section class="page">
+    <div class="pagebar"><button class="icon-btn" data-action="back" aria-label="Back">${icon('back')}</button><h2>Shopping list</h2>
+      ${items.length ? `<button class="icon-btn plain" data-action="share-shop" aria-label="Share list">${icon('share')}</button>` : ''}</div>
+    <div class="set">
+      <div class="panel">
+        <div class="inrow"><input class="input" id="shopIn" placeholder="Add an item, like paper towels" autocomplete="off" enterkeyhint="done" aria-label="Add an item"><button class="btn primary" data-action="add-item">Add</button></div>
+        ${items.length ? '' : `<p style="margin:12px 0 0">Your list is empty. Type items here, or open a recipe and tap <b>Add to list</b>.</p>`}
+      </div>
+      ${groups.length ? `<div class="panel shop">${groups.map(g => `<h3>${esc(g.a)}</h3><ul class="ing">${g.rs.map(row).join('')}</ul>`).join('')}</div>`
+        : (items.length ? `<div class="panel"><p style="margin:0"><b>Everything’s in the cart.</b></p></div>` : '')}
+      ${done.length ? `<div class="panel shop">
+        <div class="sec-head" style="margin-top:0"><h2>In the cart (${done.length})</h2><button data-action="clear-done">Clear</button></div>
+        <ul class="ing">${done.map(row).join('')}</ul></div>` : ''}
+      ${items.length ? `<button class="btn quiet" data-action="clear-shop" style="width:100%">Clear the whole list</button>` : ''}
+    </div>
+  </section>`;
+}
+function fromLine(it) {
+  return it.from && it.from.length ? `<small class="from-r">${esc(it.from.join(', '))}</small>` : '';
+}
+function redrawShop(focus) {
+  const pg = $('.page'); const y = pg ? pg.scrollTop : 0;
+  route();
+  const pg2 = $('.page'); if (pg2) pg2.scrollTop = y;
+  if (focus) setTimeout(() => { const i = $('#shopIn'); if (i) i.focus(); }, 30);
+}
+function bindShop() {
+  const pg = $('.page');
+  const add = () => {
+    const inp = $('#shopIn');
+    const vals = inp.value.split(',').map(v => v.trim()).filter(Boolean);
+    if (!vals.length) return;
+    addToShop(vals.map(name => ({ name })));
+    redrawShop(true);
+  };
+  $('#shopIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+  let moveTimer = null;
+  pg.addEventListener('change', e => {
+    const id = e.target.dataset.shop;
+    if (!id) return;
+    const it = state.shop.items.find(x => x.id === id);
+    if (!it) return;
+    it.done = e.target.checked;
+    saveShopSoon();
+    // Give the check a moment to show before the item moves.
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(() => { if (location.hash === '#/list') redrawShop(); }, 450);
+  });
+  pg.addEventListener('click', async e => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { state.shop.items = state.shop.items.filter(x => x.id !== rm.dataset.rm); saveShopSoon(); redrawShop(); return; }
+    const a = e.target.closest('[data-action]');
+    if (!a) return;
+    const act = a.dataset.action;
+    if (act === 'back') { state.returnTo = null; goBack(); }
+    if (act === 'add-item') add();
+    if (act === 'clear-done') { state.shop.items = state.shop.items.filter(x => !x.done); saveShopSoon(); redrawShop(); }
+    if (act === 'clear-shop') confirmSheet('Clear the whole list?', 'Every item comes off the list, checked or not.', 'Clear list', () => { state.shop.items = []; saveShopSoon(); redrawShop(); });
+    if (act === 'share-shop') {
+      const left = state.shop.items.filter(i => !i.done);
+      if (!left.length) { toast('Nothing left to buy.'); return; }
+      const lines = [];
+      AISLE_ORDER.forEach(g => { const rs = left.filter(i => (AISLE_ORDER.includes(i.aisle) ? i.aisle : 'Other') === g); if (rs.length) { lines.push(g.toUpperCase()); rs.forEach(i => lines.push('• ' + shopText(i))); lines.push(''); } });
+      await shareOut({ title: 'Shopping list', text: lines.join('\n').trim(), copiedMsg: 'List copied' });
+    }
+  });
+}
+
+function addRecipeToShop(r) {
+  const f = scaleFactor(r);
+  const ings = viewOf(r).ingredients.map((i, k) => ({ k, name: (i.name || i.text || '').trim(), qty: i.quantity != null ? (i.quantityMax || i.quantity) * f : null, unit: i.quantity != null ? (i.unit || '') : '' })).filter(x => x.name);
+  if (!ings.length) { toast('This recipe has no ingredients to add.'); return; }
+  const already = state.shop.items.some(x => !x.done && (x.from || []).includes(r.title));
+  const fmt = x => x.qty != null ? `<span class="q">${esc(fmtQty(x.qty) + (x.unit ? ' ' + unitFor(x.unit, x.qty) : ''))}</span><span>${esc(x.name)}</span>` : `<span class="full">${esc(x.name)}</span>`;
+  const s = sheet(`<div class="grab"></div>
+    <h2>Add to shopping list</h2>
+    <p class="sub">${already ? 'This recipe is already on your list. Adding it again adds the amounts again.' : 'Uncheck anything you already have.'}</p>
+    <ul class="ing pick">${ings.map(x => `<li><label><input type="checkbox" data-pick="${x.k}" ${SHOP_STAPLES.test(x.name) ? '' : 'checked'}><span class="box">${icon('check')}</span><span class="itxt">${fmt(x)}</span></label></li>`).join('')}</ul>
+    <div class="actions"><button class="btn red" data-m="add"></button><button class="btn quiet" data-m="no">Cancel</button></div>`, (m, close) => {
+    if (m === 'no') return close();
+    if (m !== 'add') return;
+    const picked = [...s.el.querySelectorAll('[data-pick]:checked')].map(c => ings.find(x => x.k === +c.dataset.pick));
+    if (!picked.length) { close(); return; }
+    const n = addToShop(picked.map(x => ({ name: x.name, qty: x.qty, unit: x.unit, from: r.title })));
+    close();
+    toast(`Added ${n} item${n === 1 ? '' : 's'} to your shopping list`);
+  });
+  const label = () => { const n = s.el.querySelectorAll('[data-pick]:checked').length; const b = s.el.querySelector('[data-m="add"]'); b.textContent = n ? `Add ${n} item${n === 1 ? '' : 's'}` : 'Nothing picked'; b.disabled = !n; };
+  s.el.addEventListener('change', label);
+  label();
 }
 
 /* ================================================================ double tap to favorite */
@@ -2201,6 +2406,7 @@ $('#clearQ').addEventListener('click', () => { state.q = ''; $('#q').value = '';
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; LS.set('rb.sort', state.sort); renderLibrary(); });
 $('#addBtn').addEventListener('click', () => openAdd());
 $('#openSettings').addEventListener('click', () => go('#/settings'));
+$('#openCart').addEventListener('click', () => go('#/list'));
 $('#library').addEventListener('click', e => {
   const t = e.target.closest('[data-open]');
   if (t) {
